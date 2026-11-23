@@ -141,7 +141,7 @@ function shipName(v) {
 // status(): { live, vehicle, ship, groups }. live is true while frames arrive, vehicle while
 // they come from a vehicle you sit in; groups holds the state groups the game told last (kept
 // after the stream stops, but no longer live).
-function create({ ports = [2942, 50051], onUpdate = () => {}, log = () => {} } = {}) {
+function create({ ports = [2942, 29420, 50051], onUpdate = () => {}, log = () => {} } = {}) {
   let session = null, timer = null, staleTimer = null, stopped = true;
   let portIndex = 0, reported = "", landedAt = 0;
   let st = { live: false, vehicle: false, ship: "", groups: {} };

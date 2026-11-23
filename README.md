@@ -722,7 +722,7 @@ Uninstalling keeps them unless you choose to delete them.
 | `gameFolders` | the Star Citizen folder to use instead of finding it automatically: a `StarCitizen` folder, the folder holding it, or one channel's folder (`D:\Games\StarCitizen\PTU`); set with Settings → Star Citizen → **Change...** | `[]` (automatic) |
 | `gameLog` | `false` stops reading Star Citizen's Game.log for battle alerts | on |
 | `telemetry` | `false` stops reading Star Citizen's local telemetry stream (see [The game's own state](#the-games-own-state-telemetry)) | on |
-| `telemetryPorts` | the ports to look for that stream on | `[2942, 50051]` |
+| `telemetryPorts` | the ports to look for that stream on (29420 is the one the 5.0 PTU guides set in `user.cfg`) | `[2942, 29420, 50051]` |
 | `discovery` | answers the SpoolUp apps on your local network so they can list this PC (mDNS, `_spoolup._tcp`, UDP 5353), with its name, port and version; `false` turns it off (Settings → Network → Let the SpoolUp app find this PC) | on |
 | `tapMs` | how long a tap holds the key, in milliseconds (20 to 200: Star Citizen takes a longer press for a hold) | `60` |
 | `onlyWhenGameFocused` | only press keys while Star Citizen is in front; `false` sends them to whatever window is in front | `true` |

@@ -1791,7 +1791,7 @@ if (config.gameLog !== false) battle.start();
 const telemetryPortArg = process.argv.indexOf("--telemetry-port");
 const telemetry = gameTelemetry.create({
   ports: telemetryPortArg > -1 ? [Number(process.argv[telemetryPortArg + 1]) || 2942]
-    : Array.isArray(config.telemetryPorts) && config.telemetryPorts.length ? config.telemetryPorts : [2942, 50051],
+    : Array.isArray(config.telemetryPorts) && config.telemetryPorts.length ? config.telemetryPorts : [2942, 29420, 50051],
   onUpdate: followTelemetry,
   log: (text) => console.log(text),
 });

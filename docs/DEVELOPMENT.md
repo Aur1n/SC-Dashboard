@@ -103,7 +103,7 @@ node server.js --dry-run --port 8790 --game-log sample-Game.log
 ### Game telemetry
 
 `telemetry.js` reads the gRPC stream Star Citizen serves on 127.0.0.1 once
-`GRPC_CLIENT_SERVER_ENABLED=true` is set in Windows (port 2942, else 50051;
+`GRPC_CLIENT_SERVER_ENABLED=true` is set in Windows (port 2942, else 29420, the port 5.0 PTU guides set in `user.cfg`, else 50051;
 `telemetryPorts` in `config.json`), calling
 `sc.game.telemetry.v1.GameTelemetryService/TelemetryStream` over Node's own
 `http2` and decoding only the fields it needs (the schema's source is in the
