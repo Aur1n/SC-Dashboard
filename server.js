@@ -1798,7 +1798,7 @@ const telemetry = gameTelemetry.create({
 let telemetryShown = "";
 function followTelemetry(st) {
   if (st.live && st.vehicle) for (const [group, on] of Object.entries(st.groups)) if (Boolean(buttonStates.get(group)) !== on) setGroup(group, on);
-  const shown = JSON.stringify({ live: st.live, ship: st.vehicle ? st.ship : "" });
+  const shown = JSON.stringify({ live: st.live, ship: st.vehicle ? st.ship : "", shields: st.live && st.vehicle ? st.shields : null });
   if (shown === telemetryShown) return;
   telemetryShown = shown;
   ui({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "" }); // the app window's settings
@@ -1809,7 +1809,7 @@ function followTelemetry(st) {
 function sendTelemetry(client) {
   if (client.device === "streamdeck" || config.telemetry === false) return;
   const st = telemetry.status();
-  client.send({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "" });
+  client.send({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "", shields: st.live && st.vehicle ? st.shields : null });
 }
 if (config.telemetry !== false) telemetry.start();
 

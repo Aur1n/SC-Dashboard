@@ -264,9 +264,20 @@
     const botZ = put(zone(ctx, root, "cl-face f-bottom cl-side-zone", FACE_LABEL.bottom, faces.bottom && faces.bottom.id, () => send(ctx, faces.bottom, botZ)), gx, gy + sideH / 2, sideW, sideH / 2);
     faceZones.top = topZ; faceZones.bottom = botZ;
 
+    // While the game's telemetry sends shield levels (5.0), the segments show them, five per
+    // face from empty to full; otherwise they count the taps sent to each face, as before.
+    const live = () => {
+      const s = window.DeckTelemetry && window.DeckTelemetry.shields;
+      if (!s || !s.faces.length) return null;
+      const by = {};
+      ["front", "back", "left", "right"].forEach((f, i) => { if (typeof s.faces[i] === "number") by[f] = Math.round(s.faces[i] * 5); });
+      return by;
+    };
     const paint = () => {
+      const levels = ctx.editing ? null : live();
+      root.classList.toggle("from-game", Boolean(levels));
       for (const f of Object.keys(FACE_LABEL)) {
-        const n = count(f);
+        const n = levels ? (levels[f] || 0) : count(f);
         root.querySelectorAll(`.cl-seg.f-${f}`).forEach((s) => s.classList.toggle("on", Number(s.dataset.k) < n));
         root.style.setProperty(`--n-${f}`, String(Math.min(n, 5)));
         if (faceZones[f]) faceZones[f].setAttribute("aria-description", ctx.tr("{0} steps sent", String(n)));
@@ -275,6 +286,8 @@
     lit(ctx, ring, e.power && e.power.state && e.power.state.group, (on, lights) => root.classList.toggle("powered", on && lights));
     paint();
     if (ctx.editing) { ctx.place(root, e); return root; }
+    const onTelemetry = () => { if (!root.isConnected) { window.removeEventListener("deck-telemetry", onTelemetry); return; } paint(); };
+    window.addEventListener("deck-telemetry", onTelemetry);
 
     // Every tap of a face on this deck counts, from here or from anywhere else.
     for (const f of Object.keys(FACE_LABEL)) {

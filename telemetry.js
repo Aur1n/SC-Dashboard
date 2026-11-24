@@ -63,6 +63,14 @@ const num = (f, no) => { const v = last(f, no); return typeof v === "number" ? v
 const bool = (f, no) => num(f, no) !== 0;
 const str = (f, no) => { const v = last(f, no); return Buffer.isBuffer(v) ? v.toString("utf8") : ""; };
 const active = (f, no) => { const a = msg(f, no); return a ? bool(a, 2) : false; }; // Availability.active
+// Floats come as 4-byte fixed values, or packed together for a repeated field; either way
+// the bytes are little-endian floats one after another.
+const floats = (f, no) => {
+  const out = [];
+  for (const v of f[no] || []) if (Buffer.isBuffer(v)) for (let i = 0; i + 4 <= v.length; i += 4) out.push(v.readFloatLE(i));
+  return out;
+};
+const float = (f, no) => { const all = floats(f, no); return all.length ? all[all.length - 1] : 0; };
 
 // ---------- what the deck shows ----------
 
@@ -123,8 +131,16 @@ function readFrame(buf) {
   if (master && master[1]) groups["nav-mode"] = groups["quantum-mode"] = num(master, 1) === NAVIGATION;
   // Flight Ready has no field of its own (nothing in the frame changed with it in a live
   // test), so the deck keeps guessing that one from its presses.
-  return { vehicle: true, ship: shipName(v), groups };
+  // Shield level and faces: 5.0 sends them (0 to 1 as observed on the PTU; 4.10 LIVE leaves
+  // them out). The faces' order isn't documented; front, back, left, right until a live test.
+  const sh = msg(v, 10);     // VehicleShields
+  const shields = sh ? { level: round2(float(sh, 1)), faces: floats(sh, 2).map(round2) } : null;
+  return { vehicle: true, ship: shipName(v), groups, shields };
 }
+
+// To the nearest 5 %: the deck shows five steps per face, and finer values would only send
+// the tablets a message a frame while shields recharge.
+const round2 = (n) => Math.round(Math.max(0, Math.min(1, n)) * 20) / 20;
 
 // 4.10 sends the entity as the name ("ANVL_Asgard_942761479621") and the class
 // ("ANVL_Asgard") without a manufacturer, so the deck shows the class made readable
@@ -144,10 +160,11 @@ function shipName(v) {
 function create({ ports = [2942, 29420, 50051], onUpdate = () => {}, log = () => {} } = {}) {
   let session = null, timer = null, staleTimer = null, stopped = true;
   let portIndex = 0, reported = "", landedAt = 0;
-  let st = { live: false, vehicle: false, ship: "", groups: {} };
+  let st = { live: false, vehicle: false, ship: "", groups: {}, shields: null };
 
   const set = (next) => {
     const changed = next.live !== st.live || next.vehicle !== st.vehicle || next.ship !== st.ship
+      || JSON.stringify(next.shields || null) !== JSON.stringify(st.shields || null)
       || Object.keys(next.groups).length !== Object.keys(st.groups).length
       || Object.entries(next.groups).some(([g, on]) => st.groups[g] !== on);
     st = next;
@@ -203,7 +220,7 @@ function create({ ports = [2942, 29420, 50051], onUpdate = () => {}, log = () =>
           staleTimer.unref();
           if (frame && frame.groups.landed) landedAt = Date.now();
           else if (frame && frame.groups.landed === false && Date.now() - landedAt < LANDED_HOLD_MS) frame.groups.landed = true;
-          if (frame) set({ live: true, vehicle: frame.vehicle, ship: frame.ship, groups: frame.vehicle ? frame.groups : st.groups });
+          if (frame) set({ live: true, vehicle: frame.vehicle, ship: frame.ship, groups: frame.vehicle ? frame.groups : st.groups, shields: frame.vehicle ? frame.shields || null : null });
           else if (!st.live) set({ ...st, live: true });
         }
       });
@@ -213,7 +230,7 @@ function create({ ports = [2942, 29420, 50051], onUpdate = () => {}, log = () =>
     });
   }
 
-  function status() { return { live: st.live, vehicle: st.vehicle, ship: st.ship, groups: { ...st.groups } }; }
+  function status() { return { live: st.live, vehicle: st.vehicle, ship: st.ship, groups: { ...st.groups }, shields: st.shields }; }
 
   return {
     start() { if (!stopped) return; stopped = false; connect(); },

@@ -478,7 +478,8 @@ reads it when it's on, and then the lights show what the game says rather
 than what SC-Dashboard pressed: power, weapons, thrusters, shields, life
 support, coolers, gear, VTOL, flight assists, lights, doors and NAV / Quantum mode, even
 when you switch them with the mouse or a joystick. The status line on the deck
-shows the ship you sit in, and the MFD tablets' ATC button reads **Request
+shows the ship you sit in. When the game sends shield levels (Star Citizen 5.0
+does, 4.10 doesn't), the shield cluster's segments show each face's charge. The MFD tablets' ATC button reads **Request
 Takeoff** while you're landed and **Request Landing** in flight. The stream is unofficial and read only: SC-Dashboard
 sends the game nothing through it, and when it's off or a patch changes it,
 the deck works as before.

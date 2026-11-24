@@ -789,7 +789,13 @@
       else if (msg.t === "opened") toast(tr(msg.dryRun ? "{0}: test mode, not opened" : "Opened {0} on the PC", msg.name));
       // Battle alerts from Star Citizen's Game.log (battle.js); they press nothing.
       else if (msg.t === "battle") { if (window.DeckBattle) window.DeckBattle.update(msg); }
-      else if (msg.t === "telemetry") { telemetry = { live: Boolean(msg.live), ship: String(msg.ship || "") }; refreshStatus(); }
+      else if (msg.t === "telemetry") {
+        telemetry = { live: Boolean(msg.live), ship: String(msg.ship || "") };
+        refreshStatus();
+        // The shield level, for the shield clusters (clusters.js); null when the game sends none.
+        window.DeckTelemetry = { shields: msg.live && msg.shields && Array.isArray(msg.shields.faces) ? msg.shields : null };
+        window.dispatchEvent(new Event("deck-telemetry"));
+      }
     };
   }
 

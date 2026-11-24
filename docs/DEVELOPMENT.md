@@ -113,7 +113,10 @@ coolers, gear, VTOL, decoupled, ESP, G-safety, speed limiter, proximity assist,
 lights, light amplification, doors, door lock, NAV and Quantum mode, and `landed`, which stays on for 3 s after the game's is_landed flickers off) are set from it with
 `setGroup()`, and presses leave those groups alone; anything else, and
 everything once the stream stops for 2 s, works from presses as before. Paired
-tablets get `{ t: "telemetry", live, ship }` (not Stream Decks), and the deck
+tablets get `{ t: "telemetry", live, ship, shields }` (not Stream Decks; `shields` is
+`{ level, faces: [front, back, left, right] }` from 0 to 1 in 5 % steps when the game sends
+them, 5.0 does and 4.10 doesn't, else `null`; the face order is a guess until a live test),
+the shield clusters light their five segments per face from it, and the deck
 adds the ship's name to its status line. `"telemetry": false` turns it off.
 
 To try it without the game, run the stand-in stream and point a dry run at it:

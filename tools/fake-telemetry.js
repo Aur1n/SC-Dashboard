@@ -30,6 +30,8 @@ function message(pairs) {
   }
   return Buffer.concat(parts);
 }
+// Floats as 4-byte little-endian values, packed one after another.
+const f32s = (list) => { const b = Buffer.alloc(list.length * 4); list.forEach((v, i) => b.writeFloatLE(v, i * 4)); return b; };
 // Availability { enabled = 1, active = 2 }.
 const avail = (on) => message([[1, true], [2, on]]);
 
@@ -43,12 +45,19 @@ function frame(n) {
   const doors = message([[1, on(5) ? 1 : 2], [2, on(10) ? 2 : 1]]);
   // 4.10 sends no master mode; its QDRV annunciator is NOMINAL (1) in NAV / Quantum mode, else OFF (2).
   const annunciators = message([[1, 1], [6, on(6, 0.5) ? 1 : 2]]);
-  const vehicle = message([[1, `${SHIP.replace(/ /g, "_")}_942761479621`], [2, SHIP.replace(/ /g, "_")], [4, 1], [5, on(2, 0.5)], [6, doors], [7, annunciators], [8, flight], [9, power]]);
+  // Shields as 5.0 sends them (4.10 doesn't): a level and four faces, draining and recharging.
+  const wave = (k) => 0.5 + 0.5 * Math.cos((Date.now() / 4000) + k);
+  const faces = [wave(0), wave(1.5), wave(3), wave(4.5)];
+  const shields = Buffer.concat([tag(1, 5), f32s([faces.reduce((a, b) => a + b) / 4]), tag(2, 2), varint(16), f32s(faces)]);
+  const vehicle = message([[1, `${SHIP.replace(/ /g, "_")}_942761479621`], [2, SHIP.replace(/ /g, "_")], [4, 1], [5, on(2, 0.5)], [6, doors], [7, annunciators], [8, flight], [9, power], [10, shields]]);
   return message([[3, message([[2, vehicle]])]]);
 }
 
 const server = http2.createServer();
+// A reader that goes away mid-stream (a server stopped) resets the connection: not a crash.
+server.on("sessionError", () => {});
 server.on("stream", (stream, headers) => {
+  stream.on("error", () => {});
   if (headers[":path"] !== "/sc.game.telemetry.v1.GameTelemetryService/TelemetryStream") {
     stream.respond({ ":status": 200, "content-type": "application/grpc" }, { waitForTrailers: true });
     stream.on("wantTrailers", () => stream.sendTrailers({ "grpc-status": "12" }));

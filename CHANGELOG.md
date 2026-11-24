@@ -5,6 +5,13 @@ section becomes the notes of its
 [GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
 before tagging a release.
 
+## Következő kiadás
+
+- **Felkészülés az 5.0-ra:** a szerver a 29420-as porton is keresi a játék
+  telemetriáját (az 5.0 PTU-útmutatók ezt állítják be a `user.cfg`-ben), és ha
+  a játék pajzsszintet küld (az 5.0 küld, a 4.10 nem), a pajzskör szegmensei a
+  négy oldal valódi töltöttségét mutatják. Adat nélkül minden marad a régi.
+
 ## 2.2.1-hu.22 (2026-11-21)
 
 - **Tűzfal: a tabletek nem zárulnak ki.** Ha a Windows rákérdezett, hogy
