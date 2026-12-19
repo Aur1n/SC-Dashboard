@@ -2,9 +2,9 @@
 // screens. The ship in the middle with its beams, the laser's power lever or the two salvage
 // heads around it.
 //
-// The game's telemetry says nothing about mining or salvage, so what's lit here (the laser, the
-// heads, the beams and their spacing) is what this deck sent. Picking Mining or Salvage again
-// puts it all back to off. Shields, hull, speed, height and hydrogen are the game's own.
+// The game's telemetry says whether the seat is in its mining or salvage mode, and nothing else
+// about either, so what's lit here (the laser, the heads, the beams and their spacing) is what
+// this deck sent. Picking Mining or Salvage again, or leaving the mode, puts it back to off. Shields, hull, speed, height and hydrogen are the game's own.
 // Buttons are the deck's; the lever holds a hold button down while a finger pulls it.
 //
 // Registering touches no page, so tools/check-grid.js can load this under Node.
@@ -14,9 +14,11 @@
   if (!DW || !DW.pilot) return;
   const { DESIGN, hologram, shipOn, put, whole, has } = DW.pilot;
 
+  const MINING = 7, SALVAGE = 11; // ActorOperatorMode in the telemetry
   const GAP = { min: 1, start: 5, max: 11 };
   // What this deck sent, kept while the page lives: paging to another screen doesn't stop a laser.
   const sent = { laser: false, left: false, right: false, fracture: false, disintegrate: false };
+  let operator = 0; // the mode the game last told
   const clear = () => { for (const k of Object.keys(sent)) sent[k] = false; };
 
   function industry(e, ctx) {
@@ -32,6 +34,7 @@
     root.appendChild(stage);
     const [left, mid, right] = stage.children;
     const mem = ctx.mem(e);
+    let pull = 0, power = 0.45; // the lever's side now, and the drawn beam's width
     if (!has(mem.gap)) mem.gap = GAP.start;
     if (!has(mem.focus)) mem.focus = 1;
 
@@ -122,7 +125,8 @@
     const modes = mid.querySelector(".pl-modes"), [shieldsN, hullN] = mid.querySelectorAll(".pl-n b"), tanks = [...mid.querySelectorAll(".pl-tanks > div")];
     modes.append(...e.modes.map((d) => key(d, { cls: "pl-mode" })));
     const pane = (i) => { stage.dataset.pane = i ? "salvage" : "mining"; [...modes.children].forEach((b, n) => b.classList.toggle("sel", n === i)); };
-    e.modes.forEach((d, i) => ctx.follow(d.id, () => { mem.pane = i; ctx.save(); clear(); letGo(); pane(i); paint(); }));
+    const turnTo = (i) => { if (i >= 0) { mem.pane = i; ctx.save(); pane(i); } clear(); letGo(); paint(); };
+    e.modes.forEach((d, i) => ctx.follow(d.id, () => turnTo(i)));
     pane(mem.pane === 1 ? 1 : 0);
 
     const sign = (def, s) => key(def, { label: s, cls: "fg-sign" });
@@ -143,6 +147,12 @@
 
     const bar = (el, text, part, level = "ok") => { put(el.children[1], text); el.dataset.level = level; el.style.setProperty("--v", `${Math.round(Math.max(0, Math.min(1, part || 0)) * 100)}%`); };
     const numbers = (d) => {
+      const op = (d && d.operator) || 0;
+      if (op && op !== operator) {
+        const was = operator; operator = op;
+        if (op === MINING || op === SALVAGE) turnTo(op === SALVAGE ? 1 : 0);
+        else if (was === MINING || was === SALVAGE) turnTo(-1);
+      }
       const f = (d && d.flight) || {}, near = has(f.alt);
       put(hullN, has(f.hull) ? `${Math.round(f.hull * 100)}%` : "—");
       bar(tanks[0], has(f.speed) ? `${whole(f.speed)} m/s` : "—", f.speed / 300);
@@ -165,7 +175,6 @@
 
     // ---------- the beams ----------
 
-    let pull = 0, power = 0.45; // the lever's side now, and the drawn beam's width
     const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Drawn by the hologram on its floor: solid with rings where it lands while on, dashed when off.
     function beams(cx, pj, t) {

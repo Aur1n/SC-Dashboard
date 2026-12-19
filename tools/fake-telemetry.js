@@ -2,7 +2,7 @@
 // it serves the same gRPC call on 127.0.0.1 and sends a made-up ship whose power, flight
 // assists, gear, doors and lights change every few seconds. For development only.
 //
-//   node tools/fake-telemetry.js [--port 2943] [--ship "Anvil Arrow"] [--faces 4] [--passphrase test-pass]
+//   node tools/fake-telemetry.js [--port 2943] [--ship "Anvil Arrow"] [--faces 4] [--operator 7] [--passphrase test-pass]
 //   node server.js --dry-run --port 8790 --telemetry-port 2943
 //
 // --faces 1 or 2 sends a bubble or a front and back shield. --passphrase refuses readers
@@ -15,6 +15,7 @@ const http2 = require("http2");
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : fallback; };
 const PORT = Number(arg("--port", 2943));
 const SHIP = String(arg("--ship", "Anvil Arrow"));
+const OPERATOR = Number(arg("--operator", 0)); // an ActorOperatorMode to hold (7 mining, 11 salvage); 0 goes between guns and missiles
 const FACES = Number(arg("--faces", 4));
 const PASSPHRASE = String(arg("--passphrase", ""));
 const FRAME_MS = 60;  // about the game's 17 frames a second
@@ -74,7 +75,7 @@ function frame(n) {
   const weapons = message([[1, message([[4, on(3)], [8, on(5)]])], [3, "All Weapons"],
     ...guns.map((name, i) => [4, message([[1, name], [2, i !== 5], [3, i !== 5 && Math.sin(t * 0.8 + i * 1.9) < 0.8], [4, true]])]),
     [5, message([[1, 1], [2, 24 - (Math.floor(t / 4) % 20)]])], [5, message([[1, 2], [2, 6 - (Math.floor(t / 9) % 6)]])]]);
-  return message([[3, message([[2, Buffer.concat([vehicle, health])]])], [4, weapons], [6, message([[2, message([[5, on(3) ? 5 : 3], [6, location]])]])]]);
+  return message([[3, message([[2, Buffer.concat([vehicle, health])]])], [4, weapons], [6, message([[2, message([[5, OPERATOR || (on(3) ? 5 : 3)], [6, location]])]])]]);
 }
 
 const server = http2.createServer();

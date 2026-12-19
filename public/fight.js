@@ -2,9 +2,10 @@
 // from above inside its shields, with the side a hit came from; the target wheel on the left,
 // countermeasures and missiles on the right, the guns along the bottom.
 //
-// What it shows comes from the game's telemetry (guns, countermeasures left, shields, hull);
-// the direction of a hit is worked out from which shield just fell. The game tells nothing
-// about the target, so nothing here pretends to. Built from pilot.js's parts and the deck's own
+// What it shows comes from the game's telemetry (guns, countermeasures left, shields, hull) and
+// its log (who hit you); the side a hit came from is worked out from which shield just fell.
+// The game doesn't tell pins, how many missiles are armed or the decoy burst, so the first two
+// are what this deck sent, and the burst is how many decoys the last launch took. Built from pilot.js's parts and the deck's own
 // buttons; a step of a finger is one tap of one button, as everywhere.
 //
 // Registering touches no page, so tools/check-grid.js can load this under Node.
@@ -14,13 +15,33 @@
   if (!DW || !DW.pilot) return;
   const { DESIGN, hologram, units, limits, loadTable, shipClass, shipOn, put, has, ORDER } = DW.pilot;
 
-  const MISSILE = 5, COMBAT = 3; // ActorOperatorMode in the telemetry
+  const MISSILE = 5, COMBAT = 3, SCANNING = 6; // ActorOperatorMode in the telemetry
   const CHEVRON = { prev: "M28 10 14 23l14 13", next: "M18 10l14 13-14 13" };
 
   // "CF-337 Panther Repeater" as "Panther": without the maker's code and the kind of gun.
   const shortName = (name) => String(name)
     .replace(/\s+(Laser|Ballistic|Distortion|Neutron|Plasma|Tachyon|Electron|Mass Driver)?\s*(Repeater|Cannon|Gatling|Scattergun|Driver)$/i, "")
     .replace(/^(?=\S*\d)\S+\s+(?=\S)/, "").trim() || String(name);
+
+  // The guns' sizes (tools/make-gun-sizes.js), by full name, else by short name where every gun
+  // of it has the same one: the telemetry writes some names longer ("Badger Laser Repeater").
+  let sizes = null, sizing = null;
+  const loadSizes = () => {
+    if (!sizing) sizing = fetch("gun-sizes.json").then((r) => (r.ok ? r.json() : null)).then((j) => {
+      const all = (j && j.sizes) || {}, short = {};
+      for (const [name, n] of Object.entries(all)) { const s = shortName(name); short[s] = short[s] === undefined || short[s] === n ? n : 0; }
+      sizes = { all, short };
+    }).catch(() => { sizing = null; });
+    return sizing;
+  };
+  const sizeOf = (name) => { const n = sizes ? sizes.all[name] || sizes.short[shortName(name)] : 0; return n ? `S${n}` : ""; };
+
+  // Kept while the page lives, as paging to another screen redraws this one.
+  const sides = new Map();          // who hit you -> the side it came from
+  let lastDrop = null;              // { i, at } the shield that fell last, until a hit claims it
+  let pins = ["", "", ""], armed = 1, burst = null, ship = "";
+  const NEAR_MS = 3000, ICONS = 6;
+  const FROM = ["from the front", "from behind", "from the left", "from the right"];
 
   function fight(e, ctx) {
     const { tr, D } = ctx;
@@ -67,7 +88,7 @@
       [...cats.children].forEach((b, n) => { b.classList.toggle("on", n === i); b.setAttribute("aria-pressed", String(n === i)); });
       wheel.innerHTML = "";
       const c = e.targets[i];
-      wheel.append(turn(c.prev, "prev"), key(e.attacker, { note: "who's shooting at you", cls: "fg-core" }), turn(c.next, "next"));
+      wheel.append(turn(c.prev, "prev"), key(c.middle, { cls: "fg-core" }), turn(c.next, "next"));
     };
     e.targets.forEach((c, i) => {
       const b = ctx.make("button", "fg-cat");
@@ -75,26 +96,71 @@
       b.addEventListener("click", () => { if (window.DeckSound) window.DeckSound.play("page"); pick(i); });
       cats.appendChild(b);
     });
-    const pins = row("fg-pins", ...e.pins.map((p, i) => {
-      const box = row("fg-pin", key(p.lock, { note: "lock", cls: "fg-lock" }), key(p.pin, { cls: "fg-set" }));
+    // A pin: "" (empty), "pinned" or "locked", as sent from here. undo takes back a press the PC
+    // skipped.
+    const undo = {};
+    const change = (def, fn) => ctx.follow(def.id, () => { const was = [pins.slice(), armed]; fn(); undo[def.id] = () => { [pins, armed] = was; }; paintSent(); });
+    const pinRow = row("fg-pins", ...e.pins.map((p, i) => {
+      const box = row("fg-pin", key(p.lock, { note: "empty", cls: "fg-lock" }), key(p.pin, { cls: "fg-set" }));
       box.firstChild.querySelector(".hud-lbl").textContent = String(i + 1);
       box.lastChild.querySelector(".hud-lbl").textContent = tr("pin");
+      change(p.pin, () => { pins[i] = pins[i] ? "" : "pinned"; });
+      change(p.lock, () => { if (!pins[i]) return; const on = pins[i] === "locked"; pins = pins.map((s) => (s === "locked" ? "pinned" : s)); if (!on) pins[i] = "locked"; });
       return box;
     }));
-    const hits = ctx.make("div", "fg-hits");
-    left.append(title("Target"), cats, wheel, title("Pinned targets"), pins, row("fg-three", ...e.target.map((d) => key(d))), hits);
+    const [unlock, hail, scan] = e.target.map((d, i) => key(d, { note: i < 2 ? "the target" : "Off", cls: i === 2 ? "fg-lamp" : "" }));
+    change(e.target[0], () => { pins = pins.map((s) => (s === "locked" ? "pinned" : s)); });
+    const hits = ctx.make("ol", "fg-hits");
+    left.append(title("Target"), cats, wheel, title("Pinned targets"), pinRow, row("fg-three", unlock, hail, scan), title("Last hits"), hits);
     pick(Math.max(0, Math.min(e.targets.length - 1, Number(mem.cat) || 0)));
-    const readout = ctx.renderChild({ type: "lasthits", id: `${e.id}-hits`, label: "Last hits" }, { x: 0, y: 0, w: 326, h: 132 });
-    if (readout) hits.appendChild(readout);
+
+    // Who hit you, from where, and how long ago.
+    const ago = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? tr("{0} s", s) : tr("{0} min", Math.round(s / 60)); };
+    function paintHits() {
+      const B = window.DeckBattle, st = B && B.state && B.state(), list = (st && st.recent) || [];
+      hits.innerHTML = "";
+      const line = (cls, text, when) => { const li = ctx.make("li", cls), a = ctx.make("span"), t = ctx.make("time"); a.textContent = text; t.textContent = when; li.append(a, t); hits.appendChild(li); };
+      list.slice(0, 3).forEach((h, i) => line(i === 0 && st.fire ? "now" : "", sides.has(h.from) ? `${tr(h.from)}, ${tr(FROM[sides.get(h.from)])}` : tr(h.from), ago(B.since(h.at))));
+      if (!list.length) line("none", tr("No hits yet"), "");
+    }
 
     // ---------- right: countermeasures, missiles ----------
 
     const count = (def, note) => { const b = key(def, { note, cls: "fg-count" }); b.insertAdjacentHTML("beforeend", "<b></b>"); return b; };
     const decoy = count(e.decoy, "against heat seekers"), noise = count(e.noise, "against radar");
-    const gimbal = key(e.gimbal, { note: " " }), stagger = key(e.stagger, { note: " " });
-    right.append(title("Countermeasures"), row("fg-two", decoy, noise), stepper(e.burst[0], e.burst[1], "Decoy burst"), key(e.panic, { note: "all decoys at once", cls: "pl-red" }),
-      title("Missiles"), stepper(e.missiles[0], e.missiles[1], "Missiles at once"), key(e.launch, { cls: "fg-launch", note: "hold" }),
-      row("fg-two fg-last", gimbal, key(e.aim), stagger, key(e.behind, { note: "hold" })));
+    const gimbal = key(e.gimbal, { note: " ", cls: "fg-lamp" }), stagger = key(e.stagger, { note: " ", cls: "fg-lamp" });
+    const lamp = (b, on, yes, no) => { b.classList.toggle("lit", on === true); put(b.querySelector(".fg-note"), on === null ? "" : tr(on ? yes : no)); };
+    const bursts = stepper(e.burst[0], e.burst[1], "Decoy burst"), atOnce = stepper(e.missiles[0], e.missiles[1], "Missiles at once");
+    for (const s of [bursts, atOnce]) s.children[1].insertAdjacentHTML("beforeend", " <b></b>");
+    const rockets = ctx.make("div", "fg-rockets", Array.from({ length: ICONS }, () => `<svg viewBox="0 0 30 62" aria-hidden="true"><path d="M15 2c5 5 6 10 6 16v24l6 10H3l6-10V18c0-6 1-11 6-16Z"/></svg>`).join(""));
+    change(e.missiles[0], () => { armed = Math.max(1, armed - 1); });
+    change(e.missiles[1], () => { armed = Math.min(ICONS, armed + 1); });
+    e.burst.forEach((d, i) => ctx.follow(d.id, () => { if (burst === null) return; const was = burst; burst = Math.max(1, burst + (i ? 1 : -1)); undo[d.id] = () => { burst = was; }; paintSent(); }));
+    let panicAt = -1e9;
+    ctx.follow(e.panic.id, () => { panicAt = performance.now(); });
+    function paintSent() {
+      pinRow.querySelectorAll(".fg-pin").forEach((b, i) => { b.dataset.pin = pins[i]; put(b.querySelector(".fg-note"), tr(pins[i] === "locked" ? "on target" : pins[i] || "empty")); });
+      [...rockets.children].forEach((r, i) => r.classList.toggle("on", i < armed));
+      put(atOnce.querySelector(".fg-word b"), String(armed));
+      put(bursts.querySelector(".fg-word b"), burst === null ? "" : String(burst));
+    }
+    D.bindControl(stage, {
+      ids: [...e.pins.flatMap((p) => [p.pin, p.lock]), e.target[0], ...e.missiles, ...e.burst].map((d) => d.id),
+      deny(id) { if (undo[id]) { undo[id](); delete undo[id]; paintSent(); } },
+    });
+    // One launch takes its decoys within a moment: what went by then is the burst.
+    let held = null, gone = 0, settle = null;
+    function countDecoys(n) {
+      if (has(held) && has(n) && n < held) {
+        gone += held - n;
+        clearTimeout(settle);
+        settle = setTimeout(() => { if (performance.now() - panicAt > 8000 && gone <= 20) { burst = gone; paintSent(); } gone = 0; }, 1500);
+      }
+      held = n;
+    }
+    right.append(title("Defense"), row("fg-two", decoy, noise), bursts, key(e.panic, { note: "all decoys at once", cls: "pl-red" }),
+      title("Missiles"), rockets, atOnce, key(e.launch, { cls: "fg-launch", note: "hold" }),
+      row("fg-two fg-last", gimbal, key(e.aim, { note: "next" }), stagger, key(e.behind, { note: "hold" })));
 
     // ---------- middle: the ship, modes, guns ----------
 
@@ -142,7 +208,7 @@
     function guns(list) {
       // Up to eight show one by one; more (a capital ship's) are put together by name.
       const by = new Map();
-      for (const [i, g] of list.entries()) { const id = list.length > 8 ? shortName(g.name) : String(i); const c = by.get(id) || { name: shortName(g.name), all: 0, ready: 0, power: 0 }; c.all++; if (g.ready) c.ready++; if (g.power) c.power++; by.set(id, c); }
+      for (const [i, g] of list.entries()) { const id = list.length > 8 ? shortName(g.name) : String(i); const c = by.get(id) || { name: shortName(g.name), full: g.name, all: 0, ready: 0, power: 0 }; c.all++; if (g.ready) c.ready++; if (g.power) c.power++; by.set(id, c); }
       const cells = [...by.values()].slice(0, 8), text = JSON.stringify(cells);
       if (rowEl._was === text) return;
       rowEl._was = text;
@@ -150,16 +216,24 @@
       for (const c of cells) {
         const el = ctx.make("div", `fg-gun ${!c.power ? "off" : c.ready ? "ok" : "wait"}`, "<b></b><span></span><i></i>");
         el.children[0].textContent = c.name;
-        el.children[1].textContent = c.all > 1 ? `${c.ready}/${c.all}` : tr(!c.power ? "no power" : c.ready ? "ready" : "waiting");
+        el.children[1].textContent = c.all > 1 ? `${c.ready}/${c.all}` : sizeOf(c.full) || tr(!c.power ? "no power" : c.ready ? "ready" : "waiting");
+        el.title = `${c.full}: ${tr(!c.power ? "no power" : c.ready ? "ready" : "waiting")}`;
         rowEl.appendChild(el);
       }
     }
+    let lastFrame = null, seen = false;
     const paint = (d) => {
+      lastFrame = d;
       const f = (d && d.flight) || {}, w = (d && d.weapons) || null;
       put(hullN, has(f.hull) ? `${Math.round(f.hull * 100)}%` : "—");
-      level(decoy, w ? w.decoy : null, 6); level(noise, w ? w.noise : null, 2);
-      put(gimbal.querySelector(".fg-note"), w && w.gimbalsLocked !== null ? tr(w.gimbalsLocked ? "locked" : "free") : "");
-      put(stagger.querySelector(".fg-note"), w && w.staggered !== null ? tr(w.staggered ? "On" : "Off") : "");
+      level(decoy, w ? w.decoy : null, 6); level(noise, w ? w.noise : null, 3);
+      countDecoys(w ? w.decoy : null);
+      lamp(gimbal, w && w.gimbalsLocked !== null ? !w.gimbalsLocked : null, "free", "fixed");
+      lamp(stagger, w && w.staggered !== null ? w.staggered : null, "On", "Off");
+      lamp(scan, d && d.operator ? d.operator === SCANNING : null, "On", "Off");
+      // Another ship: its pins and missiles are its own.
+      const cls = shipClass();
+      if (cls && cls !== ship) { if (ship) { pins = ["", "", ""]; armed = 1; burst = null; } ship = cls; paintSent(); }
       const list = (w && w.guns) || [];
       put(cap, list.length ? `${w.group ? `${tr(w.group)}, ` : ""}${tr("{0} of {1} ready").replace("{0}", String(list.filter((g) => g.ready).length)).replace("{1}", String(list.length))}` : tr(d ? "No weapon data" : "No telemetry"));
       guns(list);
@@ -171,17 +245,40 @@
     shieldLevel();
 
     if (!ctx.editing && window.DeckHolo) {
-      const sh = e.shields, faces = [sh.front, sh.back, sh.left, sh.right], FROM = ["Fire from the front", "Fire from behind", "Fire from the left", "Fire from the right"];
-      let off = null;
+      const sh = e.shields, faces = [sh.front, sh.back, sh.left, sh.right], FIRE = ["Fire from the front", "Fire from behind", "Fire from the left", "Fire from the right"];
       const scene = hologram(mid.querySelector(".pl-gl"), mid.querySelector(".pl-ov"), {
         names: ["Front", "Back", "Left", "Right"].map((n) => tr(n)), tactical: true,
-        onHit(i) { put(alarm, tr(FROM[i])); alarm.classList.add("show"); clearTimeout(off); off = setTimeout(() => alarm.classList.remove("show"), 3000); },
+        onHit(i) { lastDrop = { i, at: performance.now() }; if (!claim()) warn(tr(FIRE[i])); },
       });
       if (scene) {
         D.bindControl(mid.querySelector(".pl-gl"), { ids: [...faces, sh.reset].map((b) => b.id), deny: () => scene.hit(-1) });
         scene.onTap((i) => { if (!ctx.swiping() && D.tapStep(i === 4 ? sh.reset : faces[i])) scene.hit(i); });
       }
     }
+    // The log names who hit you, the shields tell the side; whichever comes first waits for the
+    // other a moment.
+    let off = null, hitAt = -1e9;
+    function warn(text) { put(alarm, text); alarm.classList.add("show"); clearTimeout(off); off = setTimeout(() => alarm.classList.remove("show"), 3000); }
+    function claim() {
+      const st = window.DeckBattle && window.DeckBattle.state && window.DeckBattle.state(), h = st && st.fire && st.recent[0], now = performance.now();
+      if (!h || !lastDrop || now - lastDrop.at > NEAR_MS || now - hitAt > NEAR_MS) return false;
+      sides.set(h.from, lastDrop.i);
+      warn(tr("Attack: {0}, {1}", tr(h.from), tr(FROM[lastDrop.i])));
+      paintHits();
+      return true;
+    }
+    if (!ctx.editing) {
+      shipOn(mid, "deck-battle", () => {
+        const st = window.DeckBattle.state && window.DeckBattle.state();
+        if (st && st.fire) hitAt = performance.now() - window.DeckBattle.since((st.recent[0] || { at: 0 }).at);
+        if (!claim() && st && st.fire && performance.now() - hitAt < NEAR_MS) warn(tr("Attack: {0}", tr(st.recent[0].from)));
+        paintHits();
+      });
+      const tick = setInterval(() => { if (root.isConnected) paintHits(); else if (seen) clearInterval(tick); seen = seen || root.isConnected; }, 1000);
+    }
+    paintSent();
+    paintHits();
+    loadSizes().then(() => { rowEl._was = ""; if (lastFrame) paint(lastFrame); });
     if (ctx.editing) ctx.place(root, e);
     return root;
   }

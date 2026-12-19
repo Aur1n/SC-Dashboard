@@ -324,6 +324,24 @@
     "Both": ["Ambos", "Les deux", "Beide"],
     "Speed": ["Velocidad", "Vitesse", "Tempo"],
     // ---------- the Fight screen ----------
+    "Closest": ["Más cercano", "Le plus proche", "Nächstes"],
+    "In the crosshair": ["En la mira", "Dans le viseur", "Im Fadenkreuz"],
+    "the target": ["el objetivo", "la cible", "das Ziel"],
+    "Chaff": ["Ruido", "Brouilleur", "Störkörper"],
+    "Defense": ["Defensa", "Défense", "Abwehr"],
+    "empty": ["vacío", "vide", "leer"],
+    "on target": ["fijado", "verrouillé", "erfasst"],
+    "Scan mode": ["Escaneo", "Scan", "Scan"],
+    "pinned": ["marcado", "épinglé", "gemerkt"],
+    "fixed": ["fijo", "fixe", "fest"],
+    "{0} s": ["{0} s", "{0} s", "{0} s"],
+    "{0} min": ["{0} min", "{0} min", "{0} Min."],
+    "Attack: {0}": ["Ataque: {0}", "Attaque : {0}", "Angriff: {0}"],
+    "Attack: {0}, {1}": ["Ataque: {0}, {1}", "Attaque : {0}, {1}", "Angriff: {0}, {1}"],
+    "from the front": ["por delante", "de l'avant", "von vorn"],
+    "from behind": ["por detrás", "de l'arrière", "von hinten"],
+    "from the left": ["por la izquierda", "de gauche", "von links"],
+    "from the right": ["por la derecha", "de droite", "von rechts"],
     "Decoys": ["Señuelos", "Leurres", "Täuschkörper"],
     "Panic": ["Pánico", "Panique", "Panik"],
     "Fire missiles": ["Lanzar misiles", "Tirer missiles", "Raketen abfeuern"],
@@ -863,6 +881,24 @@
     "Beam spacing": "Sugarak távolsága",
     "Both": "Mindkettő",
     "Speed": "Sebesség",
+    "Closest": "Legközelebbi",
+    "In the crosshair": "Célkeresztben",
+    "the target": "a célt",
+    "Chaff": "Zaj",
+    "Defense": "Védelem",
+    "empty": "üres",
+    "on target": "befogva",
+    "Scan mode": "Letapogatás",
+    "pinned": "kitűzve",
+    "fixed": "rögzített",
+    "{0} s": "{0} mp",
+    "{0} min": "{0} p",
+    "Attack: {0}": "Támad: {0}",
+    "Attack: {0}, {1}": "Támad: {0}, {1}",
+    "from the front": "elölről",
+    "from behind": "hátulról",
+    "from the left": "balról",
+    "from the right": "jobbról",
     "Pilot screen": "Pilóta képernyő",
     "Fight screen": "Harc képernyő",
     "On": "be",
@@ -1327,7 +1363,7 @@
       if (row) out = row[COLUMN[lang]] || text;
       else if (text.endsWith(" (iPhone)") && T[text.slice(0, -9)]) out = `${T[text.slice(0, -9)][COLUMN[lang]] || text.slice(0, -9)} (iPhone)`;
     }
-    return args.length ? String(out).replace("{0}", args[0]) : out;
+    return args.reduce((s, a, i) => s.replace(`{${i}}`, () => a), String(out));
   }
 
   // Translates the page's fixed text (Deck settings, the intro, the voice list) outside the

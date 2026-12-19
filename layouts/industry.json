@@ -12,7 +12,8 @@
       "industry",
       "pilot",
       "fight"
-    ]
+    ],
+    "tabs": true
   },
   "chrome": [
     {
@@ -119,6 +120,7 @@
   "panels": {
     "industry": {
       "title": "Industry screen",
+      "tab": "Industry",
       "cols": 12,
       "wide": true,
       "elements": [
@@ -531,6 +533,7 @@
     },
     "pilot": {
       "title": "Pilot screen",
+      "tab": "Pilot",
       "cols": 12,
       "wide": true,
       "elements": [
@@ -1318,6 +1321,7 @@
     },
     "fight": {
       "title": "Fight screen",
+      "tab": "Fight",
       "cols": 12,
       "wide": true,
       "elements": [
@@ -1391,6 +1395,45 @@
                 "scAction": "v_target_cycle_hostile_fwd",
                 "mode": "tap",
                 "color": "red"
+              },
+              "middle": {
+                "id": "fg-closest-hostile",
+                "label": "Closest",
+                "keys": "rctrl+l",
+                "scAction": "v_target_cycle_hostile_reset",
+                "mode": "tap"
+              }
+            },
+            {
+              "label": "Attacker",
+              "prev": {
+                "id": "tg-attacker",
+                "icon": "target",
+                "label": "Prev Attacker",
+                "voice": [
+                  "previous attacker"
+                ],
+                "keys": "ralt+4",
+                "scAction": "v_target_cycle_attacker_back",
+                "mode": "tap",
+                "color": "red"
+              },
+              "next": {
+                "id": "tg-next-attacker",
+                "icon": "next-attacker",
+                "label": "Next Attacker",
+                "short": "Attacker",
+                "color": "red",
+                "keys": "4",
+                "scAction": "v_target_cycle_attacker_fwd",
+                "mode": "tap"
+              },
+              "middle": {
+                "id": "fg-closest-attacker",
+                "label": "Closest",
+                "keys": "rctrl+i",
+                "scAction": "v_target_cycle_attacker_reset",
+                "mode": "tap"
               }
             },
             {
@@ -1413,6 +1456,13 @@
                 "short": "In view",
                 "keys": "t",
                 "scAction": "v_target_cycle_in_view_fwd",
+                "mode": "tap"
+              },
+              "middle": {
+                "id": "fg-closest-in-view",
+                "label": "In the crosshair",
+                "keys": "rctrl+m",
+                "scAction": "v_target_cycle_in_view_reset",
                 "mode": "tap"
               }
             },
@@ -1438,6 +1488,13 @@
                 "color": "green",
                 "keys": "6",
                 "scAction": "v_target_cycle_friendly_fwd",
+                "mode": "tap"
+              },
+              "middle": {
+                "id": "fg-closest-friendly",
+                "label": "Closest",
+                "keys": "rctrl+n",
+                "scAction": "v_target_cycle_friendly_reset",
                 "mode": "tap"
               }
             },
@@ -1466,6 +1523,13 @@
                 "keys": "7",
                 "scAction": "v_target_cycle_all_fwd",
                 "mode": "tap"
+              },
+              "middle": {
+                "id": "fg-closest-all",
+                "label": "Closest",
+                "keys": "rctrl+o",
+                "scAction": "v_target_cycle_all_reset",
+                "mode": "tap"
               }
             },
             {
@@ -1493,18 +1557,16 @@
                 "keys": "r",
                 "scAction": "v_target_cycle_subitem_fwd",
                 "mode": "tap"
+              },
+              "middle": {
+                "id": "fg-sub-reset",
+                "label": "Main target",
+                "keys": "lalt+r",
+                "scAction": "v_target_cycle_subitem_reset",
+                "mode": "tap"
               }
             }
           ],
-          "attacker": {
-            "id": "tg-next-attacker",
-            "icon": "next-attacker",
-            "label": "Attacker",
-            "color": "red",
-            "keys": "4",
-            "scAction": "v_target_cycle_attacker_fwd",
-            "mode": "tap"
-          },
           "pins": [
             {
               "lock": {
@@ -1601,10 +1663,10 @@
               "color": "blue"
             },
             {
-              "id": "fg-sub-reset",
-              "label": "Main target",
-              "keys": "lalt+r",
-              "scAction": "v_target_cycle_subitem_reset",
+              "id": "fg-scan",
+              "label": "Scan mode",
+              "keys": "v",
+              "scAction": "v_toggle_scan_mode",
               "mode": "tap"
             }
           ],
@@ -1626,7 +1688,7 @@
             "id": "cb-noise",
             "anim": "burst",
             "icon": "noise",
-            "label": "Noise",
+            "label": "Chaff",
             "voice": [
               "chaff",
               "launch noise"

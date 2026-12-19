@@ -79,6 +79,7 @@ Never edit these by hand; change the source and rerun the tool:
 | `layouts/hud-phone.json` (a hidden copy of the grid layout) | `layouts/hud.json`, `tools/make-phone-layout.js` | `node tools/make-phone-layout.js` |
 | starter and ship layouts and Dashboards (`combat*.json`, `mining-salvage*.json`, `hauling-exploration*.json`, `prospector*.json`, `vulture*.json`, `dashboards.json`) | `hud.json`, `tools/make-starter-layouts.js` | `node tools/make-starter-layouts.js` (after the phone layout) |
 | `layouts/pilot.json`, `layouts/fight.json`, `layouts/industry.json` | `layouts/hud.json`, `tools/make-pilot-layout.js` | `node tools/make-pilot-layout.js` |
+| `public/gun-sizes.json` (ship guns' sizes) | the Star Citizen Wiki's API | `node tools/make-gun-sizes.js` (after a patch with new guns) |
 | `public/ship-power.json` (power units per ship) | the Star Citizen Wiki's API | `node tools/make-ship-power.js` (after a patch; a few minutes) |
 | `keybinds/SC-Dashboard-StarCitizen.xml` | every button's `scAction` and keys | `node tools/make-profile.js` |
 

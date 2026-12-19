@@ -461,6 +461,9 @@ html[data-keys] .hud-lever > .hud-key { top: 0; right: 0; }
   .hud-level.denied .lvl-track, .hud-fader.denied .lvl-track { animation: none; }
 }
 .hud-pager { left: 0; right: 0; bottom: 0; height: var(--pager-h, 44px); }
+.hud-tabs { position: absolute; display: flex; gap: 4px; box-sizing: border-box; }
+.hud-tab { flex: 1; min-width: 0; border: 0; background: none; color: var(--ink-dim); font: 400 15px/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
+.hud-tab.on { color: var(--ink); box-shadow: inset 0 -3px 0 var(--accent); }
 .hud-pager .prev { left: 0; }
 .hud-pager .next { right: 0; }
 .hud-pager .title {

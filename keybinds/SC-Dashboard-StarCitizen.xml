@@ -320,17 +320,32 @@
   <action name="v_target_cycle_all_back">
    <rebind input="kb1_lalt+7"/>
   </action>
+  <action name="v_target_cycle_all_reset">
+   <rebind input="kb1_rctrl+o"/>
+  </action>
   <action name="v_target_cycle_attacker_back">
    <rebind input="kb1_ralt+4"/>
+  </action>
+  <action name="v_target_cycle_attacker_reset">
+   <rebind input="kb1_rctrl+i"/>
   </action>
   <action name="v_target_cycle_friendly_back">
    <rebind input="kb1_lalt+6"/>
   </action>
+  <action name="v_target_cycle_friendly_reset">
+   <rebind input="kb1_rctrl+n"/>
+  </action>
   <action name="v_target_cycle_hostile_back">
    <rebind input="kb1_lalt+5"/>
   </action>
+  <action name="v_target_cycle_hostile_reset">
+   <rebind input="kb1_rctrl+l"/>
+  </action>
   <action name="v_target_cycle_in_view_back">
    <rebind input="kb1_lalt+v"/>
+  </action>
+  <action name="v_target_cycle_in_view_reset">
+   <rebind input="kb1_rctrl+m"/>
   </action>
   <action name="v_target_cycle_subitem_back">
    <rebind input="kb1_lalt+8"/>

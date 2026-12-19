@@ -13,10 +13,16 @@ before tagging a release.
   addig változtat, amíg húzod, mellette a lézer, a repesztés és a kinyerés, a három modul, a
   szkennelés és a radarjel. Mentés: a két fej külön indítható és állítható, a sugarak
   távolsága, a törés és a bontás. A játék a bányászatról és a mentésről nem küld adatot, ezért
-  a képernyő azt mutatja, amit a tabletről indítottál. A fejek állításához, a töréshez, a
+  a képernyő azt mutatja, amit a tabletről indítottál. Ha a játékban bányász vagy mentő módba
+  váltasz, magától a megfelelő oldalra áll. A fejek állításához, a töréshez, a
   bontáshoz és a sugár irányához telepítsd újra a billentyűprofilt.
-- **Egy tableten is elérhető minden új képernyő.** A Pilóta, a Harc és az Ipar alján lapozó van, a
-  két nyíllal közvetlenül átválthatsz a következőre.
+- **A Harc képernyő a látványterv szerint.** Hatféle célpont két sorban, a tárcsa közepén a
+  **Legközelebbi**. A kitűzött célokon látszik, melyik üres, kitűzött vagy befogott. Az utolsó
+  találatok és a riasztás kiírja, ki támad és honnan. Rakétaikonok mutatják, hány indul
+  egyszerre, a csali sorozat mellett ott a száma, a fegyvereken a méretük. A Legközelebbi
+  gombhoz telepítsd újra a billentyűprofilt.
+- **Egy tableten is elérhető minden új képernyő.** A Pilóta, a Harc és az Ipar alján fülek
+  vannak, egy koppintással átválthatsz bármelyikre.
 - A három új képernyő alacsony kijelzőn is elfér, nem csúszik ki az alja.
 - **Látszik, melyik tablet mit mutat.** Az app naplója a tablet csatlakozásakor kiírja a
   rajta kiválasztott elrendezést is, mert a frissítés ezt nem cseréli le.

@@ -1061,6 +1061,22 @@
 
       const last = region === f.regions[f.regions.length - 1];
       const toggle = last && f.canToggle && !D.preview;
+      // "tabs": true: a layout of a few screens names each on a tab of its own.
+      if (layout.grid.tabs === true && ids.length > 1) {
+        const tabs = make("div", "hud-pager hud-tabs");
+        tabs.setAttribute("role", "tablist");
+        ids.forEach((id, i) => {
+          const p = layout.panels[id] || {}, b = make("button", `hud-tab${i === idx ? " on" : ""}`);
+          b.type = "button";
+          b.setAttribute("role", "tab");
+          b.setAttribute("aria-selected", String(i === idx));
+          b.textContent = tr(p.tab || p.title || "");
+          b.onclick = () => { if (i !== idx) page(region.id, i - idx); };
+          tabs.appendChild(b);
+        });
+        el.appendChild(tabs);
+        return el;
+      }
       const pager = make("div", `hud-pager${toggle ? " has-mode" : ""}`,
         `<button type="button" class="hud-btn s-pg prev" aria-label="${tr("Previous panel")}">${D.deckIcon("chev-left")}</button>
          <div class="title"><span></span><div class="dots"></div></div>

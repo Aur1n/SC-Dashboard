@@ -170,6 +170,7 @@
     state = st;
     alert(String(msg.event || ""), st);
     refresh();
+    window.dispatchEvent(new CustomEvent("deck-battle", { detail: String(msg.event || "") })); // fight.js
   }
   // Disconnected: what was shown may be out of date.
   function offline() { hide(); }
@@ -193,5 +194,5 @@
     else hookSwitch();
   }
 
-  if (typeof window !== "undefined") window.DeckBattle = { update, offline, on };
+  if (typeof window !== "undefined") window.DeckBattle = { update, offline, on, state: () => (on() ? state : null), since: (at) => Math.max(0, Date.now() - skew - at) };
 })();

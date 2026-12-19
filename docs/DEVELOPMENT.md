@@ -130,7 +130,8 @@ change, at most five times a second, until it sends `false`. `readFlight()` in
 The Pilot layout (`layouts/pilot.json`) is one widget, `pilot` in `public/pilot.js`,
 over the whole screen. `"skin": "pilot"` in the layout sets `data-skin` on the canvas, for a
 look of its own in every theme (`public/pilot.css`). (`"grid": { "pager": false }` drops the
-pager bar, for a layout of one screen.) `tools/make-pilot-layout.js` puts the Pilot, Fight and
+pager bar, for a layout of one screen; `"tabs": true` makes it a tab per panel, by its `tab`
+or `title`.) `tools/make-pilot-layout.js` puts the Pilot, Fight and
 Industry screens in all three of their layouts, each with its own first; ids are unique in a
 layout, so a later screen's copy of a button gets a prefix. The Pilot screen's power
 columns count the taps they send, since the telemetry has no unit counts; a denied press
@@ -139,9 +140,12 @@ set }` and the server passes it to the others as `{ t: "units", ships }`. The Fi
 (`layouts/fight.json`, `public/fight.js`) is built from the same parts (`DeckWidgets.pilot`);
 its guns and countermeasures come with the `flight` message's `weapons`, and the direction
 of a hit is the shield face that fell the most since the last frame. The Industry layout
-(`layouts/industry.json`, `public/industry.js`) adds mining and salvage. The telemetry has
-nothing about either (only an operator mode, whose numbers for them aren't known yet), so it
-shows what the deck sent; its power lever sends the `down` and `up` of a held button.
+(`layouts/industry.json`, `public/industry.js`) adds mining and salvage. The telemetry only
+has their operator modes (7 and 11, `ActorOperatorMode`), which turn the screen to the right
+side, so the rest shows what the deck sent; its power lever sends the `down` and `up` of a
+held button. The Fight screen's last hits join two sources: who, from `Game.log`
+(`DeckBattle.state()`), and the side, from the shields. Its gun sizes come from
+`public/gun-sizes.json` (`tools/make-gun-sizes.js`).
 
 Since 5.0 each call needs `authorization: Bearer <passphrase>`. The passphrase is a
 secret: the app window keeps it in `%APPDATA%\SC-Dashboard\telemetry.dat`, encrypted
