@@ -5,6 +5,11 @@ section becomes the notes of its
 [GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
 before tagging a release.
 
+## Következő kiadás
+
+- **Frissítés után a tablet mindig az új oldalt tölti be.** Eddig egy
+  visszaállított böngészőlap a régit vehette elő, és az új elemek helye üres maradt.
+
 ## 2.2.1-hu.25 (2026-12-19)
 
 - **Repülési műszerek a tableten.** Az MFD-tabletek Repülés paneljén a játék

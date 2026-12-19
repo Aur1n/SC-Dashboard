@@ -1539,9 +1539,11 @@ const server = http.createServer((req, res) => {
   const body = rel.startsWith("public/layouts/") ? readBundled(rel.slice("public/".length))
     : rel.startsWith("public/") ? readBundled(rel) : null;
   if (!body) { res.writeHead(404); res.end("not found"); return; }
-  // no-cache: a tablet asks again on every load, so an update never leaves it with an old
-  // app.js that no longer matches the server (a few hundred KB on the home network).
-  res.writeHead(200, { "Content-Type": MIME[path.extname(rel)] || "application/octet-stream", "Cache-Control": "no-cache" });
+  // no-store: a tablet fetches everything on every load, so an update never leaves it with an
+  // old app.js that no longer matches the server (a few hundred KB on the home network).
+  // no-cache isn't enough: a browser that brings back a closed tab may take its copy without
+  // asking, and the old page then leaves new widgets in the layout blank.
+  res.writeHead(200, { "Content-Type": MIME[path.extname(rel)] || "application/octet-stream", "Cache-Control": "no-store" });
   res.end(body);
 });
 
