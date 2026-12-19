@@ -39,11 +39,13 @@
     return loading;
   }
   // The ship to show ({ cls, top, holo, size }), or null for the plain silhouette. A ship the
-  // game names but that has no pictures shows none, rather than some other ship.
+  // game names but that has no pictures shows none, rather than some other ship. A special
+  // edition (ANVL_Lightning_F8C_Exec_Stealth) is its base ship in other paint, so it shows that.
+  const EDITION = /_(Collector|Exec|Executive|Display|BIS\d+|BTALA|CitizenCon\d+|Emerald|Pink|Yellow|Dunestalker|Snowblind|Plat|Showdown|FW_\d+|TSG|PIR|Civilian|Pirate|Heartseeker|Wildfire)(_.*)?$/;
   function current() {
     if (!list || !list.length) return null;
     const game = lastGame;
-    if (game) return list.find((s) => s.cls === game) || null;
+    if (game) return list.find((s) => s.cls === game) || list.find((s) => s.cls === game.replace(EDITION, "")) || null;
     return list.find((s) => s.cls === picked) || list[0];
   }
   function changed() {
