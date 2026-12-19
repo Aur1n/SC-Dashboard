@@ -5,7 +5,7 @@ section becomes the notes of its
 [GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
 before tagging a release.
 
-## Következő kiadás
+## 2.2.1-hu.27 (2026-12-19)
 
 - **Új elrendezés: Pilóta.** Egy fekvő tablet, egyetlen képernyő a repüléshez. Középen a
   hajó forgatható hologramja áll az iránytűn, körülötte a sebesség, a magasság és a négy
