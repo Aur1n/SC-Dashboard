@@ -305,8 +305,8 @@ example `LIVE: C:\Program Files\Roberts Space Industries\StarCitizen\LIVE`).
 **Change...** picks another folder (the `StarCitizen` folder, one channel's
 folder, or the folder holding `StarCitizen`), and **Reset to automatic** goes
 back. Your keybinds, **Install keybind profile** and battle alerts' Game.log
-all come from that folder. Deck settings on the tablet shows it too, under
-**Battle alerts**.
+all come from that folder. Deck settings on the tablet shows it too, on the
+**PC** page.
 
 <details>
 <summary>Buttons to double-check</summary>
@@ -736,7 +736,7 @@ profiles for every Stream Deck from the Mini to the + XL, in all 12
 manufacturer themes. It's a separate paid product, available on the
 [Elgato Marketplace](https://marketplace.elgato.com).
 With the plugin, presses go through SC-Dashboard like a tablet's, with the same
-focus check, and a tablet with **Follow Stream Deck scenes** on (under
+focus check, and a tablet with **Follow Stream Deck scenes** on (on
 the **PC** page of Deck settings) flips to the scene picked on the Stream Deck.
 The Stream Deck downloads from SC-Dashboard 2.0 and earlier releases keep working.
 
