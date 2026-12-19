@@ -281,6 +281,7 @@
     "In All, tap Arrange and drag emotes onto this tab.": ["En Todos, toca Ordenar y arrastra emotes sobre esta pestaña.", "Dans Tous, touchez Organiser et faites glisser des emotes sur cet onglet.", "Tippe in Alle auf Anordnen und zieh Emotes auf diesen Tab."],
 
     // ---------- flight instruments ----------
+    "This page is out of date. Close it and open the deck again.": ["Esta página está desactualizada. Ciérrala y abre el deck de nuevo.", "Cette page n'est plus à jour. Fermez-la et rouvrez le deck.", "Diese Seite ist veraltet. Schließe sie und öffne das Deck neu."],
     "Flight instruments": ["Instrumentos de vuelo", "Instruments de vol", "Fluginstrumente"],
     "G-load": ["Carga G", "Charge G", "G-Last"],
     "peak": ["pico", "pic", "Spitze"],
@@ -683,6 +684,7 @@
     "Kill": "Kilövés",
     "Last hits": "Utolsó találatok",
     "No ship": "Nincs hajó",
+    "This page is out of date. Close it and open the deck again.": "Ez az oldal elavult. Zárd be, és nyisd meg újra a vezérlőpultot.",
     "Flight instruments": "Repülési műszerek",
     "G-load": "G-terhelés",
     "peak": "csúcs",

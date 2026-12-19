@@ -596,3 +596,5 @@ html[data-keys][data-large] .hud-key { font-size: 10px; }
 .hud-btn.lbl-off .hud-ico svg { width: 30px; height: 30px; }
 .s-tile.lbl-off .hud-ico svg { width: 28px; height: 28px; }
 .lbl-off .lvl-cap .hud-ico:not(:empty) + .t, .lbl-off .fd-head .hud-ico:not(:empty) + .t, .lbl-off .cl-word { display: none; }
+/* Where a layout has a widget this page does not know (canvas.js fallback). */
+.hud-unknown { position: absolute; display: grid; place-items: center; padding: 12px; box-sizing: border-box; text-align: center; color: var(--amber); border: 1px dashed color-mix(in srgb, var(--amber) 50%, transparent); font: 600 14px/1.3 var(--font-body); }

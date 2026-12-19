@@ -486,7 +486,13 @@
         if (!top && typeof n.id === "string" && typeof n.keys === "string") { if (!seen.has(n.id)) { seen.add(n.id); defs.push(n); } return; }
         for (const v of Object.values(n)) if (v && typeof v === "object") walk(v);
       })(e, true);
-      if (!defs.length) return null;
+      if (!defs.length) {
+        // A widget this page doesn't know: most likely an older page kept by the browser.
+        if (!e.type || R[e.type]) return null;
+        const note = make("div", "hud-unknown");
+        note.textContent = tr("This page is out of date. Close it and open the deck again.");
+        return box(note, e);
+      }
       const w = e.w * kx * rkx, h = e.h * ky;
       const cols = Math.max(1, Math.min(defs.length, Math.round(Math.sqrt((defs.length * w) / (h * 1.6))) || 1));
       return R.grid({ ...e, cols, compact: cls === "small" || h / Math.ceil(defs.length / cols) < 80, buttons: defs });

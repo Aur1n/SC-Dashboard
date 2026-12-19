@@ -8,7 +8,7 @@ before tagging a release.
 ## Következő kiadás
 
 - **Frissítés után a tablet mindig az új oldalt tölti be.** Eddig egy
-  visszaállított böngészőlap a régit vehette elő, és az új elemek helye üres maradt.
+  visszaállított böngészőlap a régit vehette elő, és az új elemek helye üres maradt. Ha egy oldal mégis elavult, az üres hely helyett ezt ki is írja.
 
 ## 2.2.1-hu.25 (2026-12-19)
 
