@@ -201,6 +201,34 @@ function readFlight(buf) {
   return { flight, quantum, location, weapons, operator: state ? num(state, 5) : 0 };
 }
 
+// You, on foot or seated, for the On foot screen: vital signs, the air around you and your
+// CrimeStat. Gauges are parts of full (0 to 1). The stream also has your name and balance;
+// those aren't read, as a deck is often in view of a camera.
+function readActor(buf) {
+  const actor = msg(fields(buf), 6);
+  if (!actor) return null;
+  const round = (n, digits) => { const p = 10 ** digits; return Math.round(n * p) / p; };
+  const v = msg(actor, 1), state = msg(actor, 2), env = msg(actor, 3);
+  const part = (no) => { const g = v && msg(v, no), max = g ? float(g, 2) : 0; return max > 0 ? round(Math.max(0, Math.min(1, float(g, 1) / max)), 2) : null; };
+  const body = v && msg(v, 5);
+  return {
+    move: state ? ["", "foot", "eva", "seat"][num(state, 1)] || "" : "", crime: state ? num(state, 8) : 0,
+    health: part(1), oxygen: part(2), food: part(3), water: part(4), body: body ? round(float(body, 1), 1) : null,
+    heart: v ? round(float(v, 7), 0) : null, gravity: v ? round(float(v, 8), 2) : null, pressure: v ? round(float(v, 9), 2) : null, drunk: v ? num(v, 10) : 0,
+    outside: env ? round(float(env, 1), 0) : null, radiation: env ? round(float(env, 2), 2) : null, air: env ? bool(env, 3) : null,
+  };
+}
+// The contract you track, or null. The game sends its details once for each revision, so the
+// stream keeps them (`was`) until the revision changes.
+function readContract(buf, was) {
+  const actor = msg(fields(buf), 6), state = actor && msg(actor, 2), c = state && msg(state, 7);
+  if (!c) return null;
+  const d = msg(c, 2), revision = num(c, 1);
+  if (!d) return was && was.revision === revision ? was : null;
+  const goal = msg(d, 4);
+  return { revision, title: str(d, 2), giver: str(d, 3), goal: goal ? str(goal, 1) : "", done: num(d, 5), of: num(d, 6), ends: num(d, 7) };
+}
+
 // To the nearest 5 %: the deck shows five steps per face, and finer values would only send
 // the tablets a message a frame while shields recharge.
 const round2 = (n) => Math.round(Math.max(0, Math.min(1, n)) * 20) / 20;
@@ -225,7 +253,7 @@ const isPassphrase = (text) => typeof text === "string" && /^[!-~]([ -~]{0,126}[
 // isn't read: "missing" or "wrong" (the passphrase), "unset" (the game has none yet), else "".
 function create({ ports = [2942, 29420], passphrase = "", onUpdate = () => {}, log = () => {} } = {}) {
   let session = null, timer = null, staleTimer = null, stopped = true;
-  let portIndex = 0, reported = "", landedAt = 0, vehicleAt = 0, newest = null;
+  let portIndex = 0, reported = "", landedAt = 0, vehicleAt = 0, newest = null, contract = null;
   let secret = isPassphrase(passphrase) ? passphrase : "";
   let st = { live: false, vehicle: false, ship: "", shipClass: "", groups: {}, shields: null, problem: "" };
 
@@ -300,6 +328,7 @@ function create({ ports = [2942, 29420], passphrase = "", onUpdate = () => {}, l
           let frame;
           try { frame = readFrame(body); } catch (err) { note(`Telemetry: a frame didn't read (${err.message})`); continue; }
           newest = body;
+          try { contract = readContract(body, contract); } catch { contract = null; }
           if (!heard) { heard = true; note(`Telemetry: reading the game on port ${port}.`); }
           clearTimeout(staleTimer);
           staleTimer = setTimeout(() => set({ ...st, live: false }), STALE_MS);
@@ -339,9 +368,14 @@ function create({ ports = [2942, 29420], passphrase = "", onUpdate = () => {}, l
       if (!st.live || !newest) return null;
       try { return readFlight(newest); } catch { return null; }
     },
+    // You and the contract you track, the same way.
+    actor() {
+      if (!st.live || !newest) return null;
+      try { const a = readActor(newest); return a && { ...a, contract }; } catch { return null; }
+    },
     // True while frames arrive from a vehicle and the last one told this group.
     owns: (group) => st.live && st.vehicle && Object.prototype.hasOwnProperty.call(st.groups, group),
   };
 }
 
-module.exports = { create, readFrame, readFlight, fields };
+module.exports = { create, readFrame, readFlight, readActor, readContract, fields };

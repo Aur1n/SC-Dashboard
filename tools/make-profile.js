@@ -215,6 +215,10 @@ const ACTIONMAPS = {
   v_target_toggle_lock_index_1: ["spaceship_targeting"], v_target_toggle_lock_index_2: ["spaceship_targeting"], v_target_toggle_lock_index_3: ["spaceship_targeting"],
   v_target_cycle_subitem_reset: ["spaceship_targeting_advanced"],
   v_weapon_staggered_fire_toggle: ["spaceship_weapons"],
+  // The On foot and Talk screens.
+  select_primary_pit: ["player"], select_secondary_pit: ["player"], select_sidearm_pit: ["player"], select_meleeweapon_pit: ["player"], select_gadget_pit: ["player"], selectUnarmedCombat: ["player"], reload: ["player"], weapon_change_firemode: ["player"], holster: ["player"], toggle_lowered: ["player"], ammoRepool: ["player"], toggle_flashlight: ["player"], toggleAttachHelmet: ["player"], downedRevivalRequest: ["player"],
+  pc_qs_grenades: ["player_choice"], pc_qs_consumables: ["player_choice"], pc_pit_looting: ["player_choice"],
+  foip_viewownplayer: ["player_input_optical_tracking"], foip_recalibrate: ["player_input_optical_tracking"],
   // The middle of the Fight screen's target wheel.
   ...Object.fromEntries(["hostile", "attacker", "in_view", "friendly", "all"].map((kind) => [`v_target_cycle_${kind}_reset`, ["spaceship_targeting_advanced"]])),
   // The Industry screen's salvage side: aiming each head, the structure tools and the beam.
@@ -320,6 +324,10 @@ const DEFAULTS = {
   v_target_toggle_lock_index_3: "3",
   v_target_cycle_subitem_reset: "lalt+r",
   v_salvage_toggle_gimbal_mode: "g",
+  // The On foot and Talk screens, all on the game's own keys (Holster and Loot are a long press).
+  select_primary_pit: "1", select_secondary_pit: "2", select_sidearm_pit: "3", select_meleeweapon_pit: "v", select_gadget_pit: "5", selectUnarmedCombat: "6", reload: "r", weapon_change_firemode: "b", holster: "r", toggle_lowered: "lalt+r", ammoRepool: "lalt+1", toggle_flashlight: "t", toggleAttachHelmet: "lalt+h", downedRevivalRequest: "m",
+  pc_qs_grenades: "g", pc_qs_consumables: "4", pc_pit_looting: "i",
+  foip_viewownplayer: "np_subtract", foip_recalibrate: "np_multiply",
 };
 
 // Maps that are active together (data/sc-contexts.json, shared with the merged profile in

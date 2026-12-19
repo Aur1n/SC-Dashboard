@@ -1528,7 +1528,7 @@ const server = http.createServer((req, res) => {
     const phone = url.searchParams.get("device") === "phone";
     const layouts = [];
     // The one-screen layouts first: they're easily missed, and "Combat" reads like "Fight".
-    const first = ["layouts/pilot.json", "layouts/fight.json", "layouts/industry.json"];
+    const first = ["layouts/pilot.json", "layouts/fight.json", "layouts/industry.json", "layouts/on-foot.json", "layouts/talk.json"];
     for (const file of [...first, ...layoutFiles().filter((f) => !first.includes(f))]) {
       try {
         const l = JSON.parse(readConfigFile(file));
@@ -1892,7 +1892,7 @@ setInterval(() => {
   const readers = [...tablets].filter((c) => c.wantsFlight);
   if (!readers.length) return;
   const now = telemetry.flight();
-  const text = JSON.stringify({ t: "flight", live: Boolean(now), flight: now && now.flight, quantum: now && now.quantum, weapons: now && now.weapons, operator: now ? now.operator : 0 });
+  const text = JSON.stringify({ t: "flight", live: Boolean(now), flight: now && now.flight, quantum: now && now.quantum, weapons: now && now.weapons, operator: now ? now.operator : 0, actor: now && telemetry.actor(), location: now && now.location });
   for (const c of readers) if (c.flightSent !== text) { c.flightSent = text; c.send(JSON.parse(text)); }
 }, FLIGHT_MS).unref();
 

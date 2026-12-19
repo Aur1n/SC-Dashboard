@@ -12,7 +12,7 @@
   "use strict";
   const DW = (typeof window !== "undefined" && window.DeckWidgets) || null;
   if (!DW || !DW.pilot) return;
-  const { DESIGN, hologram, shipOn, put, whole, has } = DW.pilot;
+  const { DESIGN, hologram, shipOn, put, whole, has, tone } = DW.pilot;
 
   const MINING = 7, SALVAGE = 11; // ActorOperatorMode in the telemetry
   const GAP = { min: 1, start: 5, max: 11 };
@@ -194,11 +194,11 @@
       };
       if (stage.dataset.pane === "mining") {
         power = Math.max(0.06, Math.min(1, power + pull * 0.012));
-        ray(0, 0, sent.laser, mem.type ? "#7fe3b0" : "#ffbe5c", 4 + power * 11, "#2f6ea8");
+        ray(0, 0, sent.laser, mem.type ? "#7fe3b0" : "#ffbe5c", 4 + power * 11, tone("#2f6ea8"));
         return;
       }
       [["left", -1, 0], ["right", 1, 2]].forEach(([name, side, at]) =>
-        ray(side * 6, side * mem.gap * 1.6, sent[name], "#6fdcff", 6, mem.focus === 1 || mem.focus === at ? "#8fcbff" : "#24578a"));
+        ray(side * 6, side * mem.gap * 1.6, sent[name], tone("#6fdcff"), 6, tone(mem.focus === 1 || mem.focus === at ? "#8fcbff" : "#24578a")));
     }
 
     // ---------- the lever ----------

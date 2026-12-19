@@ -11,6 +11,8 @@
     "full": [
       "fight",
       "industry",
+      "onfoot",
+      "talk",
       "pilot"
     ],
     "tabs": true
@@ -1112,6 +1114,615 @@
               "mode": "tap"
             }
           }
+        }
+      ]
+    },
+    "onfoot": {
+      "title": "On foot screen",
+      "tab": "On foot",
+      "cols": 12,
+      "wide": true,
+      "elements": [
+        {
+          "type": "onfoot",
+          "id": "ft-screen",
+          "label": "On foot screen",
+          "at": [
+            0,
+            0
+          ],
+          "span": [
+            12,
+            8
+          ],
+          "guns": [
+            {
+              "id": "ft-primary",
+              "label": "Primary",
+              "keys": "1",
+              "scAction": "select_primary_pit",
+              "mode": "tap"
+            },
+            {
+              "id": "ft-secondary",
+              "label": "Secondary",
+              "keys": "2",
+              "scAction": "select_secondary_pit",
+              "mode": "tap"
+            },
+            {
+              "id": "ft-sidearm",
+              "label": "Sidearm",
+              "keys": "3",
+              "scAction": "select_sidearm_pit",
+              "mode": "tap"
+            }
+          ],
+          "hands": [
+            {
+              "id": "ft-melee",
+              "label": "Melee",
+              "keys": "v",
+              "scAction": "select_meleeweapon_pit",
+              "mode": "tap"
+            },
+            {
+              "id": "ft-gadget",
+              "label": "Gadget",
+              "keys": "5",
+              "scAction": "select_gadget_pit",
+              "mode": "tap"
+            },
+            {
+              "id": "ft-fists",
+              "label": "Fists",
+              "keys": "6",
+              "scAction": "selectUnarmedCombat",
+              "mode": "tap"
+            }
+          ],
+          "reload": {
+            "id": "ft-reload",
+            "label": "Reload",
+            "keys": "r",
+            "scAction": "reload",
+            "mode": "tap"
+          },
+          "handling": [
+            {
+              "id": "ft-firemode",
+              "label": "Fire mode",
+              "keys": "b",
+              "scAction": "weapon_change_firemode",
+              "mode": "tap"
+            },
+            {
+              "id": "ft-holster",
+              "label": "Holster",
+              "keys": "r",
+              "scAction": "holster",
+              "mode": "timed",
+              "ms": 700
+            },
+            {
+              "id": "ft-lower",
+              "label": "Lower weapon",
+              "keys": "lalt+r",
+              "scAction": "toggle_lowered",
+              "mode": "tap"
+            },
+            {
+              "id": "ft-repool",
+              "label": "Repack ammo",
+              "keys": "lalt+1",
+              "scAction": "ammoRepool",
+              "mode": "tap"
+            }
+          ],
+          "supplies": [
+            {
+              "id": "ft-grenade",
+              "label": "Throwable",
+              "keys": "g",
+              "scAction": "pc_qs_grenades",
+              "mode": "tap"
+            },
+            {
+              "id": "ft-consumable",
+              "label": "Consumable",
+              "keys": "4",
+              "scAction": "pc_qs_consumables",
+              "mode": "tap"
+            }
+          ],
+          "light": {
+            "id": "ft-flashlight",
+            "label": "Flashlight",
+            "keys": "t",
+            "scAction": "toggle_flashlight",
+            "mode": "tap"
+          },
+          "visor": {
+            "id": "cm-visor",
+            "icon": "eye",
+            "label": "Wipe Visor",
+            "voice": [
+              "wipe visor",
+              "clean visor"
+            ],
+            "keys": "lalt+x",
+            "scAction": "visor_wipe",
+            "mode": "tap"
+          },
+          "helmet": {
+            "id": "ft-helmet",
+            "label": "Helmet",
+            "keys": "lalt+h",
+            "scAction": "toggleAttachHelmet",
+            "mode": "tap"
+          },
+          "camera": {
+            "id": "ft-camera",
+            "icon": "camera",
+            "label": "3rd Person",
+            "voice": [
+              "third person",
+              "camera",
+              "first person",
+              "switch camera"
+            ],
+            "keys": "f4",
+            "scAction": "thirdperson",
+            "mode": "tap"
+          },
+          "inventory": {
+            "id": "ft-inventory",
+            "icon": "inventory",
+            "label": "Inventory",
+            "voice": [
+              "open inventory"
+            ],
+            "keys": "i",
+            "scAction": "pc_pit_inventory",
+            "mode": "tap"
+          },
+          "loot": {
+            "id": "ft-loot",
+            "label": "Loot",
+            "keys": "i",
+            "scAction": "pc_pit_looting",
+            "mode": "timed",
+            "ms": 700
+          },
+          "items": [
+            {
+              "id": "ft-inspect",
+              "icon": "eye",
+              "label": "Inspect",
+              "keys": "ralt+i",
+              "scAction": "inspect",
+              "mode": "tap"
+            },
+            {
+              "id": "ft-drop",
+              "icon": "drop",
+              "label": "Drop",
+              "keys": "ralt+d",
+              "scAction": "drop",
+              "mode": "tap",
+              "color": "amber"
+            },
+            {
+              "id": "ft-walk",
+              "icon": "walk",
+              "label": "Walk",
+              "keys": "ralt+w",
+              "scAction": "walk",
+              "mode": "tap"
+            }
+          ],
+          "rescue": {
+            "id": "ft-rescue",
+            "label": "Call for rescue",
+            "keys": "m",
+            "scAction": "downedRevivalRequest",
+            "mode": "hold"
+          }
+        }
+      ]
+    },
+    "talk": {
+      "title": "Talk screen",
+      "tab": "Talk",
+      "cols": 12,
+      "wide": true,
+      "elements": [
+        {
+          "type": "talk",
+          "id": "tk-screen",
+          "label": "Talk screen",
+          "at": [
+            0,
+            0
+          ],
+          "span": [
+            12,
+            8
+          ],
+          "ptt": {
+            "id": "cm-ptt",
+            "icon": "push-to-talk",
+            "label": "Talk",
+            "voice": false,
+            "keys": "np_add",
+            "scAction": "foip_pushtotalk",
+            "mode": "hold",
+            "color": "green"
+          },
+          "near": {
+            "id": "cm-ptt-prox",
+            "icon": "voip",
+            "label": "Talk nearby",
+            "voice": false,
+            "keys": "lalt+np_add",
+            "scAction": "foip_pushtotalk_proximity",
+            "mode": "hold",
+            "color": "green"
+          },
+          "channel": {
+            "id": "cm-channel",
+            "icon": "voice-channel",
+            "label": "Voice Channel",
+            "voice": [
+              "next channel",
+              "cycle channel",
+              "voice channel"
+            ],
+            "keys": "np_period",
+            "scAction": "foip_cyclechannel",
+            "mode": "tap",
+            "color": "blue"
+          },
+          "face": [
+            {
+              "id": "tk-selfie",
+              "label": "Own camera",
+              "keys": "np_subtract",
+              "scAction": "foip_viewownplayer",
+              "mode": "timed",
+              "ms": 800
+            },
+            {
+              "id": "tk-recalibrate",
+              "label": "Face tracking",
+              "keys": "np_multiply",
+              "scAction": "foip_recalibrate",
+              "mode": "tap"
+            }
+          ],
+          "accept": {
+            "id": "cm-accept",
+            "icon": "party",
+            "label": "Accept",
+            "voice": [
+              "accept invite"
+            ],
+            "keys": "lbracket",
+            "scAction": "ui_notification_accept",
+            "mode": "tap",
+            "color": "green"
+          },
+          "decline": {
+            "id": "cm-decline",
+            "icon": "party",
+            "label": "Decline",
+            "voice": [
+              "decline invite"
+            ],
+            "keys": "rbracket",
+            "scAction": "ui_notification_decline",
+            "mode": "tap",
+            "color": "red"
+          },
+          "calls": [
+            {
+              "id": "tk-cm-hail",
+              "icon": "hail",
+              "label": "Hail",
+              "keys": "9",
+              "scAction": "v_target_hail",
+              "mode": "tap",
+              "color": "blue"
+            },
+            {
+              "id": "cm-chat",
+              "icon": "chat",
+              "label": "Chat",
+              "voice": false,
+              "keys": "f12",
+              "scAction": "toggle_chat",
+              "mode": "tap"
+            },
+            {
+              "id": "cm-contacts",
+              "icon": "contacts",
+              "label": "Contacts",
+              "voice": false,
+              "keys": "f11",
+              "scAction": "toggle_contact",
+              "mode": "tap"
+            }
+          ],
+          "emotes": {
+            "type": "emotes",
+            "id": "tk-emotes",
+            "label": "Emotes",
+            "buttons": [
+              {
+                "id": "em-agree",
+                "label": "Agree",
+                "keys": "rctrl+np_1",
+                "scAction": "emote_agree",
+                "mode": "tap"
+              },
+              {
+                "id": "em-angry",
+                "label": "Angry",
+                "keys": "rctrl+np_2",
+                "scAction": "emote_angry",
+                "mode": "tap"
+              },
+              {
+                "id": "em-atease",
+                "label": "At Ease",
+                "keys": "rctrl+np_3",
+                "scAction": "emote_atease",
+                "mode": "tap"
+              },
+              {
+                "id": "em-attention",
+                "label": "Attention",
+                "keys": "rctrl+np_4",
+                "scAction": "emote_attention",
+                "mode": "tap"
+              },
+              {
+                "id": "em-blah",
+                "label": "Blah",
+                "keys": "rctrl+np_5",
+                "scAction": "emote_blah",
+                "mode": "tap"
+              },
+              {
+                "id": "em-bored",
+                "label": "Bored",
+                "keys": "rctrl+np_6",
+                "scAction": "emote_bored",
+                "mode": "tap"
+              },
+              {
+                "id": "em-bow",
+                "label": "Bow",
+                "keys": "rctrl+np_7",
+                "scAction": "emote_bow",
+                "mode": "tap"
+              },
+              {
+                "id": "em-burp",
+                "label": "Burp",
+                "keys": "rctrl+np_8",
+                "scAction": "emote_burp",
+                "mode": "tap"
+              },
+              {
+                "id": "em-cheer",
+                "label": "Cheer",
+                "keys": "rctrl+np_9",
+                "scAction": "emote_cheer",
+                "mode": "tap"
+              },
+              {
+                "id": "em-chicken",
+                "label": "Chicken",
+                "keys": "rctrl+p",
+                "scAction": "emote_chicken",
+                "mode": "tap"
+              },
+              {
+                "id": "em-clap",
+                "label": "Clap",
+                "keys": "rctrl+o",
+                "scAction": "emote_clap",
+                "mode": "tap"
+              },
+              {
+                "id": "em-come",
+                "label": "Come",
+                "keys": "rctrl+i",
+                "scAction": "emote_come",
+                "mode": "tap"
+              },
+              {
+                "id": "em-cry",
+                "label": "Cry",
+                "keys": "rctrl+u",
+                "scAction": "emote_cry",
+                "mode": "tap"
+              },
+              {
+                "id": "em-dance",
+                "label": "Dance",
+                "keys": "rctrl+y",
+                "scAction": "emote_dance",
+                "mode": "tap"
+              },
+              {
+                "id": "em-disagree",
+                "label": "Disagree",
+                "keys": "rctrl+l",
+                "scAction": "emote_disagree",
+                "mode": "tap"
+              },
+              {
+                "id": "em-failure",
+                "label": "Failure",
+                "keys": "rctrl+k",
+                "scAction": "emote_failure",
+                "mode": "tap"
+              },
+              {
+                "id": "em-flex",
+                "label": "Flex",
+                "keys": "rctrl+end",
+                "scAction": "emote_flex",
+                "mode": "tap"
+              },
+              {
+                "id": "em-flirt",
+                "label": "Flirt",
+                "keys": "rctrl+j",
+                "scAction": "emote_flirt",
+                "mode": "tap"
+              },
+              {
+                "id": "em-gasp",
+                "label": "Gasp",
+                "keys": "rctrl+g",
+                "scAction": "emote_gasp",
+                "mode": "tap"
+              },
+              {
+                "id": "em-gloat",
+                "label": "Gloat",
+                "keys": "rctrl+m",
+                "scAction": "emote_gloat",
+                "mode": "tap"
+              },
+              {
+                "id": "em-greet",
+                "label": "Greet",
+                "keys": "rctrl+n",
+                "scAction": "emote_greet",
+                "mode": "tap"
+              },
+              {
+                "id": "em-laugh",
+                "label": "Laugh",
+                "keys": "rctrl+b",
+                "scAction": "emote_laugh",
+                "mode": "tap"
+              },
+              {
+                "id": "em-launch",
+                "label": "Launch",
+                "keys": "rctrl+f5",
+                "scAction": "emote_launch",
+                "mode": "tap"
+              },
+              {
+                "id": "em-point",
+                "label": "Point",
+                "keys": "rctrl+f6",
+                "scAction": "emote_point",
+                "mode": "tap"
+              },
+              {
+                "id": "em-rude",
+                "label": "Rude",
+                "keys": "rctrl+f7",
+                "scAction": "emote_rude",
+                "mode": "tap"
+              },
+              {
+                "id": "em-salute",
+                "label": "Salute",
+                "keys": "rctrl+f10",
+                "scAction": "emote_salute",
+                "mode": "tap"
+              },
+              {
+                "id": "em-sit",
+                "label": "Sit",
+                "keys": "rctrl+f11",
+                "scAction": "emote_sit",
+                "mode": "tap"
+              },
+              {
+                "id": "em-sleep",
+                "label": "Sleep",
+                "keys": "rctrl+pgup",
+                "scAction": "emote_sleep",
+                "mode": "tap"
+              },
+              {
+                "id": "em-smell",
+                "label": "Smell",
+                "keys": "rctrl+minus",
+                "scAction": "emote_smell",
+                "mode": "tap"
+              },
+              {
+                "id": "em-taunt",
+                "label": "Taunt",
+                "keys": "rctrl+backslash",
+                "scAction": "emote_taunt",
+                "mode": "tap"
+              },
+              {
+                "id": "em-threaten",
+                "label": "Threaten",
+                "keys": "rctrl+backspace",
+                "scAction": "emote_threaten",
+                "mode": "tap"
+              },
+              {
+                "id": "em-wait",
+                "label": "Wait",
+                "keys": "rctrl+7",
+                "scAction": "emote_wait",
+                "mode": "tap"
+              },
+              {
+                "id": "em-wave",
+                "label": "Wave",
+                "keys": "rctrl+f9",
+                "scAction": "emote_wave",
+                "mode": "tap"
+              },
+              {
+                "id": "em-whistle",
+                "label": "Whistle",
+                "keys": "rctrl+8",
+                "scAction": "emote_whistle",
+                "mode": "tap"
+              }
+            ]
+          },
+          "more": [
+            {
+              "id": "cm-pit",
+              "icon": "grid",
+              "label": "Inner Thought",
+              "voice": [
+                "inner thought",
+                "interaction wheel"
+              ],
+              "keys": "lalt+f",
+              "scAction": "pc_personal_thought",
+              "mode": "tap"
+            },
+            {
+              "id": "ft-escape",
+              "icon": "escape",
+              "label": "Leave",
+              "voice": [
+                "escape"
+              ],
+              "keys": "escape",
+              "mode": "tap",
+              "color": "red"
+            }
+          ]
         }
       ]
     },

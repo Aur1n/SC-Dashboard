@@ -1,8 +1,8 @@
-// Builds layouts/pilot.json, layouts/fight.json and layouts/industry.json from the HUD layout:
-// one-screen layouts for two tablets, flying on one, fighting or mining on the other. The ship's hologram stands
+// Builds layouts/pilot.json, fight.json, industry.json, on-foot.json and talk.json from the HUD:
+// one-screen layouts for two tablets, flying on one, the rest on the other. The ship's hologram stands
 // in the middle of each. Each layout has all the screens, its own one first, and the pager at the
 // bottom switches between them, so one tablet is enough too. Each screen is one widget
-// (public/pilot.js, public/fight.js, public/industry.js); this file only says which of the HUD's buttons it has, so every key, keybind and light is the HUD's own.
+// (public/pilot.js, public/fight.js, public/industry.js, public/person.js); this file only says which of the HUD's buttons it has, so every key, keybind and light is the HUD's own.
 //
 //   node tools/make-pilot-layout.js      (after editing layouts/hud.json)
 "use strict";
@@ -150,6 +150,32 @@ const industry = {
   shields: pilot.shields,
 };
 
+// On foot. The keys are the game's own, but Walk, Drop and Inspect, which have none there (the
+// HUD's). Holster and Loot are a longer press of Reload's and Inventory's key.
+const foot = (id, label, keys, scAction, more = {}) => ({ id: `ft-${id}`, label, keys, scAction, mode: "tap", ...more });
+const onfoot = {
+  type: "onfoot", id: "ft-screen", label: "On foot screen", at: [0, 0], span: [12, 8],
+  guns: [foot("primary", "Primary", "1", "select_primary_pit"), foot("secondary", "Secondary", "2", "select_secondary_pit"), foot("sidearm", "Sidearm", "3", "select_sidearm_pit")],
+  hands: [foot("melee", "Melee", "v", "select_meleeweapon_pit"), foot("gadget", "Gadget", "5", "select_gadget_pit"), foot("fists", "Fists", "6", "selectUnarmedCombat")],
+  reload: foot("reload", "Reload", "r", "reload"),
+  handling: [foot("firemode", "Fire mode", "b", "weapon_change_firemode"), foot("holster", "Holster", "r", "holster", { mode: "timed", ms: 700 }),
+    foot("lower", "Lower weapon", "lalt+r", "toggle_lowered"), foot("repool", "Repack ammo", "lalt+1", "ammoRepool")],
+  supplies: [foot("grenade", "Throwable", "g", "pc_qs_grenades"), foot("consumable", "Consumable", "4", "pc_qs_consumables")],
+  light: foot("flashlight", "Flashlight", "t", "toggle_flashlight"), visor: button("cm-visor"), helmet: foot("helmet", "Helmet", "lalt+h", "toggleAttachHelmet"), camera: button("ft-camera"),
+  inventory: button("ft-inventory"), loot: foot("loot", "Loot", "i", "pc_pit_looting", { mode: "timed", ms: 700 }),
+  items: [button("ft-inspect", { label: "Inspect" }), button("ft-drop", { label: "Drop" }), button("ft-walk", { label: "Walk" })],
+  rescue: foot("rescue", "Call for rescue", "m", "downedRevivalRequest", { mode: "hold" }),
+};
+const talk = {
+  type: "talk", id: "tk-screen", label: "Talk screen", at: [0, 0], span: [12, 8],
+  ptt: button("cm-ptt", { label: "Talk" }), near: button("cm-ptt-prox", { label: "Talk nearby" }), channel: button("cm-channel"),
+  face: [{ id: "tk-selfie", label: "Own camera", keys: "np_subtract", scAction: "foip_viewownplayer", mode: "timed", ms: 800 }, { id: "tk-recalibrate", label: "Face tracking", keys: "np_multiply", scAction: "foip_recalibrate", mode: "tap" }],
+  accept: button("cm-accept", { label: "Accept" }), decline: button("cm-decline", { label: "Decline" }),
+  calls: [button("cm-hail", { label: "Hail" }), button("cm-chat"), button("cm-contacts")],
+  emotes: { type: "emotes", id: "tk-emotes", label: "Emotes", buttons: hud.panels.emotes.elements.find((e) => e.type === "emotes").buttons },
+  more: [button("cm-pit"), button("ft-escape", { label: "Leave" })],
+};
+
 // All screens are in one layout, where every button needs an id of its own: a later screen's
 // copy of an earlier one's button gets one, and leaves the voice phrases to the original.
 const taken = new Set();
@@ -170,16 +196,20 @@ const panels = {
   pilot: { title: "Pilot screen", tab: "Pilot", cols: 12, wide: true, elements: [own("pt", pilot)] },
   fight: { title: "Fight screen", tab: "Fight", cols: 12, wide: true, elements: [own("fg", fight)] },
   industry: { title: "Industry screen", tab: "Industry", cols: 12, wide: true, elements: [own("in", industry)] },
+  onfoot: { title: "On foot screen", tab: "On foot", cols: 12, wide: true, elements: [own("of", onfoot)] },
+  talk: { title: "Talk screen", tab: "Talk", cols: 12, wide: true, elements: [own("tk", talk)] },
 };
 
 const eol = hudText.includes("\r\n") ? "\r\n" : "\n";
 for (const [file, about, order] of [
-  ["pilot", "One tablet held sideways, for flying: the ship's hologram with speed, altitude and shields in the middle, power on the left, gear and the rest on the right. The other screens are the next panels.", ["pilot", "fight", "industry"]],
-  ["fight", "A second tablet beside the Pilot screen: the ship from above in its shields, targets on the left, countermeasures and missiles on the right, the guns below. The other screens are the next panels.", ["fight", "industry", "pilot"]],
-  ["industry", "A second tablet beside the Pilot screen, for mining and salvage: the laser's power lever or the salvage heads around the ship and its beams. The other screens are the next panels.", ["industry", "pilot", "fight"]],
+  ["pilot", "One tablet held sideways, for flying: the ship's hologram with speed, altitude and shields in the middle, power on the left, gear and the rest on the right. The other screens are the next panels.", ["pilot", "fight", "industry", "onfoot", "talk"]],
+  ["fight", "A second tablet beside the Pilot screen: the ship from above in its shields, targets on the left, countermeasures and missiles on the right, the guns below. The other screens are the next panels.", ["fight", "industry", "onfoot", "talk", "pilot"]],
+  ["industry", "A second tablet beside the Pilot screen, for mining and salvage: the laser's power lever or the salvage heads around the ship and its beams. The other screens are the next panels.", ["industry", "onfoot", "talk", "pilot", "fight"]],
+  ["on-foot", "For when you're out of the ship: your weapons and gear around your vital signs and the air outside. The other screens are the next panels.", ["onfoot", "talk", "pilot", "fight", "industry"]],
+  ["talk", "Voice, invites and calls beside the emote board and the contract you track. The other screens are the next panels.", ["talk", "pilot", "fight", "industry", "onfoot"]],
 ]) {
   const layout = {
-    name: panels[file].title, notes: `Generated by tools/make-pilot-layout.js from the HUD layout; edit that script, not this file. ${about}`,
+    name: panels[order[0]].title, notes: `Generated by tools/make-pilot-layout.js from the HUD layout; edit that script, not this file. ${about}`,
     skin: "pilot",
     grid: { version: 3, density: { small: "default", large: "default" }, full: order, tabs: true },
     chrome: hud.chrome,

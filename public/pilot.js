@@ -28,6 +28,24 @@
   const DESIGN = { w: 1312, h: 706 };
   const COLORS = { weapons: "#2f7bff", thrusters: "#5fa8ff", shields: "#6fdcff", coolers: "#3f93d8", radar: "#9fd0ff", life: "#d6ecff" };
 
+  // A color of the design in the maker's two tones, as pilot.css has them (--sh and so on).
+  let toned = new Map(), tonedFor = null;
+  function tone(hex) {
+    const theme = document.documentElement.dataset.theme || "";
+    if (theme !== tonedFor) { tonedFor = theme; toned = new Map(); }
+    if (toned.has(hex)) return toned.get(hex);
+    const css = getComputedStyle(document.documentElement), v = (name, or) => { const n = parseFloat(css.getPropertyValue(name)); return has(n) ? n : or; };
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b), l = (hi + lo) / 2, d = hi - lo;
+    const sat = d ? d / (1 - Math.abs(2 * l - 1)) : 0, hue = !d ? 211 : 60 * (hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4);
+    const plate = l <= 0.425 || sat < 0.45;
+    const H = ((v(plate ? "--sh" : "--ah", 211) + hue - 211) % 360 + 360) % 360, S = Math.min(1, sat * v(plate ? "--ss" : "--as", 1)), L = Math.min(1, l * (l <= 0.425 ? v("--sl", 1) : 1));
+    const part = (n) => { const k = (n + H / 30) % 12; return L - S * Math.min(L, 1 - L) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+    const out = `#${[0, 8, 4].map((n) => Math.round(part(n) * 255).toString(16).padStart(2, "0")).join("")}`;
+    toned.set(hex, out);
+    return out;
+  }
+  const rgb = (hex) => { const t = tone(hex); return [1, 3, 5].map((i) => parseInt(t.slice(i, i + 2), 16) / 255); };
+
   let table = null, loading = null;
   const loadTable = () => {
     if (!loading) loading = fetch("ship-power.json").then((r) => (r.ok ? r.json() : null)).then((j) => { table = (j && j.ships) || {}; }).catch(() => { table = {}; loading = null; });
@@ -124,7 +142,7 @@
       const p = mine(), free = lim.total - used(p);
       put(budget.firstChild, free > 0 ? tr("{0} units free", String(free)) : tr("All units in use"));
       put(budget.lastChild, tr("{0} from the reactor", String(lim.total)));
-      cells.innerHTML = defs.map((d, i) => `<i style="background:${COLORS[d.key]}"></i>`.repeat(p.lv[i])).join("") + "<i></i>".repeat(Math.max(0, free));
+      cells.innerHTML = defs.map((d, i) => `<i style="background:${tone(COLORS[d.key])}"></i>`.repeat(p.lv[i])).join("") + "<i></i>".repeat(Math.max(0, free));
       columns.forEach((c, i) => {
         const [min, max] = lim[defs[i].key] || [0, 0];
         c.num.innerHTML = `${p.lv[i]}<small>/${max}</small>`;
@@ -161,7 +179,7 @@
 
     defs.forEach((d, i) => {
       const col = ctx.make("div", "pl-col", `<div class="pl-num"></div><div class="pl-stack" role="slider" tabindex="0"></div>`);
-      col.style.setProperty("--c", COLORS[d.key]);
+      col.style.setProperty("--c", tone(COLORS[d.key]));
       const stack = col.lastChild;
       stack.setAttribute("aria-label", tr(d.label));
       stack.dataset.drag = "y";
@@ -454,7 +472,7 @@
         attrib(shipP, "p", ship.pos, 3); attrib(shipP, "n", ship.nrm, 3);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ship.idx);
         gl.uniformMatrix4fv(u(shipP, "m"), false, M); gl.uniform3fv(u(shipP, "e"), eye);
-        gl.uniform3fv(u(shipP, "c"), flight.nav ? [0.72, 0.92, 1] : [0.36, 0.66, 1]);
+        gl.uniform3fv(u(shipP, "c"), flight.nav ? rgb("#b8ebff") : rgb("#5ca8ff"));
         // A depth pass first, so only the nearest surface glows.
         gl.colorMask(false, false, false, false); gl.drawElements(gl.TRIANGLES, ship.count, ship.type, 0);
         gl.colorMask(true, true, true, true); gl.drawElements(gl.TRIANGLES, ship.count, ship.type, 0);
@@ -462,7 +480,7 @@
       gl.depthMask(false); gl.useProgram(wallP); gl.uniformMatrix4fv(u(wallP, "m"), false, M);
       walls.forEach((b, i) => {
         attrib(wallP, "p", b, 4);
-        const c = game && level[i] < 0.5 ? [1, 0.33, 0.4] : [0.44, 0.86, 1], hot = lit.i === i && now - lit.at < 500 ? 0.3 : 0;
+        const c = game && level[i] < 0.5 ? [1, 0.33, 0.4] : rgb("#70dbff"), hot = lit.i === i && now - lit.at < 500 ? 0.3 : 0;
         gl.uniform4f(u(wallP, "c"), ...c, (game ? 0.16 + 0.5 * level[i] : 0.2) + hot);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 50);
       });
@@ -474,31 +492,31 @@
       const path = (from, to, r, by) => { cx.beginPath(); for (let a = from; a <= to; a += by) { const q = at(a, r); if (a === from) cx.moveTo(...q); else cx.lineTo(...q); } };
       const face = (px, weight = 600) => { cx.font = `${weight} ${px}px "Saira Condensed", system-ui, sans-serif`; };
       cx.textAlign = "center"; cx.textBaseline = "middle";
-      cx.strokeStyle = "#2a5a8c"; cx.lineWidth = 1.2; path(0, 360, 36, 5); cx.stroke();
+      cx.strokeStyle = tone("#2a5a8c"); cx.lineWidth = 1.2; path(0, 360, 36, 5); cx.stroke();
       if (beams) { beams(cx, pj, now / 1000); wallNames(); return; }
       if (tactical) {
         const left = Math.max(0, 1 - (now - hitAt) / 2600), a = FACE_AT[hitSide];
         if (left > 0) { cx.fillStyle = `rgba(255,83,101,${0.42 * left})`; path(a - 26, a + 26, 44, 4); cx.lineTo(...pj(0, FLOOR, 0)); cx.closePath(); cx.fill(); }
-        for (let d = 0; d < 360; d += 15) { cx.strokeStyle = "#2a5a8c"; cx.lineWidth = d % 90 ? 1 : 2.4; cx.beginPath(); cx.moveTo(...at(d, 36)); cx.lineTo(...at(d, d % 90 ? 37.4 : 40)); cx.stroke(); }
+        for (let d = 0; d < 360; d += 15) { cx.strokeStyle = tone("#2a5a8c"); cx.lineWidth = d % 90 ? 1 : 2.4; cx.beginPath(); cx.moveTo(...at(d, 36)); cx.lineTo(...at(d, d % 90 ? 37.4 : 40)); cx.stroke(); }
         wallNames(); return;
       }
       speed += ((flight.speed || 0) / flight.top - speed) * ease;
-      if (speed > 0.004) { cx.strokeStyle = flight.nav ? "#c4e9ff" : "#5fa8ff"; cx.lineWidth = 5; path(-135, -135 + 270 * Math.min(1, speed), 33.4, 2); cx.stroke(); }
+      if (speed > 0.004) { cx.strokeStyle = flight.nav ? tone("#c4e9ff") : tone("#5fa8ff"); cx.lineWidth = 5; path(-135, -135 + 270 * Math.min(1, speed), 33.4, 2); cx.stroke(); }
       const known = flight.heading !== null;
       if (known) { let d = ((flight.heading - turn) % 360 + 540) % 360 - 180; turn += d * ease; }
       for (let d = 0; d < 360; d += 10) {
         const big = d % 30 === 0, a = d - turn;
-        cx.strokeStyle = big ? "#7fb4e8" : "#2f6ea8"; cx.lineWidth = big ? 2 : 1;
+        cx.strokeStyle = big ? tone("#7fb4e8") : tone("#2f6ea8"); cx.lineWidth = big ? 2 : 1;
         cx.beginPath(); cx.moveTo(...at(a, 36)); cx.lineTo(...at(a, big ? 38.6 : 37.2)); cx.stroke();
         if (!big || !known) continue;
-        face(17); cx.fillStyle = d % 90 ? "#93b3d3" : "#eef6ff"; cx.fillText(d % 90 ? String(d) : compass[d / 90], ...at(a, 42));
+        face(17); cx.fillStyle = d % 90 ? tone("#93b3d3") : tone("#eef6ff"); cx.fillText(d % 90 ? String(d) : compass[d / 90], ...at(a, 42));
       }
-      if (known) { face(24, 700); cx.fillStyle = "#eef6ff"; cx.fillText(`${((Math.round(turn) % 360) + 360) % 360}°`, ...at(0, 47)); }
+      if (known) { face(24, 700); cx.fillStyle = tone("#eef6ff"); cx.fillText(`${((Math.round(turn) % 360) + 360) % 360}°`, ...at(0, 47)); }
       wallNames();
       function wallNames() { FACE_AT.forEach((deg, i) => {
         const a = rad(deg), hot = lit.i === i && now - lit.at < 700;
         face(hot ? 21 : 18, hot ? 700 : 600);
-        cx.fillStyle = game && level[i] < 0.5 ? "#ff8a94" : hot ? "#ffffff" : "#bfe3ff";
+        cx.fillStyle = game && level[i] < 0.5 ? "#ff8a94" : hot ? "#ffffff" : tone("#bfe3ff");
         cx.fillText(game ? `${names[i]} ${Math.round(level[i] * 100)}%` : names[i], ...pj(Math.sin(a) * RX * (tactical ? 1.16 : 1.02), tactical ? 7 : 10.5, -Math.cos(a) * RZ * (tactical ? 1.12 : 1.02)));
       }); }
     }
@@ -562,7 +580,7 @@
   }
 
   // For the screens built from the same parts (fight.js).
-  DW.pilot = { DESIGN, hologram, units, limits, loadTable, shipClass, shipOn, put, whole, has, ORDER };
+  DW.pilot = { DESIGN, hologram, units, limits, loadTable, shipClass, shipOn, put, whole, has, tone, ORDER };
 
   DW.register("pilot", {
     label: "Pilot screen", category: "flight", icon: "speed", spans: { small: [12, 8], large: [12, 8] }, min: [10, 6], max: [12, 8], drag: "", screen: true,

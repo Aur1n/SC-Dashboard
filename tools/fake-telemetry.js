@@ -2,7 +2,7 @@
 // it serves the same gRPC call on 127.0.0.1 and sends a made-up ship whose power, flight
 // assists, gear, doors and lights change every few seconds. For development only.
 //
-//   node tools/fake-telemetry.js [--port 2943] [--ship "Anvil Arrow"] [--faces 4] [--operator 7] [--passphrase test-pass]
+//   node tools/fake-telemetry.js [--port 2943] [--ship "Anvil Arrow"] [--faces 4] [--operator 7] [--foot] [--passphrase test-pass]
 //   node server.js --dry-run --port 8790 --telemetry-port 2943
 //
 // --faces 1 or 2 sends a bubble or a front and back shield. --passphrase refuses readers
@@ -16,6 +16,7 @@ const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i
 const PORT = Number(arg("--port", 2943));
 const SHIP = String(arg("--ship", "Anvil Arrow"));
 const OPERATOR = Number(arg("--operator", 0)); // an ActorOperatorMode to hold (7 mining, 11 salvage); 0 goes between guns and missiles
+const FOOT = process.argv.includes("--foot"); // out of the ship
 const FACES = Number(arg("--faces", 4));
 const PASSPHRASE = String(arg("--passphrase", ""));
 const FRAME_MS = 60;  // about the game's 17 frames a second
@@ -75,7 +76,14 @@ function frame(n) {
   const weapons = message([[1, message([[4, on(3)], [8, on(5)]])], [3, "All Weapons"],
     ...guns.map((name, i) => [4, message([[1, name], [2, i !== 5], [3, i !== 5 && Math.sin(t * 0.8 + i * 1.9) < 0.8], [4, true]])]),
     [5, message([[1, 1], [2, 24 - (Math.floor(t / 4) % 20)]])], [5, message([[1, 2], [2, 6 - (Math.floor(t / 9) % 6)]])]]);
-  return message([[3, message([[2, Buffer.concat([vehicle, health])]])], [4, weapons], [6, message([[2, message([[5, OPERATOR || (on(3) ? 5 : 3)], [6, location]])]])]]);
+  // You: getting hungry, with the air going bad now and then, and a contract.
+  const gauge = (current, max) => Buffer.concat([f32(1, current), f32(2, max)]);
+  const vitals = Buffer.concat([field(1, gauge(62 + 38 * Math.cos(t / 14), 100)), field(2, gauge(80 + 20 * Math.sin(t / 8), 100)), field(3, gauge(64 - (t % 50), 100)), field(4, gauge(81 - (t % 60), 100)),
+    field(5, gauge(36.8 + Math.sin(t / 10), 45)), f32(7, 84 + 20 * Math.sin(t / 5)), f32(8, 0.91), f32(9, 0.97)]);
+  const contract = message([[1, 1 + Math.floor(t / 30) % 100], [2, message([[2, "Recover the Lost Cargo"], [3, "Covalex Shipping"], [4, message([[1, "Deliver 3/5 boxes to Everus Harbor"]])], [5, 2], [6, 5], [7, Date.now() + 25 * 60000]])]]);
+  const you = message([[1, FOOT ? 1 : 3], [5, FOOT ? 0 : OPERATOR || (on(3) ? 5 : 3)], [6, location], [7, contract], [8, 2]]);
+  const actor = Buffer.concat([field(1, vitals), field(2, you), field(3, Buffer.concat([f32(1, -14), f32(2, 0.02), message([[3, !on(4)]])]))]);
+  return message([...(FOOT ? [] : [[3, message([[2, Buffer.concat([vehicle, health])]])], [4, weapons]]), [6, actor]]);
 }
 
 const server = http2.createServer();
