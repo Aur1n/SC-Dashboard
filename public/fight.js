@@ -42,6 +42,19 @@
   };
   const sizeOf = (name) => { const n = sizes ? sizes.all[name] || sizes.short[shortName(name)] : 0; return n ? `S${n}` : ""; };
 
+  // Every missile's numbers and what each ship is sold with (tools/make-missiles.js). The game
+  // tells neither what's on the racks nor which type is picked.
+  let missiles = null, fetching = null;
+  const loadMissiles = () => {
+    if (!fetching) fetching = fetch("missiles.json").then((r) => (r.ok ? r.json() : null)).then((j) => { missiles = j; }).catch(() => { fetching = null; });
+    return fetching;
+  };
+  // A ship's own missiles ({ class: count }); a special edition has its base ship's.
+  const soldWith = (cls) => {
+    for (let c = cls; c; c = c.includes("_") ? c.slice(0, c.lastIndexOf("_")) : "") if (missiles.ships[c]) return missiles.ships[c];
+    return {};
+  };
+
   // Kept while the page lives, as paging to another screen redraws this one.
   const sides = new Map();          // who hit you -> the side it came from
   let lastDrop = null;              // { i, at } the shield that fell last, until a hit claims it
@@ -142,6 +155,69 @@
     change(e.missiles[0], () => { armed = Math.max(1, armed - 1); });
     change(e.missiles[1], () => { armed = Math.min(ICONS, armed + 1); });
     e.burst.forEach((d, i) => ctx.follow(d.id, () => { if (burst === null) return; const was = burst; burst = Math.max(1, burst + (i ? 1 : -1)); undo[d.id] = () => { burst = was; }; paintSent(); }));
+    // The missile card. Until you say what you carry it shows what the ship is sold with; a tap
+    // opens the list to mark yours, kept for each ship, and the arrows leaf through the marked
+    // ones. All of it stays on the deck: nothing here presses a key.
+    const rack = row("fg-rack", ...[["prev", "Previous missile"], ["", "What you carry"], ["next", "Next missile"]].map(([way, label]) => {
+      const b = ctx.make("button", way ? "" : "fg-type", way ? `<svg viewBox="0 0 46 46" aria-hidden="true"><path d="${CHEVRON[way]}"/></svg>` : "<b></b><span></span><span></span>");
+      b.type = "button"; b.setAttribute("aria-label", tr(label));
+      b.addEventListener("click", () => { if (ctx.editing || ctx.swiping()) return; if (way) leaf(way === "next" ? 1 : -1); else pickRack(); });
+      return b;
+    }));
+    const SEEKS = { IR: "heat seeker", EM: "seeks electronics", CS: "radar guided" };
+    const km = (m) => `${(m / 1000).toFixed(m < 20000 ? 1 : 0)} km`;
+    const mine = (cls) => ((mem.racks && mem.racks[cls]) || []).filter((c) => missiles.types[c]);
+    let at = 0, rackOf = null;
+    function leaf(by) { at += by; if (window.DeckSound) window.DeckSound.play("page"); paintRack(); }
+    function paintRack() {
+      const cls = shipClass(), [name, how, far] = rack.children[1].children;
+      if (cls !== rackOf) { rackOf = cls; at = 0; }
+      const own = missiles ? soldWith(cls) : {}, yours = missiles ? mine(cls) : [], list = yours.length ? yours : Object.keys(own);
+      const m = list.length ? missiles.types[list[((at % list.length) + list.length) % list.length]] : null;
+      rack.classList.toggle("one", list.length < 2);
+      rack.classList.toggle("guess", !yours.length);
+      put(name, m ? `${m.name} S${m.size}` : tr(missiles && cls ? "Set your missiles" : "—"));
+      put(how, m ? `${tr(SEEKS[m.signal] || "")}${yours.length ? "" : `  ·  ${tr("as sold, tap to change")}`}` : "");
+      put(far, m ? `${tr("range {0}", km(m.range))}  ·  ${tr("lock {0}", km(m.lock))}` : "");
+    }
+    // The list: every missile by size, the marked ones lit.
+    function pickRack() {
+      const cls = shipClass();
+      if (!missiles || !cls || stage.querySelector(".fg-pick")) return;
+      const marked = new Set(mine(cls)), own = soldWith(cls), T = missiles.types, seen = new Set();
+      const sheet = ctx.make("div", "fg-pick", `<header><b></b><button type="button"></button></header><div></div>`), [head, body] = sheet.children;
+      sheet.setAttribute("role", "dialog");
+      head.children[0].textContent = tr("What you carry");
+      head.children[1].textContent = tr("Done");
+      head.children[1].addEventListener("click", () => sheet.remove());
+      const all = Object.keys(T).filter((c) => { const k = `${T[c].name} ${T[c].size}`; if (seen.has(k)) return false; seen.add(k); return true; });
+      for (const size of [...new Set(all.map((c) => T[c].size))].sort((a, b) => a - b)) {
+        body.appendChild(title(`S${size}`));
+        const grid = ctx.make("div", "fg-types");
+        for (const c of all.filter((x) => T[x].size === size).sort((a, b) => T[a].name.localeCompare(T[b].name))) {
+          const b = ctx.make("button", "", "<b></b><span></span>");
+          b.type = "button";
+          b.children[0].textContent = T[c].name;
+          b.children[1].textContent = `${tr(SEEKS[T[c].signal] || "")}  ·  ${km(T[c].range)}`;
+          const mark = () => { b.classList.toggle("on", marked.has(c)); b.setAttribute("aria-pressed", String(marked.has(c))); };
+          b.addEventListener("click", () => {
+            if (marked.has(c)) marked.delete(c); else marked.add(c);
+            mem.racks = { ...(mem.racks || {}), [cls]: [...marked] };
+            ctx.save(); at = 0; mark(); paintRack();
+          });
+          mark();
+          grid.appendChild(b);
+        }
+        body.appendChild(grid);
+      }
+      stage.appendChild(sheet);
+      // Opens at the size the ship is sold with.
+      const first = Object.keys(own)[0], to = first && [...body.children].find((n) => n.textContent === `S${T[first].size}`);
+      if (to) body.scrollTop = to.offsetTop - body.offsetTop;
+    }
+    for (const ev of ["deck-ship", "deck-telemetry"]) shipOn(stage, ev, paintRack);
+    paintRack();
+    loadMissiles().then(paintRack);
     let panicAt = -1e9;
     ctx.follow(e.panic.id, () => { panicAt = performance.now(); });
     function paintSent() {
@@ -165,7 +241,7 @@
       held = n;
     }
     right.append(title("Defense"), row("fg-two", decoy, noise), bursts, key(e.panic, { note: "all decoys at once", cls: "pl-red" }),
-      title("Missiles"), rockets, atOnce, key(e.launch, { cls: "fg-launch", note: "hold" }),
+      title("Missiles"), rack, rockets, atOnce, key(e.launch, { cls: "fg-launch", note: "hold" }),
       row("fg-two fg-last", gimbal, key(e.aim, { note: "next" }), stagger, key(e.behind, { note: "hold" })));
 
     // ---------- middle: the ship, modes, guns ----------

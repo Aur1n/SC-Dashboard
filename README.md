@@ -506,7 +506,10 @@ toward the reactor.
 
 On the **Fight screen** the game doesn't tell your pins or how many missiles are armed, so those
 are what you tapped here, and the decoy burst is how many decoys your last launch took. A gun's
-lamp says whether it's armed; the game doesn't send how much charge or ammo it has left. The
+lamp says whether it's armed; the game doesn't send how much charge or ammo it has left.
+It doesn't say which missiles you carry either, so the missile card starts from the ones your
+ship is sold with. If you fitted others, tap the card and mark what you carry; the deck remembers
+it per ship, and its arrows leaf through them. It presses nothing in the game. The
 **Closest** button in the target wheel needs the SC-Dashboard keybind profile.
 
 The game sends nothing about mining or salvage but the mode you're in, so the **Industry
