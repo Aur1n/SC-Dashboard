@@ -1022,7 +1022,10 @@
       // Widgets that are rows of plain buttons (switch banks, turret seats) say grows: false.
       const isCluster = (c) => { const t = typeOf(c.item), d = DW && DW.get(t); return t === "rotary" || Boolean(d && d.grows !== false); };
       const clustersOnly = placed.cells.length > 0 && placed.cells.every(isCluster);
-      const cs = DG.cellSize({ bodyW, bodyH, cols: m.cols, rows: placed.rows, gap: m.gap, minH: m.minH, maxH: clustersOnly ? Infinity : m.maxH });
+      // One widget that is the whole screen (the Pilot screen) scales its drawing to its box, so
+      // on a low screen it shrinks rather than scroll its bottom row out of sight.
+      const screen = placed.cells.length === 1 && Boolean(DW && (DW.get(typeOf(placed.cells[0].item)) || {}).screen);
+      const cs = DG.cellSize({ bodyW, bodyH, cols: m.cols, rows: placed.rows, gap: m.gap, minH: screen ? 8 : m.minH, maxH: clustersOnly ? Infinity : m.maxH });
       const used = placed.cells.reduce((n, c) => Math.max(n, c.col + c.w), 0);
       const shift = Math.max(0, Math.floor((m.cols - used) / 2));
       const pitchX = cs.cellW + m.gap;

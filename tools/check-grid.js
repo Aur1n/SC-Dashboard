@@ -31,7 +31,7 @@ const fail = (msg) => problems.push(msg);
 // ---------- widgets ----------
 // Each widget script runs in a context with window = itself and no document, the way a
 // tool would load it; it registers with the same DeckWidgets.
-for (const file of ["dial.js", "holo.js", "clusters.js", "instruments.js", "pilot.js", "fight.js", "emotes.js", "battle.js"]) {
+for (const file of ["dial.js", "holo.js", "clusters.js", "instruments.js", "pilot.js", "fight.js", "industry.js", "emotes.js", "battle.js"]) {
   const p = path.join(ROOT, "public", file);
   if (!fs.existsSync(p)) { notes.push(`public/${file} isn't there yet: its widgets fall back to plain buttons.`); continue; }
   const sandbox = { DeckGrid, DeckWidgets, console, setTimeout, clearTimeout, Math, JSON };
@@ -135,7 +135,8 @@ function checkLayout(file) {
               }
             }
             if (shown === null && density === "default" && !layout.hidden) {
-              const size = DeckGrid.cellSize({ bodyW: width, bodyH, cols: m.cols, rows: placed.rows, gap: m.gap, minH: m.minH, maxH: m.maxH });
+              const screen = vis.length === 1 && Boolean((DeckWidgets.get(vis[0].type) || {}).screen); // as canvas.js
+              const size = DeckGrid.cellSize({ bodyW: width, bodyH, cols: m.cols, rows: placed.rows, gap: m.gap, minH: screen ? 8 : m.minH, maxH: m.maxH });
               if (size.scrolls) notes.push(`${where} ${name}, ${view}: "${pid}" scrolls (${placed.rows} rows)`);
             }
           }

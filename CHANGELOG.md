@@ -8,9 +8,16 @@ before tagging a release.
 ## Következő kiadás
 
 - **Könnyebb megtalálni az új elrendezéseket.** A tablet listájában elöl állnak, és a nevük
-  **Pilóta képernyő** és **Harc képernyő**, így a régi „Harc” elrendezéssel nem keverhetők.
-- **Egy tableten is elérhető mindkét új képernyő.** A Pilóta és a Harc alján lapozó van, a két
-  nyíllal a tabletről közvetlenül átválthatsz a másikra.
+  **Pilóta képernyő**, **Harc képernyő** és **Ipar képernyő**, így a régi „Harc” elrendezéssel nem keverhetők.
+- **Új képernyő: Ipar,** bányászathoz és mentéshez. Bányászat: nagy kar a lézer erejéhez, ami
+  addig változtat, amíg húzod, mellette a lézer, a repesztés és a kinyerés, a három modul, a
+  szkennelés és a radarjel. Mentés: a két fej külön indítható és állítható, a sugarak
+  távolsága, a törés és a bontás. A játék a bányászatról és a mentésről nem küld adatot, ezért
+  a képernyő azt mutatja, amit a tabletről indítottál. A fejek állításához, a töréshez, a
+  bontáshoz és a sugár irányához telepítsd újra a billentyűprofilt.
+- **Egy tableten is elérhető minden új képernyő.** A Pilóta, a Harc és az Ipar alján lapozó van, a
+  két nyíllal közvetlenül átválthatsz a következőre.
+- A három új képernyő alacsony kijelzőn is elfér, nem csúszik ki az alja.
 - **Látszik, melyik tablet mit mutat.** Az app naplója a tablet csatlakozásakor kiírja a
   rajta kiválasztott elrendezést is, mert a frissítés ezt nem cseréli le.
 

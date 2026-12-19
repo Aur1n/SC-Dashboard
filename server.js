@@ -1528,7 +1528,7 @@ const server = http.createServer((req, res) => {
     const phone = url.searchParams.get("device") === "phone";
     const layouts = [];
     // The one-screen layouts first: they're easily missed, and "Combat" reads like "Fight".
-    const first = ["layouts/pilot.json", "layouts/fight.json"];
+    const first = ["layouts/pilot.json", "layouts/fight.json", "layouts/industry.json"];
     for (const file of [...first, ...layoutFiles().filter((f) => !first.includes(f))]) {
       try {
         const l = JSON.parse(readConfigFile(file));

@@ -348,7 +348,8 @@ choose under **Layout**. Each tablet and phone remembers its own choice:
 | **Vulture** | A Vulture panel first (salvage, flight ready, gear, VTOL, quantum, doors), then Salvage; Operator Modes first |
 | **Left MFD** / **Right MFD** | One tablet per cockpit screen. Left: that MFD in five pages (Power with the shield ring, Weapons, Targets, Comms, Scan / Config); paging takes the game's screen to the same page. Right: Flight and Landing with flight instruments, Combat, Shields with the ship's hologram, Ship, Industry, On Foot/Comms and Emotes |
 | **Pilot screen** | One tablet held sideways, for flying, on one screen: the ship's hologram on its compass with speed, altitude and shields, the reactor's power units on the left, Flight Ready, gear and the rest on the right. Tap a shield wall to strengthen that side, the ship to even them out; drag to turn it |
-| **Fight screen** | The Pilot screen's partner for a second tablet: the ship from above in its shields with the side you're hit from, a target wheel and the pinned targets, countermeasures with what's left, missiles, and every gun with whether it's ready. The arrows at the bottom of either screen switch to the other, so one tablet is enough too |
+| **Fight screen** | The Pilot screen's partner for a second tablet: the ship from above in its shields with the side you're hit from, a target wheel and the pinned targets, countermeasures with what's left, missiles, and every gun with whether it's ready. The arrows at the bottom of these screens switch between them, so one tablet is enough too |
+| **Industry screen** | Another one for the second tablet. Mining: a lever that changes the laser's power while you pull it, the laser, fracture or extract, the three modules, scan and ping. Salvage: both heads with their aim and modifiers, beam spacing, break up and disintegrate |
 | **SC-Dashboard HUD 2.0** | The 2.0 HUD as it was, with its free placement |
 | **Star Citizen** | A simpler tabbed grid of buttons |
 
@@ -499,6 +500,12 @@ set every column to what the game's power screen shows (this presses no keys), t
 **Done**. Do it again after **Default**, or when you changed the power in the cockpit.
 Coolers, radar and life support have no keys in the game, so those columns only count
 toward the reactor.
+
+The game sends nothing about mining or salvage, so the **Industry screen** lights what you
+started from this tablet. If that no longer matches the game, tap **Mining ops** or **Salvage
+ops** again: the lights go off and you start over. If the game shows the other laser type, tap
+the lit one. Aiming the salvage heads, **Break up**, **Disintegrate** and **Beam direction**
+need the SC-Dashboard keybind profile, so install it again after the update.
 
 Since Star Citizen 5.0 the game asks for a passphrase. To set it up, once:
 

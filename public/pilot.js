@@ -324,8 +324,9 @@
   }
 
   // With `tactical` it's seen from above, nose up, with the side a hit came from marked on the
-  // floor instead of the compass; onHit(i) hears which shield just dropped.
-  function hologram(cv, ov, { flight = {}, names, compass = null, tactical = false, onHit = () => {} }) {
+  // floor instead of the compass; onHit(i) hears which shield just dropped. With `beams` it's seen
+  // from behind, and beams(cx, pj, seconds) draws on the floor in the compass's place.
+  function hologram(cv, ov, { flight = {}, names, compass = null, tactical = false, beams = null, onHit = () => {} }) {
     const gl = cv.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true });
     const cx = ov.getContext("2d");
     if (!gl || !cx) return null;
@@ -364,7 +365,7 @@
     window.DeckShips.load().then(setShip);
 
     // One finger turns the ship; a tap on a wall or the ship goes to onTap.
-    const cam = tactical ? { yaw: 0, pitch: 1 } : { yaw: 0.62, pitch: 0.5 };
+    const cam = tactical ? { yaw: 0, pitch: 1 } : beams ? { yaw: 0, pitch: 0.52 } : { yaw: 0.62, pitch: 0.5 };
     let drag = null, tap = () => {}, project = null, lit = { i: -1, at: 0 };
     cv.dataset.drag = "";
     cv.addEventListener("pointerdown", (ev) => {
@@ -415,7 +416,7 @@
     }
 
     function camera(w, h) {
-      const tall = w / h, d = (tactical ? 156 : 124) * Math.max(1, (tactical ? 0.9 : 1.1) / tall);
+      const tall = w / h, d = (tactical ? 156 : beams ? 150 : 124) * Math.max(1, (tactical ? 0.9 : 1.1) / tall);
       const eye = [Math.sin(cam.yaw) * Math.cos(cam.pitch) * d, Math.sin(cam.pitch) * d, Math.cos(cam.yaw) * Math.cos(cam.pitch) * d];
       const f = eye.map((v) => -v / d), s = [Math.cos(cam.yaw), 0, -Math.sin(cam.yaw)];
       const up = [s[1] * f[2] - s[2] * f[1], s[2] * f[0] - s[0] * f[2], s[0] * f[1] - s[1] * f[0]];
@@ -474,6 +475,7 @@
       const face = (px, weight = 600) => { cx.font = `${weight} ${px}px "Saira Condensed", system-ui, sans-serif`; };
       cx.textAlign = "center"; cx.textBaseline = "middle";
       cx.strokeStyle = "#2a5a8c"; cx.lineWidth = 1.2; path(0, 360, 36, 5); cx.stroke();
+      if (beams) { beams(cx, pj, now / 1000); wallNames(); return; }
       if (tactical) {
         const left = Math.max(0, 1 - (now - hitAt) / 2600), a = FACE_AT[hitSide];
         if (left > 0) { cx.fillStyle = `rgba(255,83,101,${0.42 * left})`; path(a - 26, a + 26, 44, 4); cx.lineTo(...pj(0, FLOOR, 0)); cx.closePath(); cx.fill(); }
@@ -563,7 +565,7 @@
   DW.pilot = { DESIGN, hologram, units, limits, loadTable, shipClass, shipOn, put, whole, has, ORDER };
 
   DW.register("pilot", {
-    label: "Pilot screen", category: "flight", icon: "speed", spans: { small: [12, 8], large: [12, 8] }, min: [10, 6], max: [12, 8], drag: "",
+    label: "Pilot screen", category: "flight", icon: "speed", spans: { small: [12, 8], large: [12, 8] }, min: [10, 6], max: [12, 8], drag: "", screen: true,
     buttons: (e) => {
       const out = [];
       (function walk(n) { if (!n || typeof n !== "object") return; if (typeof n.id === "string" && typeof n.keys === "string") { out.push([n.label, n]); return; } Object.values(n).forEach(walk); })(e);

@@ -128,15 +128,20 @@ change, at most five times a second, until it sends `false`. `readFlight()` in
 `telemetry.js` names the fields; what the game leaves out is `null`.
 
 The Pilot layout (`layouts/pilot.json`) is one widget, `pilot` in `public/pilot.js`,
-over the whole screen. Two things about a grid layout it uses: `"skin": "pilot"` sets
-`data-skin` on the canvas, for a look of its own in every theme (`public/pilot.css`), and
-`"grid": { "pager": false }` drops the pager bar, for a layout of one screen. Its power
+over the whole screen. `"skin": "pilot"` in the layout sets `data-skin` on the canvas, for a
+look of its own in every theme (`public/pilot.css`). (`"grid": { "pager": false }` drops the
+pager bar, for a layout of one screen.) `tools/make-pilot-layout.js` puts the Pilot, Fight and
+Industry screens in all three of their layouts, each with its own first; ids are unique in a
+layout, so a later screen's copy of a button gets a prefix. The Pilot screen's power
 columns count the taps they send, since the telemetry has no unit counts; a denied press
 takes its unit back. Decks share the counts per ship: one sends `{ t: "units", ship, lv,
 set }` and the server passes it to the others as `{ t: "units", ships }`. The Fight layout
 (`layouts/fight.json`, `public/fight.js`) is built from the same parts (`DeckWidgets.pilot`);
 its guns and countermeasures come with the `flight` message's `weapons`, and the direction
-of a hit is the shield face that fell the most since the last frame.
+of a hit is the shield face that fell the most since the last frame. The Industry layout
+(`layouts/industry.json`, `public/industry.js`) adds mining and salvage. The telemetry has
+nothing about either (only an operator mode, whose numbers for them aren't known yet), so it
+shows what the deck sent; its power lever sends the `down` and `up` of a held button.
 
 Since 5.0 each call needs `authorization: Bearer <passphrase>`. The passphrase is a
 secret: the app window keeps it in `%APPDATA%\SC-Dashboard\telemetry.dat`, encrypted
@@ -187,7 +192,7 @@ layout from `layouts/`, and presses only play their animations. The website's
 | `gamelog.js` | follows Star Citizen's `Game.log` for battle alerts |
 | `telemetry.js` | reads Star Citizen's local telemetry stream for the lights and the ship's name |
 | `discovery.js` | the mDNS answers the SpoolUp apps find the PC by |
-| `public/` | the deck (`index.html`, `app.js`, `canvas.js`, `grid.js`, the widgets in `dial.js`, `clusters.js`, `instruments.js`, `pilot.js`, `fight.js`, `emotes.js` and `battle.js`, `i18n.js`, themes, icons, animations, `sound.js`), the layout editor (`editor.*`) and the showcase |
+| `public/` | the deck (`index.html`, `app.js`, `canvas.js`, `grid.js`, the widgets in `dial.js`, `clusters.js`, `instruments.js`, `pilot.js`, `fight.js`, `industry.js`, `emotes.js` and `battle.js`, `i18n.js`, themes, icons, animations, `sound.js`), the layout editor (`editor.*`) and the showcase |
 | `layouts/` | built-in layouts; `hud.json` is the source, `hud-phone.json` and the starter layouts are generated, `hud-classic*.json` keep the 2.0 HUD as it was |
 | `keybinds/` | the SC-Dashboard Keyboard profile for Star Citizen (generated) |
 | `data/` | Star Citizen 4.10's actions and default keys (`sc-actions-4.10.json`) and which action maps are active together (`sc-contexts.json`), for the profile check and the merged profile |
@@ -326,6 +331,7 @@ window.DeckWidgets.register("shields", {
   label: "Shields", category: "shields", icon: "power-shields",  // for the layout editor's library
   spans: { small: [6, 4], large: [6, 6] }, min: [3, 3], max: [12, 8],
   drag: "xy",                       // "x", "y", "xy" or "": what a drag on it claims
+  screen: false,                    // true for one that is a whole panel (the Pilot screen): it shrinks on a low screen instead of scrolling
   grows: true,                      // false for a row of plain buttons: its rows don't stretch tall
   buttons: (e) => [["front", e.faces.front], "..."],  // its parts, for the editor
   render(e, ctx) { return root; },  // the deck positions the root in its cell

@@ -187,7 +187,7 @@
   }
 
   DW.register("fight", {
-    label: "Fight screen", category: "combat", icon: "target", spans: { small: [12, 8], large: [12, 8] }, min: [10, 6], max: [12, 8], drag: "",
+    label: "Fight screen", category: "combat", icon: "target", spans: { small: [12, 8], large: [12, 8] }, min: [10, 6], max: [12, 8], drag: "", screen: true,
     buttons: (e) => DW.get("pilot").buttons(e),
     render: fight,
   });

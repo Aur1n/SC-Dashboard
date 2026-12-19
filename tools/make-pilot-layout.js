@@ -1,8 +1,8 @@
-// Builds layouts/pilot.json and layouts/fight.json from the HUD layout: a pair of one-screen
-// layouts for two tablets, flying on one and fighting on the other. The ship's hologram stands
-// in the middle of both. Each layout has both screens, its own one first, and the pager at the
+// Builds layouts/pilot.json, layouts/fight.json and layouts/industry.json from the HUD layout:
+// one-screen layouts for two tablets, flying on one, fighting or mining on the other. The ship's hologram stands
+// in the middle of each. Each layout has all the screens, its own one first, and the pager at the
 // bottom switches between them, so one tablet is enough too. Each screen is one widget
-// (public/pilot.js, public/fight.js); this file only says which of the HUD's buttons it has, so every key, keybind and light is the HUD's own.
+// (public/pilot.js, public/fight.js, public/industry.js); this file only says which of the HUD's buttons it has, so every key, keybind and light is the HUD's own.
 //
 //   node tools/make-pilot-layout.js      (after editing layouts/hud.json)
 "use strict";
@@ -23,6 +23,7 @@ function button(id, more = {}) {
   })([hud.panels, hud.chrome]);
   if (!found) throw new Error(`layouts/hud.json has no button "${id}"`);
   const { type, span, at, when, size, labels, bar, style, ...def } = JSON.parse(JSON.stringify(found));
+  if (more.label) delete def.short; // the new name is the short one
   return { ...def, ...more };
 }
 const steps = (key, label, up, down, toggle) => ({ key, label, up: button(up), down: button(down), toggle: button(toggle) });
@@ -114,30 +115,63 @@ const fight = {
   shields: pilot.shields,
 };
 
-// Both screens are in one layout, where every button needs an id of its own: the fight screen's
-// copies of the pilot screen's buttons get one, and leave the voice phrases to the originals.
-const pilotIds = new Set();
-(function walk(n) {
-  if (!n || typeof n !== "object") return;
-  if (typeof n.id === "string") pilotIds.add(n.id);
-  Object.values(n).forEach(walk);
-})(pilot);
-const fightOwn = (function copy(n) {
-  if (Array.isArray(n)) return n.map(copy);
-  if (!n || typeof n !== "object") return n;
-  const out = Object.fromEntries(Object.entries(n).map(([k, v]) => [k, copy(v)]));
-  if (pilotIds.has(out.id)) { out.id = `fg-${out.id}`; delete out.voice; }
+// Salvage has no keys in the game for aiming the heads or turning the beam; those are
+// SC-Dashboard's (the keybind profile). Fracture and Disintegrate have right Alt keys there,
+// which a Hungarian or German keyboard turns into AltGr, so they get right Ctrl ones too.
+const salvageKey = (id, label, keys, action, mode = "tap") => ({ id: `in-${id}`, label, keys: `rctrl+${keys}`, scAction: `v_salvage_${action}`, mode });
+const head = (side, fire, modifier, keys) => ({
+  fire: button(fire, { label: side === "left" ? "Left head" : "Right head" }),
+  modifier: button(modifier),
+  ...Object.fromEntries(["up", "down", "left", "right"].map((way, i) => [way, salvageKey(`aim-${side}-${way}`, `${side === "left" ? "Left" : "Right"} head ${way}`, keys[i], `nudge_${way}__${side}`, "hold")])),
+});
+const industry = {
+  type: "industry", id: "in-screen", label: "Industry screen", at: [0, 0], span: [12, 8],
+  modes: [button("op-mining", { label: "Mining ops" }), button("op-salvage", { label: "Salvage ops" })],
+  mining: {
+    up: button("mn-power-up"), down: button("mn-power-down"), laser: button("mn-fire", { label: "Mining laser" }), type: button("mn-type"),
+    modules: [1, 2, 3].map((n) => button(`mn-module-${n}`)),
+    scan: button("op-scan"), ping: button("md-ping", { label: "Send ping" }), jettison: button("mn-jettison"),
+  },
+  salvage: {
+    left: head("left", "sv-fire-left", "sv-mod-left", ["up", "down", "left", "right"]),
+    right: head("right", "sv-fire-right", "sv-mod-right", ["np_8", "np_2", "np_4", "np_6"]),
+    narrower: button("sv-spacing-down"), wider: button("sv-spacing-up"),
+    focus: ["left", "all", "right"].map((s) => button(`sv-focus-${s}`)),
+    fracture: salvageKey("fracture", "Break up", "x", "toggle_fire_fracture"),
+    disintegrate: salvageKey("disintegrate", "Disintegrate", "d", "toggle_fire_disintegrate"),
+    axis: salvageKey("axis", "Beam direction", "a", "toggle_beam_spacing_axis"),
+    gimbal: { id: "in-gimbal", label: "Gimbal", keys: "g", scAction: "v_salvage_toggle_gimbal_mode", mode: "tap" },
+  },
+  shields: pilot.shields,
+};
+
+// All screens are in one layout, where every button needs an id of its own: a later screen's
+// copy of an earlier one's button gets one, and leaves the voice phrases to the original.
+const taken = new Set();
+function own(prefix, screen) {
+  const ids = [];
+  const out = (function copy(n) {
+    if (Array.isArray(n)) return n.map(copy);
+    if (!n || typeof n !== "object") return n;
+    const c = Object.fromEntries(Object.entries(n).map(([k, v]) => [k, copy(v)]));
+    if (taken.has(c.id)) { c.id = `${prefix}-${c.id}`; delete c.voice; }
+    if (c.id) ids.push(c.id);
+    return c;
+  })(screen);
+  ids.forEach((id) => taken.add(id));
   return out;
-})(fight);
+}
 const panels = {
-  pilot: { title: "Pilot screen", cols: 12, wide: true, elements: [pilot] },
-  fight: { title: "Fight screen", cols: 12, wide: true, elements: [fightOwn] },
+  pilot: { title: "Pilot screen", cols: 12, wide: true, elements: [own("pt", pilot)] },
+  fight: { title: "Fight screen", cols: 12, wide: true, elements: [own("fg", fight)] },
+  industry: { title: "Industry screen", cols: 12, wide: true, elements: [own("in", industry)] },
 };
 
 const eol = hudText.includes("\r\n") ? "\r\n" : "\n";
 for (const [file, about, order] of [
-  ["pilot", "One tablet held sideways, for flying: the ship's hologram with speed, altitude and shields in the middle, power on the left, gear and the rest on the right. The Fight screen is the next panel.", ["pilot", "fight"]],
-  ["fight", "A second tablet beside the Pilot screen: the ship from above in its shields, targets on the left, countermeasures and missiles on the right, the guns below. The Pilot screen is the next panel.", ["fight", "pilot"]],
+  ["pilot", "One tablet held sideways, for flying: the ship's hologram with speed, altitude and shields in the middle, power on the left, gear and the rest on the right. The other screens are the next panels.", ["pilot", "fight", "industry"]],
+  ["fight", "A second tablet beside the Pilot screen: the ship from above in its shields, targets on the left, countermeasures and missiles on the right, the guns below. The other screens are the next panels.", ["fight", "industry", "pilot"]],
+  ["industry", "A second tablet beside the Pilot screen, for mining and salvage: the laser's power lever or the salvage heads around the ship and its beams. The other screens are the next panels.", ["industry", "pilot", "fight"]],
 ]) {
   const layout = {
     name: panels[file].title, notes: `Generated by tools/make-pilot-layout.js from the HUD layout; edit that script, not this file. ${about}`,

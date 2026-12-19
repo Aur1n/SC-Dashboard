@@ -215,6 +215,10 @@ const ACTIONMAPS = {
   v_target_toggle_lock_index_1: ["spaceship_targeting"], v_target_toggle_lock_index_2: ["spaceship_targeting"], v_target_toggle_lock_index_3: ["spaceship_targeting"],
   v_target_cycle_subitem_reset: ["spaceship_targeting_advanced"],
   v_weapon_staggered_fire_toggle: ["spaceship_weapons"],
+  // The Industry screen's salvage side: aiming each head, the structure tools and the beam.
+  ...Object.fromEntries(["left", "right"].flatMap((head) => ["up", "down", "left", "right"].map((way) => [`v_salvage_nudge_${way}__${head}`, ["spaceship_salvage"]]))),
+  v_salvage_toggle_fire_fracture: ["spaceship_salvage"], v_salvage_toggle_fire_disintegrate: ["spaceship_salvage"],
+  v_salvage_toggle_beam_spacing_axis: ["spaceship_salvage"], v_salvage_toggle_gimbal_mode: ["spaceship_salvage"],
 };
 
 // Buttons that send Star Citizen 4.10's own default keys (Data/Libs/Config/defaultProfile.xml).
@@ -313,6 +317,7 @@ const DEFAULTS = {
   v_target_toggle_lock_index_2: "2",
   v_target_toggle_lock_index_3: "3",
   v_target_cycle_subitem_reset: "lalt+r",
+  v_salvage_toggle_gimbal_mode: "g",
 };
 
 // Maps that are active together (data/sc-contexts.json, shared with the merged profile in
