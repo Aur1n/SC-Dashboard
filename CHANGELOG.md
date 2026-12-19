@@ -9,6 +9,8 @@ before tagging a release.
 
 - **Könnyebb megtalálni az új elrendezéseket.** A tablet listájában elöl állnak, és a nevük
   **Pilóta képernyő** és **Harc képernyő**, így a régi „Harc” elrendezéssel nem keverhetők.
+- **Egy tableten is elérhető mindkét új képernyő.** A Pilóta és a Harc alján lapozó van, a két
+  nyíllal a tabletről közvetlenül átválthatsz a másikra.
 - **Látszik, melyik tablet mit mutat.** Az app naplója a tablet csatlakozásakor kiírja a
   rajta kiválasztott elrendezést is, mert a frissítés ezt nem cseréli le.
 
