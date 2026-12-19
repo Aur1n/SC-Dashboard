@@ -7,7 +7,7 @@
 //
 // It opens Data.p4k read-only (a ZIP64 archive with zstd entries; Node 22.15+ has zstd built in),
 // takes Data/Libs/Config/defaultProfile.xml (CryXmlB, the game's binary XML) and the English
-// global.ini for the keybind-menu labels, and compares the result with data/sc-actions-4.10.json:
+// global.ini for the keybind-menu labels, and compares the result with data/sc-actions-5.0.json:
 //   - power actions the game didn't have before (per-component power for coolers, life support,
 //     radar, quantum drive and so on: the POWER page turns its lamps into sliders when they exist),
 //   - actions SC-Dashboard binds or sends that are gone, moved to another actionmap, or whose
@@ -115,9 +115,9 @@ try {
   if (m) version = m[1];
 } catch { /* folder name it is */ }
 
-const BASE = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "sc-actions-4.10.json"), "utf8"));
+const BASE = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "sc-actions-5.0.json"), "utf8"));
 const baseMaps = new Set(BASE.actions.map((a) => a.map));
-// Maps the reference list leaves out (menus, debug, cameras...): the ones 4.10 had and it skipped.
+// Maps the reference list leaves out (menus, debug, cameras...): the ones 4.10 had and the first list skipped.
 const SKIP_MAPS = new Set(["debug", "IFCS_controls", "spectator", "default", "ui_textfield", "flycam", "view_director_mode",
   "character_customizer", "RemoteRigidEntityController", "server_renderer", "mapui", "hacking", "mining",
   "spaceship_auto_weapons", "vehicle_mobiglas"]);
@@ -145,7 +145,7 @@ const report = [];
 const section = (title, lines) => { if (lines.length) report.push(`\n${title}`, ...lines.map((l) => `  ${l}`)); };
 
 // Per-component power: anything in spaceship_power, or named like power/engineering/cooler/life
-// support, that 4.10 didn't have. These are what the POWER page's lamps wait for.
+// support, that the reference list does not have. These are what the POWER page's lamps wait for.
 const POWERISH = /power|engineering|cooler|life_?support|lifesupport|radar_power|sensor|qdrive_power|quantum_power|gravity/i;
 section("New power-related actions (the POWER page can turn lamps into sliders):",
   actions.filter((a) => !before.has(a.name) && (a.map === "spaceship_power" || POWERISH.test(a.name)))
@@ -190,11 +190,11 @@ for (const name of new Set([...used.keys(), ...sent.keys()])) {
 section("Actions SC-Dashboard uses that are gone:", gone);
 section("Actions in another actionmap now (their binds would not work there):", moved);
 section("Default keys that changed under a button that relies on them:", rekeyed);
-section("Actionmaps the 4.10 list didn't have:", [...newMaps]);
+section("Actionmaps the reference list didn't have:", [...newMaps]);
 const added = actions.filter((a) => !before.has(a.name)).length;
 const removed = [...before.keys()].filter((n) => !now.has(n)).length;
 
-console.log(`${p4kPath}: Star Citizen ${version}, ${actions.length} actions (${added} new, ${removed} gone since the 4.10 list).`);
+console.log(`${p4kPath}: Star Citizen ${version}, ${actions.length} actions (${added} new, ${removed} gone since the reference list).`);
 console.log(report.length ? report.join("\n") : "Nothing that affects SC-Dashboard.");
 
 if (WRITE) {

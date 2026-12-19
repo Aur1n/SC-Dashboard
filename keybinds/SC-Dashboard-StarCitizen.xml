@@ -122,6 +122,9 @@
   </action>
  </actionmap>
  <actionmap name="seat_general">
+  <action name="v_close_all_doors">
+   <rebind input="kb1_rctrl+lbracket"/>
+  </action>
   <action name="v_enter_remote_turret_1">
    <rebind input="kb1_np_1"/>
   </action>
@@ -130,6 +133,12 @@
   </action>
   <action name="v_enter_remote_turret_3">
    <rebind input="kb1_np_3"/>
+  </action>
+  <action name="v_lock_all_doors">
+   <rebind input="kb1_rctrl+rbracket"/>
+  </action>
+  <action name="v_open_all_doors">
+   <rebind input="kb1_lalt+o"/>
   </action>
   <action name="v_set_flight_mode">
    <rebind input="kb1_ralt+f"/>
@@ -152,8 +161,14 @@
   <action name="v_set_scan_mode">
    <rebind input="kb1_ralt+v"/>
   </action>
+  <action name="v_toggle_all_doors">
+   <rebind input="kb1_ralt+o"/>
+  </action>
   <action name="v_toggle_quantum_mode">
    <rebind input="kb1_rctrl+np_multiply"/>
+  </action>
+  <action name="v_unlock_all_doors">
+   <rebind input="kb1_lalt+u"/>
   </action>
  </actionmap>
  <actionmap name="spaceship_defensive">
@@ -180,23 +195,6 @@
   </action>
   <action name="v_weapon_countermeasure_decoy_launch_panic">
    <rebind input="kb1_rctrl+h"/>
-  </action>
- </actionmap>
- <actionmap name="spaceship_general">
-  <action name="v_close_all_doors">
-   <rebind input="kb1_rctrl+lbracket"/>
-  </action>
-  <action name="v_lock_all_doors">
-   <rebind input="kb1_rctrl+rbracket"/>
-  </action>
-  <action name="v_open_all_doors">
-   <rebind input="kb1_lalt+o"/>
-  </action>
-  <action name="v_toggle_all_doors">
-   <rebind input="kb1_ralt+o"/>
-  </action>
-  <action name="v_unlock_all_doors">
-   <rebind input="kb1_lalt+u"/>
   </action>
  </actionmap>
  <actionmap name="spaceship_mining">
@@ -308,23 +306,6 @@
  <actionmap name="spaceship_weapons">
   <action name="v_weapon_pip_toggle_lead_lag">
    <rebind input="kb1_lalt+np_7"/>
-  </action>
- </actionmap>
- <actionmap name="vehicle_general">
-  <action name="v_close_all_doors">
-   <rebind input="kb1_rctrl+lbracket"/>
-  </action>
-  <action name="v_lock_all_doors">
-   <rebind input="kb1_rctrl+rbracket"/>
-  </action>
-  <action name="v_open_all_doors">
-   <rebind input="kb1_lalt+o"/>
-  </action>
-  <action name="v_toggle_all_doors">
-   <rebind input="kb1_ralt+o"/>
-  </action>
-  <action name="v_unlock_all_doors">
-   <rebind input="kb1_lalt+u"/>
   </action>
  </actionmap>
  <actionmap name="vehicle_mfd">
