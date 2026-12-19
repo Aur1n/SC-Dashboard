@@ -5,7 +5,7 @@ section becomes the notes of its
 [GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
 before tagging a release.
 
-## Következő kiadás
+## 2.2.1-hu.28 (2026-12-19)
 
 - **Könnyebb megtalálni az új elrendezéseket.** A tablet listájában elöl állnak, és a nevük
   **Pilóta képernyő**, **Harc képernyő** és **Ipar képernyő**, így a régi „Harc” elrendezéssel nem keverhetők.
@@ -21,8 +21,12 @@ before tagging a release.
   találatok és a riasztás kiírja, ki támad és honnan. Rakétaikonok mutatják, hány indul
   egyszerre, a csali sorozat mellett ott a száma, a fegyvereken a méretük. A Legközelebbi
   gombhoz telepítsd újra a billentyűprofilt.
+- **A profil újratelepítése játékbeli billentyűket is átállít.** Az 5, 4, 6, 7 és T ezután csak a
+  következő célra lép, a legközelebbi cél jobb Ctrl+L, I, N, O és M. A törés jobb Ctrl+X, a
+  bontás jobb Ctrl+D (eddig jobb Alt+W és jobb Alt+S).
 - **Egy tableten is elérhető minden új képernyő.** A Pilóta, a Harc és az Ipar alján fülek
   vannak, egy koppintással átválthatsz bármelyikre.
+- **A különkiadású hajók az alaphajó hologramját kapják,** ha nincs saját modelljük.
 - A három új képernyő alacsony kijelzőn is elfér, nem csúszik ki az alja.
 - **Látszik, melyik tablet mit mutat.** Az app naplója a tablet csatlakozásakor kiírja a
   rajta kiválasztott elrendezést is, mert a frissítés ezt nem cseréli le.
