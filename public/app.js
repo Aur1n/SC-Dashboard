@@ -89,6 +89,8 @@
   const grid = $("grid");
   const tabs = $("tabs");
   let token = (new URLSearchParams(location.search).get("t") || store.get("token") || "").trim().toLowerCase();
+  // A data route's address with the pairing code, for scripts that fetch one (holo.js).
+  window.DeckPaired = (p) => `${p}${p.includes("?") ? "&" : "?"}t=${encodeURIComponent(token)}`;
   // Phones (short side under 500pt, e.g. iPhone 15 Pro at 393pt) get the phone layout;
   // ?device=tablet or ?device=phone in the address overrides the guess.
   const device = new URLSearchParams(location.search).get("device")
@@ -818,7 +820,8 @@
         telemetry = { live: Boolean(msg.live), ship: String(msg.ship || ""), location: msg.live && msg.location ? msg.location : null };
         refreshStatus();
         // The shield level, for the shield clusters (clusters.js); null when the game sends none.
-        window.DeckTelemetry = { shields: msg.live && msg.shields && Array.isArray(msg.shields.faces) ? msg.shields : null };
+        // shipClass ("ANVL_Asgard") picks the ship's pictures (holo.js); "" while not in a vehicle.
+        window.DeckTelemetry = { shields: msg.live && msg.shields && Array.isArray(msg.shields.faces) ? msg.shields : null, shipClass: String(msg.shipClass || "") };
         window.dispatchEvent(new Event("deck-telemetry"));
       }
     };

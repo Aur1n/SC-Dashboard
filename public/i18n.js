@@ -593,6 +593,12 @@
     "Scan": ["Escanear", "Scanner", "Scannen"],
     "Scan angle +": ["Ángulo de escaneo +", "Angle de scan +", "Scanwinkel +"],
     "Scan angle −": ["Ángulo de escaneo −", "Angle de scan −", "Scanwinkel −"],
+    // The ship's pictures and hologram (holo.js).
+    "Ship hologram": ["Holograma de la nave", "Hologramme du vaisseau", "Schiffshologramm"],
+    "No ship pictures": ["Sin imágenes de la nave", "Aucune image du vaisseau", "Keine Schiffsbilder"],
+    "No hologram for this ship": ["No hay holograma de esta nave", "Pas d'hologramme pour ce vaisseau", "Kein Hologramm für dieses Schiff"],
+    "This browser can't draw 3D": ["Este navegador no puede dibujar 3D", "Ce navigateur ne peut pas afficher la 3D", "Dieser Browser kann kein 3D darstellen"],
+    "Shields On/Off": ["Escudos on/off", "Boucliers on/off", "Schilde an/aus"],
   };
 
   // Magyar, T's fourth column, kept apart so upstream changes to T merge without conflicts.
@@ -1076,6 +1082,11 @@
     "Scan": "Szkennel",
     "Scan angle +": "Szkennelési szög +",
     "Scan angle −": "Szkennelési szög −",
+    "Ship hologram": "Hajó-hologram",
+    "No ship pictures": "Nincs hajókép",
+    "No hologram for this ship": "Ehhez a hajóhoz nincs hologram",
+    "This browser can't draw 3D": "Ez a böngésző nem tud 3D-t rajzolni",
+    "Shields On/Off": "Shields be/ki",
   };
   for (const key in HU) if (T[key]) T[key][COLUMN.hu] = HU[key];
 

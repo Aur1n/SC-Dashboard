@@ -1,7 +1,7 @@
 // Builds layouts/mfd-left.json and layouts/mfd-right.json from the HUD layout: one tablet
 // per MFD. The left half is five dense MFD pages (Power, Weapons, Targets, Comms, Scan /
 // Config); the half's bottom arrows page the tablet and the game's screen together. The right
-// half is seven panels made of the HUD's own buttons (Flight, Landing, Combat, Ship, Industry, On Foot /
+// half is eight panels made of the HUD's own buttons (Flight, Landing, Combat, Shields, Ship, Industry, On Foot /
 // Comms, Emotes). layouts/hud.json itself, and every other layout made from it, stay as they are.
 //
 //   node tools/make-mfd-layouts.js      (after editing layouts/hud.json)
@@ -119,6 +119,14 @@ function actionButton(id, scAction, extra = {}) {
 
 // ---------- the left half: MFD pages ----------
 
+// The HUD's shield cluster without its top and bottom faces: the game's ships have none, so
+// those buttons did nothing.
+function shieldCluster() {
+  const sh = clone(hudElement("sh-cluster"));
+  delete sh.faces.top; delete sh.faces.bottom;
+  return sh;
+}
+
 // Power management as the HUD's power distribution, 6 × 4: Weapons, Thrusters and Shields
 // sliders (swipe up and down, max above, min below); beside them Power on / off, the Quantum
 // Drive lamp (on in Quantum mode) and Center sliders.
@@ -138,7 +146,9 @@ function powerBlock(pid, pos) {
       actionButton(`${pid}-off`, "v_power_set_off", { label: "Off", at: [6, 1], span: [2, 1] }),
       lamp(`${pid}-quantum`, "QT drive", "quantum-mode", "quantum-mode", 6, 2, 2),
       at(byId("pw-wep-min"), 0, 3, 2, 1), at(byId("pw-thr-min"), 2, 3, 2, 1), at(byId("pw-shd-min"), 4, 3, 2, 1),
-      at(byId("pw-center"), 6, 3, 2, 1),
+      // Reset All (F8) where Center was: it puts the game's distribution back, and the sliders
+      // follow it to the center too, so one button does both.
+      at(byId("pw-reset"), 6, 3, 2, 1),
     ],
   };
 }
@@ -165,16 +175,12 @@ const PAGES = [
       lamp(`${pid}-life`, "Life", "power", "life-support", 4, 0),
       lamp(`${pid}-cool`, "Cool", "power", "coolers", 5, 0),
       powerBlock(pid, [0, 1]),
-      // The HUD's shield cluster: tap a side to raise it (the game only raises a face, which
-      // lowers the others), the hull to balance them, the ring to turn them on or off.
-      at(renamed(hudElement("sh-cluster"), pid), 0, 5, 4, 3),
-      // Shld + needs free power (OUTPUT above 0). The power throttle (F9 / F10) changed nothing
-      // in a live test, so it's left out.
-      ...buttons(pid, [
-        ["v_engineering_assignment_shields_increase", "Shld +", 4, 5],
-        ["v_engineering_assignment_shields_decrease", "Shld −", 4, 6],
-        ["v_engineering_assignment_reset", "Reset all", 4, 7],
-      ]),
+      // The HUD's shield cluster across the page: tap a side to raise it (the game only raises
+      // a face, which lowers the others), the hull to balance them, the ring to turn them on or
+      // off. Inside the ring the ship's own hologram from above, where there's one (holo.js). Shld + / − aren't here: the Shields
+      // slider above sends the same. The power throttle (F9 / F10) changed nothing in a live
+      // test, so it's left out.
+      at(renamed(shieldCluster(), pid), 0, 5, 6, 3),
     ];
   }],
   // No direct page action: Power management, then one page on (»).
@@ -225,7 +231,7 @@ function english(node) {
   return out;
 }
 
-// ---------- the right half: the HUD's buttons, seven panels ----------
+// ---------- the right half: the HUD's buttons, eight panels ----------
 
 // [id, title, elements]: HUD elements by id with their place, [id, col, row, w, h], or a ready
 // element. They keep the HUD's ids, keys, voice phrases and lights.
@@ -238,6 +244,11 @@ function rightPanels(side) {
     bank.buttons.push({ id, icon, label, ...clone(more), keys, scAction, mode: "tap" });
   }
   const atc = hud.chrome.find((c) => c.id === "top-atc");
+  // The shield cluster's own buttons, one per face (the game raises a face, which lowers the
+  // others, so there's no minus), with their HUD ids and voice phrases: the cluster on the
+  // Power page has its ids prefixed, so these stay unique.
+  const sh = shieldCluster();
+  const shButton = (def, label, row) => ({ ...clone(def), type: "button", label, labels: "show", at: [4, row], span: [2, 1] });
   return [
     ["flight", "Flight", [
       el("qt-flight-ready", 0, 0, 2, 1), el("fa-scm", 2, 0, 2, 1), el("fa-nav", 4, 0, 2, 1),
@@ -264,6 +275,15 @@ function rightPanels(side) {
       el("cb-cluster", 0, 4, 4, 3),
       el("cb-burst-up", 4, 4, 2, 1), el("cb-burst-down", 4, 5, 2, 1), el("fa-look-behind", 4, 6, 2, 1),
       el("cb-hits", 0, 7, 6, 1),
+    ]],
+    // The ship's hologram, big (holo.js: it stands still and a finger turns it; its bubble shows
+    // the game's shield faces where the game sends them), with a button per face beside it.
+    ["shields", "Shields", [
+      { type: "shipholo", id: `${side}-sh-holo`, label: "Ship hologram", at: [0, 0], span: [4, 6] },
+      shButton(sh.faces.front, "Front", 0), shButton(sh.faces.back, "Back", 1),
+      shButton(sh.faces.left, "Left", 2), shButton(sh.faces.right, "Right", 3),
+      shButton(sh.reset, "Reset", 4), shButton(sh.power, "Shields On/Off", 5),
+      at(renamed(hudElement("cb-hits"), `${side}-sh`), 0, 6, 6, 2),
     ]],
     ["ship", "Ship", [
       el("cr-hull", 0, 0, 4, 3),
@@ -321,7 +341,7 @@ function mfdLayout(side) {
   return {
     name: side === "left" ? "Left MFD" : "Right MFD",
     notes: `Generated by tools/make-mfd-layouts.js from the HUD layout; edit that script, not this file. One tablet for the ${side} MFD (MFD ${n}): ` +
-      "the left half is that screen in five pages; its bottom arrows page the tablet and the game together. The right half is seven panels of the HUD's buttons.",
+      "the left half is that screen in five pages; its bottom arrows page the tablet and the game together. The right half is eight panels of the HUD's buttons.",
     grid,
     chrome: hud.chrome,
     panels,

@@ -25,6 +25,13 @@ before tagging a release.
   kvantumugrás közben pedig a cél és a hátralévő idő.
 - A leszállás vezérlői saját **Leszállás** panelre kerültek, a Repülés mögé,
   ugyanezekkel a műszerekkel felül.
+- **Hajó-hologram.** Az MFD-tabletek pajzsgyűrűjében felülnézetből látszik a hajó,
+  amiben ülsz, az új **Pajzsok** panelen pedig nagyban, ujjal forgatható 3D-ben,
+  a négy oldal töltöttségével és a gombjaikkal. A hajót a játék telemetriája
+  választja ki. A képek az adatmappa `ships` almappájából jönnek, a telepítő nem
+  tartalmazza őket; nélkülük a sima hajósziluett látszik.
+- Az MFD-tableteken nincs többé felső és alsó pajzsoldal, mert a játékban sincs.
+  A Power oldalon a CENTER gomb a játék alaphelyzetét küldi (F8).
 
 ## 2.2.1-hu.24 (2026-12-19)
 
