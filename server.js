@@ -1595,8 +1595,8 @@ server.on("upgrade", (req, socket) => {
   if (pairing !== "ok") {
     socket.end("HTTP/1.1 403 Forbidden\r\n\r\n"); return;
   }
-  let buttons;
-  try { ({ buttons } = loadLayout(url.searchParams.get("device"), url.searchParams.get("layout"))); } catch (err) {
+  let layout, buttons;
+  try { ({ layout, buttons } = loadLayout(url.searchParams.get("device"), url.searchParams.get("layout"))); } catch (err) {
     console.error("Layout error:", err.message); socket.end("HTTP/1.1 500 Layout Error\r\n\r\n"); return;
   }
   wsAccept(req, socket);
@@ -1605,7 +1605,8 @@ server.on("upgrade", (req, socket) => {
   // The Stream Deck plugin (docs/STREAMDECK-API.md) connects like a tablet and presses the same
   // buttons through the same checks; only its name in the log differs.
   const kind = device === "streamdeck" ? "Stream Deck" : "Tablet";
-  console.log(`${kind} connected: ${who}`);
+  // With the layout it shows, which each tablet picks for itself and the PC otherwise can't tell.
+  console.log(`${kind} connected: ${who} (${layout.name})`);
   emit({ t: "client", on: true, device });
   ui({ t: "clients", count: ++connectedTablets });
   const client = {
