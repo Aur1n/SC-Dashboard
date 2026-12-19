@@ -373,7 +373,7 @@ flying on one screen; on a phone each keeps its main clusters so it fits
 without scrolling.
 
 **Swipes.** Swipe sideways with two fingers to flip panels (the **Two-finger
-swipe** switch under **Display** in Deck settings, on by default). A tap goes
+swipe** switch on the **Touch** page of Deck settings, on by default). A tap goes
 when your finger lifts (a hold button, like
 Engage Quantum, waits a moment, 120 ms), and a second finger landing or the
 finger sliding off the button cancels it. A finger already holding a button,
@@ -715,7 +715,7 @@ the tablet.
 
 The deck and the app window come in **English, Español, Français and Deutsch**.
 
-- **On the tablet:** pick it under **Layout → Language** in **Deck settings**. Each
+- **On the tablet:** pick it at the top of **Deck settings**, on the **General** page. Each
   tablet and phone starts in its own language (if it's one of these) and
   remembers its choice.
 - **In the window:** it follows Windows' display language; choose another under
@@ -737,7 +737,7 @@ manufacturer themes. It's a separate paid product, available on the
 [Elgato Marketplace](https://marketplace.elgato.com).
 With the plugin, presses go through SC-Dashboard like a tablet's, with the same
 focus check, and a tablet with **Follow Stream Deck scenes** on (under
-**Display** in Deck settings) flips to the scene picked on the Stream Deck.
+the **PC** page of Deck settings) flips to the scene picked on the Stream Deck.
 The Stream Deck downloads from SC-Dashboard 2.0 and earlier releases keep working.
 
 ## Settings

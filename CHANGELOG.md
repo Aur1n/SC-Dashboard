@@ -22,6 +22,10 @@ before tagging a release.
 - **A hajó színei** (új kapcsoló a Deck beállításokban): hajóban a gyártója színeit veszi fel.
 - **Kövesse, mit csinálok** (új kapcsoló): kiszálláskor a Gyalog, bányászatkor és mentéskor az
   Ipar képernyőre vált, utána vissza.
+- **Átlátható beállítások a tableten.** A hosszú lista helyett öt lap van: Általános, Megjelenés,
+  Lapozás, Hangok és PC. Legfelül a **nyelv** áll, gombokkal, egy koppintással vált.
+- **Átlátható beállítások a PC-n is.** Az ablak négy lapra oszlik: Általános, Tabletek és hálózat,
+  Star Citizen és Hang. Az elsőn az ablak **nyelve** a legfelső beállítás.
 - A felső sávban a szerver képkockaszáma, a Pilótán az utánégető és a kvantumcélzás is látszik.
 
 ## 2.2.1-hu.28 (2026-12-19)

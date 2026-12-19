@@ -74,95 +74,109 @@
   <div class="bar"><span id="pickerTitle">Deck settings</span>
     <div class="bar-btns"><button id="closePicker" type="button">Close</button></div></div>
   <div class="sheet-body">
-    <div class="sheet-top">
-      <section class="sheet-section">
-        <h3><b>//</b> Layout</h3>
+    <nav id="sheetTabs" role="tablist" aria-label="Deck settings">
+      <button type="button" role="tab" id="st-general" aria-controls="sp-general" aria-selected="true">General</button>
+      <button type="button" role="tab" id="st-look" aria-controls="sp-look" aria-selected="false">Look</button>
+      <button type="button" role="tab" id="st-touch" aria-controls="sp-touch" aria-selected="false">Touch</button>
+      <button type="button" role="tab" id="st-sound" aria-controls="sp-sound" aria-selected="false">Sounds</button>
+      <button type="button" role="tab" id="st-pc" aria-controls="sp-pc" aria-selected="false">PC</button>
+    </nav>
+    <div class="sheet-pages">
+      <section id="sp-general" class="sheet-section" role="tabpanel" aria-labelledby="st-general">
+        <h3>Language</h3>
+        <div id="langPick" class="sheet-chips" role="radiogroup" aria-label="Language"></div>
+        <h3>What this device shows</h3>
         <select id="layoutPick" aria-label="Layout"></select>
         <p class="sheet-note">Each tablet and phone keeps its own choice.</p>
-        <h3 class="sheet-sub"><b>//</b> Language</h3>
-        <select id="langPick" aria-label="Language"></select>
-      </section>
-      <section class="sheet-section">
-        <h3><b>//</b> Display</h3>
-        <button id="nightBtn" class="sheet-switch" type="button" role="switch" aria-checked="false">
-          <span class="sw-text"><b>Night mode</b><span>Dims the deck for a dark room.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
+        <button id="doingBtn" class="sheet-switch" type="button" role="switch" aria-checked="false">
+          <span class="sw-text"><b>Follow what you do</b><span>Turns to the On foot screen when you get out, to Industry when you mine or salvage, and back. Needs the game's telemetry.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
+        <button id="battleBtn" class="sheet-switch" type="button" role="switch" aria-checked="true">
+          <span class="sw-text"><b>Battle alerts</b><span>Shows hits on your ship, its damage, your death and your kills, read from Star Citizen's Game.log on the PC.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
+        <h3>Screen</h3>
         <button id="awakeBtn" class="sheet-switch" type="button" role="switch" aria-checked="true" aria-describedby="awakeNote">
           <span class="sw-text"><b>Keep screen on</b><span>Stops the screen dimming or locking while the deck is open.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
         <div class="sheet-awake">
           <p id="awakeNote" class="sheet-note awake-state" aria-live="polite"></p>
           <p id="awakeTip" class="sheet-note"></p>
         </div>
+      </section>
+      <section id="sp-look" class="sheet-section" role="tabpanel" aria-labelledby="st-look" hidden>
+        <h3>Colors</h3>
+        <div id="cards" class="cards"></div>
+        <button id="shipColorsBtn" class="sheet-switch" type="button" role="switch" aria-checked="false">
+          <span class="sw-text"><b>The ship's colors</b><span>In a ship, this deck takes its maker's theme, and goes back to yours when you leave it. Needs the game's telemetry.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
+        <h3>Easier to read</h3>
+        <button id="nightBtn" class="sheet-switch" type="button" role="switch" aria-checked="false">
+          <span class="sw-text"><b>Night mode</b><span>Dims the deck for a dark room.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
         <button id="largeBtn" class="sheet-switch" type="button" role="switch" aria-checked="false">
           <span class="sw-text"><b>Large text</b><span>Bigger, bolder labels, easier to read at a glance.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
         <button id="contrastBtn" class="sheet-switch" type="button" role="switch" aria-checked="false">
           <span class="sw-text"><b>High contrast</b><span>Black and white with strong colors, over any theme.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
-        <button id="keysBtn" class="sheet-switch" type="button" role="switch" aria-checked="false">
-          <span class="sw-text"><b>Key labels</b><span>Show the key each button presses, from your game keybinds.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
-        <button id="swipeBtn" class="sheet-switch" type="button" role="switch" aria-checked="false">
-          <span class="sw-text"><b>Two-finger swipe</b><span>Swipe sideways with two fingers to flip panels. Presses wait a moment to tell a swipe from a tap.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
-        <button id="swipe1Btn" class="sheet-switch" type="button" role="switch" aria-checked="false" hidden>
-          <span class="sw-text"><b>One-finger swipe</b><span>Also flip panels by swiping sideways anywhere with one finger, except on sliders and dials.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
-        <div id="gestures" class="sheet-gestures" hidden>
-          <label for="gestureUp"><b>//</b> <span>Two-finger swipe up</span></label>
-          <select id="gestureUp"></select>
-          <label for="gestureDown"><b>//</b> <span>Two-finger swipe down</span></label>
-          <select id="gestureDown"></select>
-        </div>
-        <div id="labelsRow" class="sheet-gestures">
-          <label for="labelsPick"><b>//</b> <span>Button labels</span></label>
-          <select id="labelsPick">
-            <option value="show">Icons and labels</option>
-            <option value="icons">Icons only</option>
-          </select>
-          <p class="sheet-note">Buttons without an icon keep their label. The layout editor can set a panel, cluster or button its own way.</p>
-        </div>
+        <h3>Buttons</h3>
         <div id="densityRow" class="sheet-gestures" hidden>
-          <label for="densityPick"><b>//</b> <span>Button size</span></label>
+          <label for="densityPick"><span>Button size</span></label>
           <select id="densityPick">
             <option value="compact">Compact</option>
             <option value="default">Default</option>
             <option value="roomy">Roomy</option>
           </select>
         </div>
-        <button id="followBtn" class="sheet-switch" type="button" role="switch" aria-checked="true">
-          <span class="sw-text"><b>Follow Stream Deck scenes</b><span>Picking a scene on a Stream Deck (with its deck plugin) flips this deck to its panels.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
-        <button id="shipColorsBtn" class="sheet-switch" type="button" role="switch" aria-checked="false">
-          <span class="sw-text"><b>The ship's colors</b><span>In a ship, this deck takes its maker's theme, and goes back to yours when you leave it. Needs the game's telemetry.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
-        <button id="doingBtn" class="sheet-switch" type="button" role="switch" aria-checked="false">
-          <span class="sw-text"><b>Follow what you do</b><span>Turns to the On foot screen when you get out, to Industry when you mine or salvage, and back. Needs the game's telemetry.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
-        <button id="battleBtn" class="sheet-switch" type="button" role="switch" aria-checked="true">
-          <span class="sw-text"><b>Battle alerts</b><span>Shows hits on your ship, its damage, your death and your kills, read from Star Citizen's Game.log on the PC.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
-        <p id="gameNote" class="sheet-note" hidden></p>
+        <div id="labelsRow" class="sheet-gestures">
+          <label for="labelsPick"><span>Button labels</span></label>
+          <select id="labelsPick">
+            <option value="show">Icons and labels</option>
+            <option value="icons">Icons only</option>
+          </select>
+          <p class="sheet-note">Buttons without an icon keep their label. The layout editor can set a panel, cluster or button its own way.</p>
+        </div>
+        <button id="keysBtn" class="sheet-switch" type="button" role="switch" aria-checked="false">
+          <span class="sw-text"><b>Key labels</b><span>Show the key each button presses, from your game keybinds.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
         <button id="lightsBtn" class="sheet-switch" type="button" role="switch" aria-checked="true">
           <span class="sw-text"><b>Button lights</b><span>Light buttons and show ON/OFF while something is on. They follow your taps, or the game while its telemetry is on.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
         <button id="resetStatesBtn" class="sheet-action" type="button">
           <span class="sw-text"><b>Reset button lights</b><span>Turns all lit buttons off, e.g. after a respawn or when they don't match the game.</span></span></button>
+      </section>
+      <section id="sp-touch" class="sheet-section" role="tabpanel" aria-labelledby="st-touch" hidden>
+        <h3>Paging</h3>
+        <button id="swipeBtn" class="sheet-switch" type="button" role="switch" aria-checked="false">
+          <span class="sw-text"><b>Two-finger swipe</b><span>Swipe sideways with two fingers to flip panels. Presses wait a moment to tell a swipe from a tap.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
+        <button id="swipe1Btn" class="sheet-switch" type="button" role="switch" aria-checked="false" hidden>
+          <span class="sw-text"><b>One-finger swipe</b><span>Also flip panels by swiping sideways anywhere with one finger, except on sliders and dials.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
+        <div id="gestures" class="sheet-gestures" hidden>
+          <label for="gestureUp"><span>Two-finger swipe up</span></label>
+          <select id="gestureUp"></select>
+          <label for="gestureDown"><span>Two-finger swipe down</span></label>
+          <select id="gestureDown"></select>
+        </div>
+        <h3>Layout</h3>
         <button id="editPlatesBtn" class="sheet-action" type="button">
           <span class="sw-text"><b>Edit layout</b><span>Drag the seam between the two halves to make one wider. Saved on this device.</span></span></button>
       </section>
-      <section class="sheet-section">
-        <h3><b>//</b> Sounds</h3>
+      <section id="sp-sound" class="sheet-section" role="tabpanel" aria-labelledby="st-sound" hidden>
         <button id="soundBtn" class="sheet-switch" type="button" role="switch" aria-checked="true">
           <span class="sw-text"><b>Button sounds</b><span>Soft HUD sounds for presses, panels and voice.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
         <button id="connSoundBtn" class="sheet-switch" type="button" role="switch" aria-checked="true">
           <span class="sw-text"><b>Connection sounds</b><span>A chime when this device connects to the PC, and a tone when it loses the connection.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
-        <h3 class="sheet-sub"><label for="soundOut"><b>//</b> Play on</label></h3>
+        <h3><label for="soundOut">Play on</label></h3>
         <select id="soundOut" aria-label="Play on"></select>
-        <h3 class="sheet-sub"><label for="soundVol"><b>//</b> Volume</label></h3>
+        <h3><label for="soundVol">Volume</label></h3>
         <div class="sheet-range"><input id="soundVol" type="range" min="0" max="100" step="5" aria-label="Volume"><output id="soundVolText" for="soundVol"></output></div>
         <p id="soundNote" class="sheet-note"></p>
       </section>
-      <section id="pcLinks" class="sheet-section pc-links" hidden>
-        <h3><b>//</b> Open on PC</h3>
-        <div id="pcLinkBtns"></div>
-        <p class="sheet-note">Opens the site in your PC's browser.</p>
+      <section id="sp-pc" class="sheet-section" role="tabpanel" aria-labelledby="st-pc" hidden>
+        <div id="pcLinks" class="pc-links" hidden>
+          <h3>Open on PC</h3>
+          <div id="pcLinkBtns"></div>
+          <p class="sheet-note">Opens the site in your PC's browser.</p>
+        </div>
+        <h3>Keybinds and alerts</h3>
+        <p id="gameNote" class="sheet-note" hidden></p>
+        <h3>Stream Deck</h3>
+        <button id="followBtn" class="sheet-switch" type="button" role="switch" aria-checked="true">
+          <span class="sw-text"><b>Follow Stream Deck scenes</b><span>Picking a scene on a Stream Deck (with its deck plugin) flips this deck to its panels.</span></span><span class="sw-knob" aria-hidden="true"></span></button>
+        <p class="sheet-foot">Ideas or problems? <a href="https://github.com/Aur1n/SC-Dashboard/issues/new/choose" target="_blank" rel="noopener">Feedback &amp; ideas on GitHub</a></p>
       </section>
     </div>
-    <section class="sheet-section">
-      <h3><b>//</b> Theme</h3>
-      <div id="cards" class="cards"></div>
-    </section>
-    <p class="sheet-foot">Ideas or problems? <a href="https://github.com/Aur1n/SC-Dashboard/issues/new/choose" target="_blank" rel="noopener">Feedback &amp; ideas on GitHub</a></p>
   </div>
 </div>
 

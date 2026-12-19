@@ -348,6 +348,15 @@ static class Lang
         { "Couldn't copy into {0}. Try running SC-Dashboard as administrator, or copy {1} by hand.", new[] { "No se pudo copiar en {0}. Prueba a ejecutar SC-Dashboard como administrador o copia {1} a mano.", "Impossible de copier dans {0}. Essayez de lancer SC-Dashboard en administrateur, ou copiez {1} à la main.", "Kopieren nach {0} fehlgeschlagen. Starte SC-Dashboard als Administrator oder kopiere {1} von Hand." } },
 
         // ---- Settings window ----
+        { "General", new[] { "General", "Général", "Allgemein" } },
+        { "Tablets and network", new[] { "Tablets y red", "Tablettes et réseau", "Tablets und Netzwerk" } },
+        { "Star Citizen", new[] { "Star Citizen", "Star Citizen", "Star Citizen" } },
+        { "Voice", new[] { "Voz", "Voix", "Stimme" } },
+        { "LANGUAGE", new[] { "IDIOMA", "LANGUE", "SPRACHE" } },
+        { "GAME TELEMETRY", new[] { "TELEMETRÍA DEL JUEGO", "TÉLÉMÉTRIE DU JEU", "SPIEL-TELEMETRIE" } },
+        { "KEYBINDS", new[] { "TECLAS", "TOUCHES", "TASTENBELEGUNG" } },
+        { "This window's language. Each tablet picks its own in Deck settings, on the General page.", new[] { "El idioma de esta ventana. Cada tablet elige el suyo en los ajustes del deck, página General.", "La langue de cette fenêtre. Chaque tablette choisit la sienne dans les réglages du deck, page Général.", "Die Sprache dieses Fensters. Jedes Tablet wählt seine in den Deck-Einstellungen, Seite Allgemein." } },
+        { "Puts SC-Dashboard's keys into your Star Citizen profile. Do it again after an update that adds buttons.", new[] { "Añade las teclas de SC-Dashboard a tu perfil de Star Citizen. Repítelo tras una actualización con botones nuevos.", "Ajoute les touches de SC-Dashboard à votre profil Star Citizen. À refaire après une mise à jour qui ajoute des boutons.", "Fügt die Tasten von SC-Dashboard deinem Star-Citizen-Profil hinzu. Nach einem Update mit neuen Tasten wiederholen." } },
         { "SC-Dashboard settings", new[] { "Ajustes de SC-Dashboard", "Réglages de SC-Dashboard", "SC-Dashboard-Einstellungen" } },
         { "PAIRING", new[] { "EMPAREJAMIENTO", "APPAIRAGE", "KOPPLUNG" } },
         { "Pairing code", new[] { "Código de emparejamiento", "Code d'appairage", "Kopplungscode" } },
@@ -479,6 +488,15 @@ static class Lang
         { "Double-click the tray icon to open it, or right-click it to quit.", "Kattints duplán a tálcaikonra a megnyitáshoz, vagy jobb gombbal a kilépéshez." },
         { "Copy link", "Link másolása" },
         { "Copied!", "Másolva!" },
+        { "General", "Általános" },
+        { "Tablets and network", "Tabletek és hálózat" },
+        { "Star Citizen", "Star Citizen" },
+        { "Voice", "Hang" },
+        { "LANGUAGE", "NYELV" },
+        { "GAME TELEMETRY", "A JÁTÉK TELEMETRIÁJA" },
+        { "KEYBINDS", "BILLENTYŰK" },
+        { "This window's language. Each tablet picks its own in Deck settings, on the General page.", "Ennek az ablaknak a nyelve. A tablet a sajátját a Deck beállítások Általános lapján választja." },
+        { "Puts SC-Dashboard's keys into your Star Citizen profile. Do it again after an update that adds buttons.", "Beteszi az SC-Dashboard billentyűit a Star Citizen profilodba. Olyan frissítés után, ami új gombokat hoz, csináld meg újra." },
         { "Settings", "Beállítások" },
         { "Edit layout", "Elrendezés szerk." },
         { "Restart", "Újraindítás" },
@@ -1364,7 +1382,33 @@ class HudDialog : Form
         public RectangleF Box;
         public Font Font;
         public bool Caption;
+        public int Page = -1;
     }
+
+    // Pages, for a dialog with more than fits at once: while Page is set, what's added belongs
+    // to it and shows only while ShowPage has it up. -1 shows on every page.
+    protected int Page = -1;
+    protected int ShownPage = -1;
+    readonly Dictionary<HudView.Item, int> itemPages = new Dictionary<HudView.Item, int>();
+    readonly Dictionary<Control, int> fieldPages = new Dictionary<Control, int>();
+
+    protected void ShowPage(int page)
+    {
+        ShownPage = page;
+        foreach (var i in itemPages) i.Key.Visible = i.Value < 0 || i.Value == page;
+        foreach (var f in fieldPages) f.Key.Visible = f.Value < 0 || f.Value == page;
+        Redraw();
+    }
+
+    // Puts the keyboard in a field, on whichever page it is.
+    protected void FocusField(Control c)
+    {
+        int page;
+        if (fieldPages.TryGetValue(c, out page) && page >= 0 && page != ShownPage) ShowPage(page);
+        c.Focus();
+    }
+
+    bool OnPage(int page) { return page < 0 || page == ShownPage; }
 
     protected readonly HudView hud = new HudView();
     // A panel's title and box; set Box again in Arrange to move it.
@@ -1372,6 +1416,7 @@ class HudDialog : Form
     {
         public string Title;
         public RectangleF Box;
+        public int Page = -1;
     }
 
     readonly List<PanelPart> panels = new List<PanelPart>();
@@ -1423,7 +1468,7 @@ class HudDialog : Form
 
     protected PanelPart Panel(string title, float x, float y, float w, float h)
     {
-        var panel = new PanelPart { Title = title, Box = new RectangleF(x, y, w, h) };
+        var panel = new PanelPart { Title = title, Box = new RectangleF(x, y, w, h), Page = Page };
         panels.Add(panel);
         return panel;
     }
@@ -1431,7 +1476,7 @@ class HudDialog : Form
     // A small letter-spaced label above a field.
     protected Note Caption(string text, float x, float y)
     {
-        var note = new Note { Text = Lang.T(text).ToUpperInvariant(), Box = new RectangleF(x, y, 400, 15), Font = Hud.Label(12), Caption = true };
+        var note = new Note { Text = Lang.T(text).ToUpperInvariant(), Box = new RectangleF(x, y, 400, 15), Font = Hud.Label(12), Caption = true, Page = Page };
         notes.Add(note);
         return note;
     }
@@ -1439,7 +1484,7 @@ class HudDialog : Form
     // Wrapping text: help under a field, or a status message.
     protected Note Hint(string text, float x, float y, float w, float h)
     {
-        var note = new Note { Text = Lang.T(text), Box = new RectangleF(x, y, w, h), Font = Hud.Body(13) };
+        var note = new Note { Text = Lang.T(text), Box = new RectangleF(x, y, w, h), Font = Hud.Body(13), Page = Page };
         notes.Add(note);
         return note;
     }
@@ -1448,6 +1493,7 @@ class HudDialog : Form
     {
         var item = hud.Add(HudView.Kind.Button, text, click);
         item.Box = new RectangleF(x, y, w, 32);
+        itemPages[item] = Page;
         return item;
     }
 
@@ -1463,6 +1509,7 @@ class HudDialog : Form
         var item = hud.Add(HudView.Kind.Switch, text, null);
         item.On = on;
         item.Box = new RectangleF(x, y, w, 24);
+        itemPages[item] = Page;
         return item;
     }
 
@@ -1486,6 +1533,7 @@ class HudDialog : Form
         c.LostFocus += delegate { Redraw(); };
         c.EnabledChanged += delegate { Redraw(); };
         fields.Add(c);
+        fieldPages[c] = Page;
         hud.Controls.Add(c);
         PlaceFields();
         return c;
@@ -1513,10 +1561,11 @@ class HudDialog : Form
 
     void DrawDialog(Graphics g)
     {
-        foreach (var p in panels) { Hud.PanelBox(g, p.Box, p.Title); hud.Covers.Add(p.Box); }
-        foreach (var n in notes) hud.Covers.Add(n.Box);
+        foreach (var p in panels) if (OnPage(p.Page)) { Hud.PanelBox(g, p.Box, p.Title); hud.Covers.Add(p.Box); }
+        foreach (var n in notes) if (OnPage(n.Page)) hud.Covers.Add(n.Box);
         foreach (var c in fields)
         {
+            if (!OnPage(fieldPages[c])) continue;
             var f = frames[c];
             // A flat combo box draws its own border; it still gets the focus ring.
             if (!(c is ComboBox))
@@ -1528,6 +1577,7 @@ class HudDialog : Form
         }
         foreach (var n in notes)
         {
+            if (!OnPage(n.Page)) continue;
             if (n.Caption) Hud.Spaced(g, n.Text, n.Font, n.Color, n.Box.X, n.Box.Y, 1.2f);
             else if (n.Mark != Color.Empty)
             {
@@ -3376,112 +3426,107 @@ class SettingsWindow : HudDialog
         return System.Text.RegularExpressions.Regex.Replace(name, "[^A-Za-z0-9 +-]", "");
     }
 
-    // Two columns of panels: pairing, keys and voice on the left, push-to-talk, links and
-    // network on the right, and the buttons along the bottom. 16 pixels inside each panel,
-    // 12 between them.
+    const int General = 0, Tablets = 1, Game = 2, Voice = 3;
+    readonly HudView.Item[] tabs = new HudView.Item[4];
+
+    // Shows one of the pages and marks its name on the left.
+    void OpenPage(int page)
+    {
+        if (capturing) { capturing = false; ShowPttKey(); }
+        ShowPage(page);
+        for (int i = 0; i < tabs.Length; i++) tabs[i].Kind = i == page ? HudView.Kind.Primary : HudView.Kind.Button;
+        Redraw();
+    }
+
+    // Four pages, their names down the left side, and the buttons along the bottom. 16 pixels
+    // inside each panel, 12 between them.
     public SettingsWindow(Dictionary<string, object> current, bool portFromCommandLine, Icon icon, string keybindProfile, string publicNetwork,
         Dictionary<string, object> runningGame, bool telemetryLive, string telemetryShip, string telemetryProblem)
-        : base("SC-Dashboard settings", icon, 840, 896)
+        : base("SC-Dashboard settings", icon, 800, 608)
     {
         this.current = current;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;
 
-        Panel("PAIRING", 16, 16, 396, 224);
-        Caption("Pairing code", 32, 56);
-        Field(code, 32, 74, 200, 32);
+        string[] names = { "General", "Tablets and network", "Star Citizen", "Voice" };
+        for (int i = 0; i < names.Length; i++)
+        {
+            int page = i;
+            tabs[i] = Button(names[i], 16, 16 + i * 44, 180, delegate { OpenPage(page); });
+        }
+
+        Page = General;
+        Panel("LANGUAGE", 208, 16, 576, 144);
+        Caption("Language", 224, 56);
+        Field(windowLanguage, 224, 74, 220, 32);
+        windowLanguage.DropDownStyle = ComboBoxStyle.DropDownList;
+        windowLanguage.FlatStyle = FlatStyle.Flat;
+        foreach (var choice in Lang.Choices) windowLanguage.Items.Add(choice[0] == "" ? Lang.T(choice[1]) : choice[1]);
+        string saved = Lang.Saved;
+        for (int i = 0; i < Lang.Choices.Length; i++) if (Lang.Choices[i][0] == saved) windowLanguage.SelectedIndex = i;
+        if (windowLanguage.SelectedIndex < 0) windowLanguage.SelectedIndex = 0;
+        Hint("This window's language. Each tablet picks its own in Deck settings, on the General page.", 224, 114, 544, 40);
+
+        Panel("KEYS", 208, 172, 576, 148);
+        focus = Switch("Only press keys while Star Citizen is in front", GetBool("onlyWhenGameFocused", true), 224, 212, 540);
+        focus.Tip = "Off: keys go to whichever window is in front.";
+        Caption("Tap length", 224, 248);
+        Field(tap, 224, 266, 88, 32);
+        tap.Minimum = 20;
+        tap.Maximum = 200;
+        tap.Value = Math.Max(20, Math.Min(200, GetNumber("tapMs", 60)));
+        Hint("milliseconds a tap holds the key. Raise it if the game misses taps.", 328, 264, 440, 44);
+
+        Page = Tablets;
+        Panel("PAIRING", 208, 16, 576, 168);
+        Caption("Pairing code", 224, 56);
+        Field(code, 224, 74, 176, 32);
         code.Font = new Font("Consolas", 12f, FontStyle.Bold);
         code.MaxLength = 32;
         code.Text = Get("token", "");
-        Button("New random code", 244, 74, 152, delegate { code.Text = RandomCode(); });
-        Hint("Letters and numbers. Tablets already paired keep working until they reload; new ones need the new code.", 32, 114, 364, 38);
-        Caption("Port", 32, 162);
-        Field(port, 32, 180, 96, 32);
+        Button("New random code", 412, 74, 152, delegate { code.Text = RandomCode(); });
+        Hint("Letters and numbers. Tablets already paired keep working until they reload; new ones need the new code.", 224, 116, 340, 56);
+        Caption("Port", 592, 56);
+        Field(port, 592, 74, 96, 32);
         port.Minimum = 1024;
         port.Maximum = 65535;
         port.Value = Math.Max(1024, Math.Min(65535, GetNumber("port", 8765)));
         port.Enabled = !portFromCommandLine;
         Hint(portFromCommandLine ? "Set with --port when SC-Dashboard was started, so it can't be changed here."
-            : "Changing it restarts the server. Tablets then need the new address or QR code.", 140, 176, 256, 54);
+            : "Changing it restarts the server. Tablets then need the new address or QR code.", 592, 116, 180, 72);
 
-        Panel("KEYS", 16, 252, 396, 154);
-        focus = Switch("Only press keys while Star Citizen is in front", GetBool("onlyWhenGameFocused", true), 32, 292, 364);
-        focus.Tip = "Off: keys go to whichever window is in front.";
-        Caption("Tap length", 32, 328);
-        Field(tap, 32, 346, 88, 32);
-        tap.Minimum = 20;
-        tap.Maximum = 200;
-        tap.Value = Math.Max(20, Math.Min(200, GetNumber("tapMs", 60)));
-        Hint("milliseconds a tap holds the key. Raise it if the game misses taps.", 132, 342, 264, 54);
-
-        Panel("VOICE", 16, 418, 396, 204);
-        voiceOn = Switch("Voice commands", GetBool("voice", true), 32, 458, 364);
-        voiceOn.Click = delegate { language.Enabled = shortEmotes.Enabled = voiceOn.On; Redraw(); };
-        Caption("Voice language", 32, 494);
-        Field(language, 32, 512, 112, 32);
-        language.DropDownStyle = ComboBoxStyle.DropDown;
-        language.FlatStyle = FlatStyle.Flat;
-        language.Items.AddRange(new object[] { "en-US", "en-GB", "en-AU", "en-CA", "en-IN" });
-        language.Text = Get("voiceLanguage", "en-US");
-        Hint("Needs that English speech recognizer installed in Windows (Settings > Time & Language > Speech).", 156, 508, 240, 72);
-        shortEmotes = Switch("Emotes also answer to one word, like \"wave\"", GetBool("shortEmotes", false), 32, 584, 364);
-        shortEmotes.Tip = "Without this, emotes need \"emote\" first (\"emote wave\"), so a stray word doesn't set one off.";
-        language.Enabled = shortEmotes.Enabled = voiceOn.On;
-
-        // Push-to-talk from a key or mouse button on the PC (see native/voice.cs).
-        Panel("PUSH-TO-TALK", 428, 16, 396, 260);
-        Caption("Key on this PC", 444, 56);
-        pttKey = GetNumber("pttKey", 0);
-        pttName = Get("pttKeyName", "");
-        pttButton = Button("", 444, 74, 256, delegate { StartCapture(); });
-        pttButton.OtherButton = (b) =>
-        {
-            if (!capturing) return;
-            int vk = b == MouseButtons.Middle ? 4 : b == MouseButtons.XButton1 ? 5 : b == MouseButtons.XButton2 ? 6 : 0;
-            if (vk != 0) SetPttKey(vk);
-        };
-        Button("None", 712, 74, 96, delegate { SetPttKey(0); });
-        Caption("Mode", 444, 118);
-        Field(pttMode, 444, 136, 364, 32);
-        pttMode.DropDownStyle = ComboBoxStyle.DropDownList;
-        pttMode.FlatStyle = FlatStyle.Flat;
-        pttMode.Items.AddRange(new object[] { Lang.T("Hold to talk"), Lang.T("Press to start, again to stop") });
-        pttMode.SelectedIndex = Get("pttMode", "hold") == "toggle" ? 1 : 0;
-        pttSound = Switch("Play a sound when it starts and stops listening", GetBool("pttSound", true), 444, 178, 364);
-        Hint("Pick a key Star Citizen doesn't use, like a mouse side button, a numpad key or F13-F24: the key still reaches the game.", 444, 210, 364, 56);
-        ShowPttKey();
+        // Why tablets need a Private network, or, while Windows calls it Public, that it's
+        // blocking them now. The button is the main window's banner button.
+        Panel("NETWORK", 208, 196, 576, 150);
+        var network = Hint(publicNetwork != ""
+            ? Lang.F("Windows treats \"{0}\" as a Public network. Set it to Private so tablets on your network can reach SC-Dashboard.", publicNetwork)
+            : Lang.T("Tablets connect over your home network. Windows has to treat it as a Private network: on a Public one it blocks them."),
+            224, 236, 540, 40);
+        if (publicNetwork != "") network.Mark = Hud.Warn;
+        var networkButton = Button("Open network settings", 224, 300, 232, delegate { DeckWindow.OpenNetworkSettings(publicNetwork); });
+        networkButton.Tip = "Pick your network there and set its network profile to Private";
+        // The SpoolUp apps list this PC by itself (mDNS, see discovery.js); off, they need its address.
+        discoveryOn = Switch("Let mobile apps find this PC", GetBool("discovery", true), 480, 304, 290);
+        discoveryOn.Tip = "Answers mobile apps on the network with this PC's name and address, so it shows up in their list of PCs.";
 
         // Websites the tablet's "Open on PC" buttons open here, one per line: "Name | https://...".
-        Panel("LINKS", 428, 288, 396, 178);
-        Caption("Websites the tablet can open on this PC", 444, 328);
-        Field(links, 444, 346, 364, 64);
+        Panel("LINKS", 208, 358, 576, 178);
+        Caption("Websites the tablet can open on this PC", 224, 398);
+        Field(links, 224, 416, 544, 64);
         links.Multiline = true;
         links.ScrollBars = ScrollBars.Vertical;
         links.Font = new Font("Consolas", 10f);
         links.Text = LinksText();
-        Hint("One per line: Name | https://address. The tablet shows the names, and this PC opens the addresses.", 444, 418, 364, 40);
+        Hint("One per line: Name | https://address. The tablet shows the names, and this PC opens the addresses.", 224, 490, 544, 40);
 
-        // Why tablets need a Private network, or, while Windows calls it Public, that it's
-        // blocking them now. The button is the main window's banner button.
-        Panel("NETWORK", 428, 478, 396, 182);
-        var network = Hint(publicNetwork != ""
-            ? Lang.F("Windows treats \"{0}\" as a Public network. Set it to Private so tablets on your network can reach SC-Dashboard.", publicNetwork)
-            : Lang.T("Tablets connect over your home network. Windows has to treat it as a Private network: on a Public one it blocks them."),
-            444, 518, 364, 56);
-        if (publicNetwork != "") network.Mark = Hud.Warn;
-        var networkButton = Button("Open network settings", 444, 580, 232, delegate { DeckWindow.OpenNetworkSettings(publicNetwork); });
-        networkButton.Tip = "Pick your network there and set its network profile to Private";
-        // The SpoolUp apps list this PC by itself (mDNS, see discovery.js); off, they need its address.
-        discoveryOn = Switch("Let mobile apps find this PC", GetBool("discovery", true), 444, 624, 364);
-        discoveryOn.Tip = "Answers mobile apps on the network with this PC's name and address, so it shows up in their list of PCs.";
-
+        Page = Game;
         // The Star Citizen folder: found automatically like the server does, or picked here.
         // Keybinds, the keybind profile and Game.log all come from it.
-        Panel("STAR CITIZEN", 16, 672, 808, 168);
-        gameNote = Hint("", 32, 712, 420, 44);
-        Button("Change...", 464, 712, 128, delegate { ChangeFolder(); }).Tip = "Keybinds, the keybind profile and battle alerts use this copy of the game.";
-        resetFolder = Button("Reset to automatic", 604, 712, 204, delegate { ResetFolder(); });
+        Panel("STAR CITIZEN", 208, 16, 576, 132);
+        gameNote = Hint("", 224, 56, 544, 40);
+        Button("Change...", 224, 104, 128, delegate { ChangeFolder(); }).Tip = "Keybinds, the keybind profile and battle alerts use this copy of the game.";
+        resetFolder = Button("Reset to automatic", 364, 104, 204, delegate { ResetFolder(); });
         serverExe = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(keybindProfile)), "SC-DashboardServer.exe");
         object folders;
         savedFolder = current.TryGetValue("gameFolders", out folders) && folders is object[] && ((object[])folders).Length > 0
@@ -3490,13 +3535,14 @@ class SettingsWindow : HudDialog
         resetFolder.Enabled = gameFolder != "";
         // The game's telemetry: its passphrase, and beside it whether the server reads the game now.
         bool passSaved = TelemetryPassphrase.Load() != "";
-        Caption("Game telemetry passphrase", 32, 768);
-        Field(telemetryPass, 32, 788, 280, 32);
+        Panel("GAME TELEMETRY", 208, 160, 576, 190);
+        Caption("Game telemetry passphrase", 224, 200);
+        Field(telemetryPass, 224, 218, 400, 32);
         telemetryPass.UseSystemPasswordChar = true;
         telemetryPass.MaxLength = 200; // the game's are up to 128; a longer paste gets a message, not a cut
         telemetryPass.AccessibleName = Lang.T("Game telemetry passphrase");
         HudView.Item removeButton = null;
-        var telemetryNote = Hint("", 464, 760, 344, 72);
+        var telemetryNote = Hint("", 224, 262, 544, 76);
         MethodInvoker showTelemetry = delegate
         {
             telemetryNote.Color = Hud.Dim;
@@ -3517,7 +3563,7 @@ class SettingsWindow : HudDialog
             removeButton.Enabled = passSaved && !removePass;
             Redraw();
         };
-        removeButton = Button("Remove", 324, 788, 112, delegate { removePass = true; telemetryPass.Text = ""; showTelemetry(); });
+        removeButton = Button("Remove", 636, 218, 132, delegate { removePass = true; telemetryPass.Text = ""; showTelemetry(); });
         removeButton.Tip = "With it SC-Dashboard reads the game's state on this PC, so the tablet's lights show what the game says. Read only. It's kept encrypted for your Windows account and never shown or logged.";
         telemetryPass.TextChanged += delegate { showTelemetry(); };
         showTelemetry();
@@ -3528,24 +3574,57 @@ class SettingsWindow : HudDialog
             Load += delegate { LookForGame(); }; // once the window has a handle to report back to
         }
 
-        Button("Install keybind profile...", 16, 848, 236, delegate
+        Panel("KEYBINDS", 208, 362, 576, 132);
+        Hint("Puts SC-Dashboard's keys into your Star Citizen profile. Do it again after an update that adds buttons.", 224, 402, 544, 40);
+        Button("Install keybind profile...", 224, 450, 236, delegate
         {
             using (var dialog = new KeybindProfileWindow(keybindProfile, Icon)) dialog.ShowDialog(this);
         });
-        // The window's own language; the tablet picks its language in Deck settings.
-        Caption("Language", 268, 857);
-        Field(windowLanguage, 352, 848, 176, 32);
-        windowLanguage.DropDownStyle = ComboBoxStyle.DropDownList;
-        windowLanguage.FlatStyle = FlatStyle.Flat;
-        foreach (var choice in Lang.Choices) windowLanguage.Items.Add(choice[0] == "" ? Lang.T(choice[1]) : choice[1]);
-        string saved = Lang.Saved;
-        for (int i = 0; i < Lang.Choices.Length; i++) if (Lang.Choices[i][0] == saved) windowLanguage.SelectedIndex = i;
-        if (windowLanguage.SelectedIndex < 0) windowLanguage.SelectedIndex = 0;
 
-        Primary("Save", 624, 848, 96, delegate { Save(); });
-        Button("Cancel", 728, 848, 96, delegate { DialogResult = DialogResult.Cancel; });
+        Page = Voice;
+        Panel("VOICE", 208, 16, 576, 178);
+        voiceOn = Switch("Voice commands", GetBool("voice", true), 224, 56, 540);
+        voiceOn.Click = delegate { language.Enabled = shortEmotes.Enabled = voiceOn.On; Redraw(); };
+        Caption("Voice language", 224, 92);
+        Field(language, 224, 110, 112, 32);
+        language.DropDownStyle = ComboBoxStyle.DropDown;
+        language.FlatStyle = FlatStyle.Flat;
+        language.Items.AddRange(new object[] { "en-US", "en-GB", "en-AU", "en-CA", "en-IN" });
+        language.Text = Get("voiceLanguage", "en-US");
+        Hint("Needs that English speech recognizer installed in Windows (Settings > Time & Language > Speech).", 352, 106, 416, 44);
+        shortEmotes = Switch("Emotes also answer to one word, like \"wave\"", GetBool("shortEmotes", false), 224, 158, 540);
+        shortEmotes.Tip = "Without this, emotes need \"emote\" first (\"emote wave\"), so a stray word doesn't set one off.";
+        language.Enabled = shortEmotes.Enabled = voiceOn.On;
+
+        // Push-to-talk from a key or mouse button on the PC (see native/voice.cs).
+        Panel("PUSH-TO-TALK", 208, 206, 576, 244);
+        Caption("Key on this PC", 224, 246);
+        pttKey = GetNumber("pttKey", 0);
+        pttName = Get("pttKeyName", "");
+        pttButton = Button("", 224, 264, 256, delegate { StartCapture(); });
+        pttButton.OtherButton = (b) =>
+        {
+            if (!capturing) return;
+            int vk = b == MouseButtons.Middle ? 4 : b == MouseButtons.XButton1 ? 5 : b == MouseButtons.XButton2 ? 6 : 0;
+            if (vk != 0) SetPttKey(vk);
+        };
+        Button("None", 492, 264, 96, delegate { SetPttKey(0); });
+        Caption("Mode", 224, 308);
+        Field(pttMode, 224, 326, 364, 32);
+        pttMode.DropDownStyle = ComboBoxStyle.DropDownList;
+        pttMode.FlatStyle = FlatStyle.Flat;
+        pttMode.Items.AddRange(new object[] { Lang.T("Hold to talk"), Lang.T("Press to start, again to stop") });
+        pttMode.SelectedIndex = Get("pttMode", "hold") == "toggle" ? 1 : 0;
+        pttSound = Switch("Play a sound when it starts and stops listening", GetBool("pttSound", true), 224, 370, 540);
+        Hint("Pick a key Star Citizen doesn't use, like a mouse side button, a numpad key or F13-F24: the key still reaches the game.", 224, 402, 544, 40);
+        ShowPttKey();
+
+        Page = -1;
+        Primary("Save", 584, 560, 96, delegate { Save(); });
+        Button("Cancel", 688, 560, 96, delegate { DialogResult = DialogResult.Cancel; });
         Accept = Save;
         Cancel = delegate { DialogResult = DialogResult.Cancel; };
+        OpenPage(General);
         ResumeLayout(false);
     }
 
@@ -3559,7 +3638,7 @@ class SettingsWindow : HudDialog
         if (pasted != "" && !TelemetryPassphrase.IsValid(pasted))
         {
             MessageBox.Show(this, Lang.T("That isn't a passphrase from the game: it has up to 128 plain letters, numbers and signs."), "SC-Dashboard", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            telemetryPass.Focus();
+            FocusField(telemetryPass);
             return false;
         }
         try { TelemetryPassphrase.Save(pasted); }
@@ -3670,14 +3749,14 @@ class SettingsWindow : HudDialog
         if (!System.Text.RegularExpressions.Regex.IsMatch(newCode, "^[a-z0-9]{1,32}$"))
         {
             MessageBox.Show(this, Lang.T("The pairing code can only have letters and numbers (up to 32)."), "SC-Dashboard", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            code.Focus();
+            FocusField(code);
             return;
         }
         string newLanguage = language.Text.Trim();
         if (!System.Text.RegularExpressions.Regex.IsMatch(newLanguage, "^[a-z]{2}(-[A-Za-z]{2,4})?$"))
         {
             MessageBox.Show(this, Lang.T("The voice language should look like en-US."), "SC-Dashboard", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            language.Focus();
+            FocusField(language);
             return;
         }
         Change("token", Get("token", "").Trim().ToLowerInvariant(), newCode, false);
@@ -3699,7 +3778,7 @@ class SettingsWindow : HudDialog
         if (links.Text.Trim() != LinksText().Trim())
         {
             string json = LinksJson();
-            if (json == null) { Changes.Clear(); NeedsRestart = false; links.Focus(); return; }
+            if (json == null) { Changes.Clear(); NeedsRestart = false; FocusField(links); return; }
             Change("links", "", json, false);
         }
         if (!SavePassphrase()) { Changes.Clear(); NeedsRestart = false; return; }

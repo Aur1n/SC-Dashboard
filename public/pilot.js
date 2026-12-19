@@ -38,7 +38,7 @@
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b), l = (hi + lo) / 2, d = hi - lo;
     const sat = d ? d / (1 - Math.abs(2 * l - 1)) : 0, hue = !d ? 211 : 60 * (hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4);
     const plate = l <= 0.425 || sat < 0.45;
-    const H = ((v(plate ? "--sh" : "--ah", 211) + hue - 211) % 360 + 360) % 360, S = Math.min(1, sat * v(plate ? "--ss" : "--as", 1)), L = Math.min(1, l * (l <= 0.425 ? v("--sl", 1) : 1));
+    const H = ((v(plate ? "--sh" : "--ah", 211) + (hue - 211) * (plate ? 1 : v("--ad", 1))) % 360 + 360) % 360, S = Math.min(1, sat * v(plate ? "--ss" : "--as", 1)), L = Math.min(1, l * (l <= 0.425 ? v("--sl", 1) : !plate && l < 0.9 ? v("--al", 1) : 1));
     const part = (n) => { const k = (n + H / 30) % 12; return L - S * Math.min(L, 1 - L) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
     const out = `#${[0, 8, 4].map((n) => Math.round(part(n) * 255).toString(16).padStart(2, "0")).join("")}`;
     toned.set(hex, out);

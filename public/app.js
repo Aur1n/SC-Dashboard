@@ -252,6 +252,16 @@
     }).catch(() => { $("pcLinks").hidden = true; });
   }
   const closePicker = () => $("picker").classList.remove("open");
+  // Deck settings' pages. The one you left is there when you open it again, until a reload.
+  for (const tab of $("sheetTabs").children) {
+    tab.onclick = () => {
+      for (const t of $("sheetTabs").children) {
+        t.setAttribute("aria-selected", String(t === tab));
+        $(t.getAttribute("aria-controls")).hidden = t !== tab;
+      }
+      document.querySelector("#picker .sheet-pages").scrollTop = 0;
+    };
+  }
   // The same sliders icon as the HUD layouts' settings button, so it reads as the way to
   // other layouts too, not just a theme switcher.
   $("settingsIco").innerHTML = window.deckIcon("sliders");
@@ -278,9 +288,16 @@
         const pick = $("layoutPick");
         pick.innerHTML = "";
         const pcName = (data.layouts.find((l) => l.file === data.pcChoice) || {}).name || data.pcName || "default";
-        const add = (value, text) => { const o = document.createElement("option"); o.value = value; o.textContent = text; pick.appendChild(o); };
-        add("", tr("PC's choice: {0}", tr(pcName)));
-        for (const l of data.layouts) add(l.file, l.custom ? tr("{0} (yours)", l.name) : tr(l.name));
+        const add = (to, value, text) => { const o = document.createElement("option"); o.value = value; o.textContent = text; to.appendChild(o); };
+        add(pick, "", tr("PC's choice: {0}", tr(pcName)));
+        for (const [title, fits] of [["Your own", (l) => l.custom], ["Screens", (l) => l.screen], ["Panel layouts", (l) => !l.custom && !l.screen]]) {
+          const some = data.layouts.filter(fits);
+          if (!some.length) continue;
+          const group = document.createElement("optgroup");
+          group.label = tr(title);
+          for (const l of some) add(group, l.file, tr(l.name));
+          pick.appendChild(group);
+        }
         pick.value = data.layouts.some((l) => l.file === chosenLayout) ? chosenLayout : "";
       })
       .catch(() => {});
@@ -296,14 +313,19 @@
   // reload that would replay the intro.
   const langPick = $("langPick");
   for (const [code, name] of window.DeckI18n.languages) {
-    const o = document.createElement("option");
-    o.value = code;
-    o.textContent = name;
-    langPick.appendChild(o);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.lang = code;
+    b.textContent = name;
+    b.setAttribute("role", "radio");
+    b.onclick = () => pickLanguage(code);
+    langPick.appendChild(b);
   }
-  langPick.value = window.DeckI18n.lang;
-  langPick.onchange = () => {
-    window.DeckI18n.set(langPick.value);
+  const markLanguage = () => { for (const b of langPick.children) b.setAttribute("aria-checked", String(b.lang === window.DeckI18n.lang)); };
+  markLanguage();
+  function pickLanguage(code) {
+    window.DeckI18n.set(code);
+    markLanguage();
     window.DeckI18n.apply();
     buildPicker();
     applyTheme(document.documentElement.dataset.theme, false);
@@ -1351,7 +1373,7 @@
     back.className = "sheet-action";
     back.innerHTML = `<span class="sw-text"><b>Switch PC</b><span>Leaves the deck for the app's list of PCs.</span></span>`;
     back.onclick = () => window.SpoolUpApp.switchPC();
-    $("langPick").after(back);
+    $("sp-pc").prepend(back);
   }
 
   window.DeckI18n.apply();

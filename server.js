@@ -1534,7 +1534,7 @@ const server = http.createServer((req, res) => {
         const l = JSON.parse(readConfigFile(file));
         if (l.hidden === true) continue;
         if (l.canvas && (l.canvas[1] < 500) !== phone) continue;
-        layouts.push({ file, name: l.name || file, custom: l.custom === true });
+        layouts.push({ file, name: l.name || file, custom: l.custom === true, screen: l.skin === "pilot" && l.custom !== true });
       } catch { /* not a layout */ }
     }
     const pcChoice = phone && config.phoneLayout && readConfigFile(config.phoneLayout) ? config.phoneLayout : config.layout;

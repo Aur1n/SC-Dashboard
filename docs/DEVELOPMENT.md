@@ -152,8 +152,8 @@ revision) and `systems` (`readSystems()`). Left out on purpose: your name, and t
 actions through the stream, as every press goes through the focus check.
 
 The one-screen look is drawn in blue and toned to the maker: `pilot.css` has every blue as
-`hsl()` of two tones that a theme sets (`--sh`, `--ss`, `--sl` for plates, `--ah`, `--as` for
-what's lit), and `DeckWidgets.pilot.tone(hex)` does the same for canvas drawing. Red, amber and
+`hsl()` of two tones that a theme sets (`--sh`, `--ss`, `--sl` for plates, `--ah`, `--as`, `--al`,
+`--ad` for what's lit), and `DeckWidgets.pilot.tone(hex)` does the same for canvas drawing. Red, amber and
 green keep their meaning in every theme.
 
 Since 5.0 each call needs `authorization: Bearer <passphrase>`. The passphrase is a
