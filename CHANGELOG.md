@@ -5,7 +5,7 @@ section becomes the notes of its
 [GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
 before tagging a release.
 
-## Következő kiadás
+## 2.2.1-hu.24 (2026-12-19)
 
 - **A telemetria az 5.0-val is működik.** A játék az 5.0-tól jelszót kér hozzá.
   Másold ki a játékból (Options > Comms, FOIP, VR & Head Tracking > Game Telemetry
