@@ -36,6 +36,34 @@
   // A ship with no row (a new one): a middling one, so the columns still step.
   const PLAIN = { total: 20, weapons: [0, 4], thrusters: [1, 6], shields: [1, 6], coolers: [1, 6], radar: [1, 4], life: [1, 2] };
 
+  // How many units each system has, per ship, in the columns' order (the game doesn't tell).
+  // Every deck of this PC counts the same: a change goes to the others through it. Kept on the
+  // device too, for after a restart.
+  const ORDER = ["weapons", "thrusters", "shields", "coolers", "radar", "life"];
+  const limits = (cls) => (table && table[cls]) || PLAIN;
+  const units = (() => {
+    const KEY = "ship-units";
+    let all = {}, link = null;
+    try { all = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* private mode, or the layout editor */ }
+    const tell = () => window.dispatchEvent(new Event("deck-units"));
+    return {
+      get(cls) {
+        const id = cls || "unknown";
+        if (!all[id] || !Array.isArray(all[id].lv) || all[id].lv.length !== ORDER.length) all[id] = { lv: ORDER.map((k) => (limits(cls)[k] || [0, 0])[0]), set: false };
+        return all[id];
+      },
+      save(cls) {
+        try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* private mode */ }
+        const u = all[cls || "unknown"];
+        if (link && u) link({ t: "units", ship: cls || "unknown", lv: u.lv, set: u.set });
+        tell();
+      },
+      update(ships) { for (const [id, u] of Object.entries(ships || {})) if (u && Array.isArray(u.lv)) all[id] = { lv: u.lv.slice(), set: u.set === true }; tell(); },
+      link(send) { link = send; },
+    };
+  })();
+  if (typeof window !== "undefined") window.DeckUnits = units;
+
   const shipClass = () => {
     const t = window.DeckTelemetry;
     const s = window.DeckShips && window.DeckShips.current();
@@ -87,14 +115,8 @@
 
     let cls = null, lim = PLAIN, matching = false;
     const defs = e.power;
-    const mine = () => {
-      mem.power = mem.power && typeof mem.power === "object" ? mem.power : {};
-      const id = cls || "?";
-      if (!mem.power[id] || !Array.isArray(mem.power[id].lv) || mem.power[id].lv.length !== defs.length) {
-        mem.power[id] = { lv: defs.map((d) => (lim[d.key] || [0, 0])[0]), set: false };
-      }
-      return mem.power[id];
-    };
+    const mine = () => units.get(cls);
+    const save = () => units.save(cls); // paints too, through "deck-units"
     const used = (p) => p.lv.reduce((n, v) => n + v, 0);
     const columns = [];
 
@@ -127,13 +149,13 @@
       const p = mine(), d = defs[i], c = columns[i], [min, max] = lim[d.key] || [0, 0];
       const to = clamp(p.lv[i] + dir, min, max);
       if (dir > 0 && to !== p.lv[i] && used(p) >= lim.total) { shake(c); return false; }
-      if (matching) { p.lv[i] = to; ctx.save(); paint(); return true; }
+      if (matching) { p.lv[i] = to; save(); return true; }
       if (!d.up) { D.toast("Only the game's own screen can change this"); shake(c); return false; }
       const btn = dir > 0 ? d.up : d.down;
       // At the end of the column the tap still goes: if the two had drifted apart, the game
       // catches up there.
       if (!D.tapStep(btn)) return false;
-      if (to !== p.lv[i]) { last[btn.id] = { i, dir }; p.lv[i] = to; ctx.save(); paint(); }
+      if (to !== p.lv[i]) { last[btn.id] = { i, dir }; p.lv[i] = to; save(); }
       return true;
     };
 
@@ -184,22 +206,22 @@
         const l = last[id];
         if (!l) return;
         delete last[id];
-        mine().lv[l.i] -= l.dir; ctx.save(); paint(); shake(columns[l.i]);
+        mine().lv[l.i] -= l.dir; save(); shake(columns[l.i]);
       },
     });
-    match.addEventListener("click", () => { matching = !matching; if (!matching) { mine().set = true; ctx.save(); } paint(); });
+    match.addEventListener("click", () => { matching = !matching; if (!matching) { mine().set = true; save(); } else paint(); });
     // The game's own default spread isn't known, so after it the columns ask to be matched.
-    ctx.follow(e.reset.id, () => { mine().set = false; ctx.save(); paint(); });
+    ctx.follow(e.reset.id, () => { mine().set = false; save(); });
 
     const ship = () => {
       const now = shipClass();
       if (now === cls && table) return;
       cls = now;
-      lim = (table && table[cls]) || PLAIN;
+      lim = limits(cls);
       paint();
     };
     box._step = (dir) => step(defs.findIndex((d) => d.key === "shields"), dir);
-    box._paint = paint;
+    shipOn(box, "deck-units", paint);
     shipOn(box, "deck-ship", ship);
     shipOn(box, "deck-telemetry", ship);
     ship();
@@ -301,7 +323,9 @@
     return { ...m, pos: out };
   }
 
-  function hologram(cv, ov, { flight, names, compass }) {
+  // With `tactical` it's seen from above, nose up, with the side a hit came from marked on the
+  // floor instead of the compass; onHit(i) hears which shield just dropped.
+  function hologram(cv, ov, { flight = {}, names, compass = null, tactical = false, onHit = () => {} }) {
     const gl = cv.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true });
     const cx = ov.getContext("2d");
     if (!gl || !cx) return null;
@@ -340,7 +364,7 @@
     window.DeckShips.load().then(setShip);
 
     // One finger turns the ship; a tap on a wall or the ship goes to onTap.
-    const START = { yaw: 0.62, pitch: 0.5 }, cam = { ...START };
+    const cam = tactical ? { yaw: 0, pitch: 1 } : { yaw: 0.62, pitch: 0.5 };
     let drag = null, tap = () => {}, project = null, lit = { i: -1, at: 0 };
     cv.dataset.drag = "";
     cv.addEventListener("pointerdown", (ev) => {
@@ -370,6 +394,14 @@
     // What's under a point: 4 for the ship, a wall's number (the nearest one), or null.
     function partAt(x, y) {
       const c = project(0, 0, 0), size = Math.abs(project(RX, 0, 0)[0] - c[0]) + Math.abs(project(0, 0, RZ)[0] - c[0]);
+      if (tactical) {
+        // From above the walls are thin: the whole quarter around the ship counts as its side.
+        const rx = Math.abs(project(RX, 0, 0)[0] - c[0]), ry = Math.abs(project(0, 0, -RZ)[1] - project(0, 0, RZ)[1]) / 2;
+        const px = (x - c[0]) / rx, py = (y - c[1]) / ry, far = Math.hypot(px, py);
+        if (far < 0.55) return 4;
+        if (far > 1.6) return null;
+        return Math.abs(py) > Math.abs(px) ? (py < 0 ? 0 : 1) : px < 0 ? 2 : 3;
+      }
       if (Math.hypot(x - c[0], (y - c[1]) * 1.5) < size * 0.32) return 4;
       const found = FACE_AT.map((at, i) => {
         const p = [];
@@ -383,19 +415,19 @@
     }
 
     function camera(w, h) {
-      const tall = w / h, d = 124 * Math.max(1, 1.1 / tall);
+      const tall = w / h, d = (tactical ? 156 : 124) * Math.max(1, (tactical ? 0.9 : 1.1) / tall);
       const eye = [Math.sin(cam.yaw) * Math.cos(cam.pitch) * d, Math.sin(cam.pitch) * d, Math.cos(cam.yaw) * Math.cos(cam.pitch) * d];
       const f = eye.map((v) => -v / d), s = [Math.cos(cam.yaw), 0, -Math.sin(cam.yaw)];
       const up = [s[1] * f[2] - s[2] * f[1], s[2] * f[0] - s[0] * f[2], s[0] * f[1] - s[1] * f[0]];
       const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
       const V = [s[0], up[0], -f[0], 0, s[1], up[1], -f[1], 0, s[2], up[2], -f[2], 0, -dot(s, eye), -dot(up, eye), dot(f, eye), 1];
-      const F = 1 / Math.tan(0.335), P = [F / tall, 0, 0, 0, 0, F, 0, 0, 0, 0.02, -1.02, -1, 0, 0, -4, 0], M = new Array(16).fill(0);
+      const F = 1 / Math.tan(0.335), P = [F / tall, 0, 0, 0, 0, F, 0, 0, 0, tactical ? -0.1 : 0.02, -1.02, -1, 0, 0, -4, 0], M = new Array(16).fill(0);
       for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let n = 0; n < 4; n++) M[c * 4 + r] += P[n * 4 + r] * V[c * 4 + n];
       return { M, eye };
     }
 
     const level = [1, 1, 1, 1];
-    let speed = 0, turn = 0;
+    let speed = 0, turn = 0, seen = null, hitAt = -1e9, hitSide = 0;
     function draw(now, dt) {
       const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, (window.devicePixelRatio || 1));
       for (const c of [cv, ov]) if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
@@ -404,6 +436,14 @@
       project = pj;
       const game = window.DeckTelemetry && window.DeckTelemetry.shields;
       const ease = Math.min(1, dt * 6);
+      // The side whose shield fell the most since the last frame is where the fire comes from.
+      const faces = game && Array.isArray(game.faces) ? game.faces : null;
+      if (faces && seen) {
+        let most = 0.03, side = -1;
+        for (let i = 0; i < 4; i++) if (seen[i] - faces[i] > most) { most = seen[i] - faces[i]; side = i; }
+        if (side >= 0) { hitAt = now; hitSide = side; onHit(side); }
+      }
+      if (!faces || !seen || faces.some((f, i) => f !== seen[i])) seen = faces ? faces.slice() : null;
       for (let i = 0; i < 4; i++) level[i] += ((game && has(game.faces[i]) ? game.faces[i] : 1) - level[i]) * ease;
 
       gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -434,6 +474,12 @@
       const face = (px, weight = 600) => { cx.font = `${weight} ${px}px "Saira Condensed", system-ui, sans-serif`; };
       cx.textAlign = "center"; cx.textBaseline = "middle";
       cx.strokeStyle = "#2a5a8c"; cx.lineWidth = 1.2; path(0, 360, 36, 5); cx.stroke();
+      if (tactical) {
+        const left = Math.max(0, 1 - (now - hitAt) / 2600), a = FACE_AT[hitSide];
+        if (left > 0) { cx.fillStyle = `rgba(255,83,101,${0.42 * left})`; path(a - 26, a + 26, 44, 4); cx.lineTo(...pj(0, FLOOR, 0)); cx.closePath(); cx.fill(); }
+        for (let d = 0; d < 360; d += 15) { cx.strokeStyle = "#2a5a8c"; cx.lineWidth = d % 90 ? 1 : 2.4; cx.beginPath(); cx.moveTo(...at(d, 36)); cx.lineTo(...at(d, d % 90 ? 37.4 : 40)); cx.stroke(); }
+        wallNames(); return;
+      }
       speed += ((flight.speed || 0) / flight.top - speed) * ease;
       if (speed > 0.004) { cx.strokeStyle = flight.nav ? "#c4e9ff" : "#5fa8ff"; cx.lineWidth = 5; path(-135, -135 + 270 * Math.min(1, speed), 33.4, 2); cx.stroke(); }
       const known = flight.heading !== null;
@@ -446,12 +492,13 @@
         face(17); cx.fillStyle = d % 90 ? "#93b3d3" : "#eef6ff"; cx.fillText(d % 90 ? String(d) : compass[d / 90], ...at(a, 42));
       }
       if (known) { face(24, 700); cx.fillStyle = "#eef6ff"; cx.fillText(`${((Math.round(turn) % 360) + 360) % 360}°`, ...at(0, 47)); }
-      FACE_AT.forEach((deg, i) => {
+      wallNames();
+      function wallNames() { FACE_AT.forEach((deg, i) => {
         const a = rad(deg), hot = lit.i === i && now - lit.at < 700;
         face(hot ? 21 : 18, hot ? 700 : 600);
         cx.fillStyle = game && level[i] < 0.5 ? "#ff8a94" : hot ? "#ffffff" : "#bfe3ff";
-        cx.fillText(game ? `${names[i]} ${Math.round(level[i] * 100)}%` : names[i], ...pj(Math.sin(a) * RX * 1.02, 10.5, -Math.cos(a) * RZ * 1.02));
-      });
+        cx.fillText(game ? `${names[i]} ${Math.round(level[i] * 100)}%` : names[i], ...pj(Math.sin(a) * RX * (tactical ? 1.16 : 1.02), tactical ? 7 : 10.5, -Math.cos(a) * RZ * (tactical ? 1.12 : 1.02)));
+      }); }
     }
 
     const born = performance.now();
@@ -511,6 +558,9 @@
     });
     show(clamp(Number(mem.page) || 0, 0, e.pages.length - 1));
   }
+
+  // For the screens built from the same parts (fight.js).
+  DW.pilot = { DESIGN, hologram, units, limits, loadTable, shipClass, shipOn, put, whole, has, ORDER };
 
   DW.register("pilot", {
     label: "Pilot screen", category: "flight", icon: "speed", spans: { small: [12, 8], large: [12, 8] }, min: [10, 6], max: [12, 8], drag: "",

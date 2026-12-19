@@ -214,6 +214,7 @@ const ACTIONMAPS = {
   v_weapon_gimbals_state_toggle: ["spaceship_weapons"], v_weapon_aim_type_cycle: ["spaceship_weapons"],
   v_target_toggle_lock_index_1: ["spaceship_targeting"], v_target_toggle_lock_index_2: ["spaceship_targeting"], v_target_toggle_lock_index_3: ["spaceship_targeting"],
   v_target_cycle_subitem_reset: ["spaceship_targeting_advanced"],
+  v_weapon_staggered_fire_toggle: ["spaceship_weapons"],
 };
 
 // Buttons that send Star Citizen 4.10's own default keys (Data/Libs/Config/defaultProfile.xml).

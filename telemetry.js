@@ -158,7 +158,7 @@ const QUANTUM_AIMED = new Set([3, 4]); // QuantumTravelState ALIGNING, TRAVELING
 const MODES = ["", "NAV", "SCM", "STEALTH"]; // VehicleMasterMode
 
 // The numbers for the deck's flight instruments, from the same response: { flight, quantum,
-// location }, each null when the game sends nothing for it. What a ship doesn't have (a quantum
+// location, weapons }, each null when the game sends nothing for it. What a ship doesn't have (a quantum
 // drive) or the game leaves out (altitude, away from planets) is null too, not zero.
 function readFlight(buf) {
   const res = fields(buf);
@@ -187,7 +187,18 @@ function readFlight(buf) {
     const places = (loc[1] || []).filter(Buffer.isBuffer).map((b) => { const n = fields(b); return str(n, 2) || str(n, 1).replace(/_/g, " "); }).filter(Boolean);
     location = { places, law: name(loc, 2), armistice: bool(loc, 3) };
   }
-  return { flight, quantum, location };
+  // WeaponsFrame: what's fitted and whether it can fire, and the countermeasures left.
+  const wf = msg(res, 4);
+  let weapons = null;
+  if (wf) {
+    const set = msg(wf, 1), list = (no) => (wf[no] || []).filter(Buffer.isBuffer).map(fields);
+    const left = (type) => { const pods = list(5).filter((p) => num(p, 1) === type); return pods.length ? pods.reduce((n, p) => n + num(p, 2), 0) : null; };
+    weapons = {
+      group: str(wf, 3), guns: list(4).map((w) => ({ name: str(w, 1), power: bool(w, 2), ready: bool(w, 3), used: bool(w, 4) })),
+      decoy: left(1), noise: left(2), staggered: set ? bool(set, 4) : null, gimbalsLocked: set ? bool(set, 8) : null,
+    };
+  }
+  return { flight, quantum, location, weapons, operator: state ? num(state, 5) : 0 };
 }
 
 // To the nearest 5 %: the deck shows five steps per face, and finer values would only send

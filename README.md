@@ -348,6 +348,7 @@ choose under **Layout**. Each tablet and phone remembers its own choice:
 | **Vulture** | A Vulture panel first (salvage, flight ready, gear, VTOL, quantum, doors), then Salvage; Operator Modes first |
 | **Left MFD** / **Right MFD** | One tablet per cockpit screen. Left: that MFD in five pages (Power with the shield ring, Weapons, Targets, Comms, Scan / Config); paging takes the game's screen to the same page. Right: Flight and Landing with flight instruments, Combat, Shields with the ship's hologram, Ship, Industry, On Foot/Comms and Emotes |
 | **Pilot** | One tablet held sideways, for flying, on one screen: the ship's hologram on its compass with speed, altitude and shields, the reactor's power units on the left, Flight Ready, gear and the rest on the right. Tap a shield wall to strengthen that side, the ship to even them out; drag to turn it |
+| **Fight** | The Pilot layout's partner for a second tablet: the ship from above in its shields with the side you're hit from, a target wheel and the pinned targets, countermeasures with what's left, missiles, and every gun with whether it's ready |
 | **SC-Dashboard HUD 2.0** | The 2.0 HUD as it was, with its free placement |
 | **Star Citizen** | A simpler tabbed grid of buttons |
 

@@ -69,7 +69,12 @@ function frame(n) {
     [13, nav ? Buffer.concat([message([[1, 4], [4, place("Baijini Point")]]), f32(5, 134 - (t % 120)), f64(6, 18.4e6 * (1 - (t % 120) / 134))]) : message([[1, 2]])]]);
   const health = f32(11, 0.55 + 0.45 * Math.cos(t / 15));
   const location = message([...["Stanton", "Hurston", "Lorville"].map((p) => [1, place(p)]), [2, place("Hurston Dynamics")], [3, on(2)]]);
-  return message([[3, message([[2, Buffer.concat([vehicle, health])]])], [6, message([[2, message([[6, location]])]])]]);
+  // Weapons: eight guns, one out of power, others cooling down by turns, and the countermeasures.
+  const guns = ["CF-447 Rhino Repeater", "CF-447 Rhino Repeater", ...Array(6).fill("CF-337 Panther Repeater")];
+  const weapons = message([[1, message([[4, on(3)], [8, on(5)]])], [3, "All Weapons"],
+    ...guns.map((name, i) => [4, message([[1, name], [2, i !== 5], [3, i !== 5 && Math.sin(t * 0.8 + i * 1.9) < 0.8], [4, true]])]),
+    [5, message([[1, 1], [2, 24 - (Math.floor(t / 4) % 20)]])], [5, message([[1, 2], [2, 6 - (Math.floor(t / 9) % 6)]])]]);
+  return message([[3, message([[2, Buffer.concat([vehicle, health])]])], [4, weapons], [6, message([[2, message([[5, on(3) ? 5 : 3], [6, location]])]])]]);
 }
 
 const server = http2.createServer();

@@ -11,6 +11,11 @@ before tagging a release.
   hajó forgatható hologramja áll az iránytűn, körülötte a sebesség, a magasság és a négy
   pajzsfal. Koppints egy falra, és az az oldal erősödik, a hajóra koppintva kiegyenlítődnek.
   Jobbra mindig látszik a Flight Ready, alatta a futóműkar és a Repülés, Leszállás, Hajó lap.
+- **Új elrendezés: Harc,** a Pilóta párja a második tabletre. Középen a hajó felülről, piros
+  kúp mutatja, melyik oldalról lőnek (abból, melyik pajzs esett). Célváltó tárcsa, kitűzött
+  célok, csali és zavarás a megmaradt darabszámmal, rakéták, és minden fegyver külön, hogy
+  tűzkész-e. A pajzs és a fegyver energiáját a két tablet közösen számolja. A **Sorozattűz**
+  gombhoz telepítsd újra a billentyűprofilt, a többi nélküle is működik.
 - **Energia egységekben.** A Pilóta bal oldalán minden oszlop annyi kocka, amennyit a hajód
   modulja fel tud venni, közös reaktorkerettel, 302 hajóhoz. Az **Összehangolás** gombbal
   egyszer állítsd be ugyanazt, amit a játék mutat. A hűtőre, a radarra és az

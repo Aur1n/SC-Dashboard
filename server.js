@@ -1616,6 +1616,7 @@ server.on("upgrade", (req, socket) => {
   client.send({ t: "hello", version: VERSION, voice: Boolean(config.voice), voiceStatus: tabletVoice, states: Object.fromEntries(buttonStates), soundStatus: soundState, tapMs: config.tapMs, game: gameInUse() });
   sendBattle(client);
   sendTelemetry(client);
+  if (device !== "streamdeck" && units.size) client.send({ t: "units", ships: Object.fromEntries(units) });
 
   const held = new Map(); // button id -> { sc } currently pressed by this tablet
   // Its button sounds playing on the PC: its id -> { id: the player's id, ends }, and when
@@ -1699,6 +1700,15 @@ server.on("upgrade", (req, socket) => {
       } else if (voiceOwner === client) {
         voice.stdin.write("stop\n");
       }
+      return;
+    }
+    // Power units per ship, as a deck counts them (public/pilot.js): the game doesn't tell them,
+    // so the decks share what they know. Nothing is pressed for it.
+    if (msg.t === "units") {
+      const ok = typeof msg.ship === "string" && /^[A-Za-z0-9_]{1,80}$/.test(msg.ship) && Array.isArray(msg.lv) && msg.lv.length <= 12 && msg.lv.every((n) => Number.isInteger(n) && n >= 0 && n < 100);
+      if (!ok || (!units.has(msg.ship) && units.size > 400)) return;
+      units.set(msg.ship, { lv: msg.lv, set: msg.set === true });
+      for (const c of tablets) if (c !== client && c.device !== "streamdeck") c.send({ t: "units", ships: { [msg.ship]: units.get(msg.ship) } });
       return;
     }
     if (msg.t === "want") { client.wantsFlight = msg.flight === true && config.telemetry !== false; client.flightSent = ""; return; }
@@ -1874,11 +1884,12 @@ if (config.telemetry !== false) telemetry.start();
 // The flight instruments' numbers (public/instruments.js): five times a second at most, when
 // they changed, and only to decks that have the instruments on screen ({ t: "want" }).
 const FLIGHT_MS = 200;
+const units = new Map(); // ship class -> { lv, set }
 setInterval(() => {
   const readers = [...tablets].filter((c) => c.wantsFlight);
   if (!readers.length) return;
   const now = telemetry.flight();
-  const text = JSON.stringify({ t: "flight", live: Boolean(now), flight: now && now.flight, quantum: now && now.quantum });
+  const text = JSON.stringify({ t: "flight", live: Boolean(now), flight: now && now.flight, quantum: now && now.quantum, weapons: now && now.weapons, operator: now ? now.operator : 0 });
   for (const c of readers) if (c.flightSent !== text) { c.flightSent = text; c.send(JSON.parse(text)); }
 }, FLIGHT_MS).unref();
 

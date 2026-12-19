@@ -307,6 +307,9 @@
   <action name="v_weapon_pip_toggle_lead_lag">
    <rebind input="kb1_lalt+np_7"/>
   </action>
+  <action name="v_weapon_staggered_fire_toggle">
+   <rebind input="kb1_rctrl+k"/>
+  </action>
  </actionmap>
  <actionmap name="vehicle_mfd">
   <action name="v_mfd_select_view_comms_short">
