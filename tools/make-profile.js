@@ -215,6 +215,10 @@ const ACTIONMAPS = {
   v_target_toggle_lock_index_1: ["spaceship_targeting"], v_target_toggle_lock_index_2: ["spaceship_targeting"], v_target_toggle_lock_index_3: ["spaceship_targeting"],
   v_target_cycle_subitem_reset: ["spaceship_targeting_advanced"],
   v_weapon_staggered_fire_toggle: ["spaceship_weapons"],
+  // The Systems screen's settings without a key in the game.
+  ...Object.fromEntries(["gravity_compensation", "wind_compensation", "stability", "command", "core"].map((s) => [`v_ifcs_${s}_toggle`, ["spaceship_movement"]])),
+  v_flight_advanced_hud_toggle: ["spaceship_movement"],
+  v_weapon_pip_combination_type_toggle: ["spaceship_weapons"], v_weapon_pip_prec_line_toggle: ["spaceship_weapons"], v_weapon_pip_fade_toggle: ["spaceship_weapons"],
   // The On foot and Talk screens.
   select_primary_pit: ["player"], select_secondary_pit: ["player"], select_sidearm_pit: ["player"], select_meleeweapon_pit: ["player"], select_gadget_pit: ["player"], selectUnarmedCombat: ["player"], reload: ["player"], weapon_change_firemode: ["player"], holster: ["player"], toggle_lowered: ["player"], ammoRepool: ["player"], toggle_flashlight: ["player"], toggleAttachHelmet: ["player"], downedRevivalRequest: ["player"],
   pc_qs_grenades: ["player_choice"], pc_qs_consumables: ["player_choice"], pc_pit_looting: ["player_choice"],

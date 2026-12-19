@@ -1528,7 +1528,7 @@ const server = http.createServer((req, res) => {
     const phone = url.searchParams.get("device") === "phone";
     const layouts = [];
     // The one-screen layouts first: they're easily missed, and "Combat" reads like "Fight".
-    const first = ["layouts/pilot.json", "layouts/fight.json", "layouts/industry.json", "layouts/on-foot.json", "layouts/talk.json"];
+    const first = ["layouts/pilot.json", "layouts/fight.json", "layouts/industry.json", "layouts/on-foot.json", "layouts/talk.json", "layouts/systems.json"];
     for (const file of [...first, ...layoutFiles().filter((f) => !first.includes(f))]) {
       try {
         const l = JSON.parse(readConfigFile(file));
@@ -1857,6 +1857,7 @@ const telemetry = gameTelemetry.create({
 });
 let telemetryShown = "";
 function followTelemetry(st) {
+  if (!(st.live && st.vehicle) && buttonStates.get("missile-alert")) setGroup("missile-alert", false); // no ship, no alarm
   if (st.live && st.vehicle) for (const [group, on] of Object.entries(st.groups)) if (Boolean(buttonStates.get(group)) !== on) setGroup(group, on);
   const shown = JSON.stringify({ live: st.live, ship: st.vehicle ? st.ship : "", shipClass: st.vehicle ? st.shipClass : "", shields: st.live && st.vehicle ? st.shields : null, problem: st.problem });
   if (shown === telemetryShown) return;
@@ -1871,16 +1872,20 @@ function sendTelemetry(client) {
   const st = telemetry.status();
   // shipClass picks the ship's pictures on the deck (ships/<class>/ in the data folder).
   client.send({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "", shipClass: st.live && st.vehicle ? st.shipClass || "" : "",
-    shields: st.live && st.vehicle ? st.shields : null, location: st.live ? whereNow : null });
+    shields: st.live && st.vehicle ? st.shields : null, location: st.live ? whereNow : null, doing: st.live ? doingNow : "", net: st.live ? netNow : null });
 }
 // Where the player is ({ places, law, armistice }), for the decks' top bar: on foot too, and
 // looked at once a second, since it changes rarely.
-let whereNow = null;
+// With it, what the player does ("foot", "mining", "salvage", "fly" or ""), for decks that turn
+// to the screen for it, and the ping and the server's frame rate when the game tells them.
+let whereNow = null, doingNow = "", netNow = null;
+const WORK = { 7: "mining", 11: "salvage" }; // ActorOperatorMode
 setInterval(() => {
-  const now = tablets.size ? telemetry.flight() : null;
-  const next = now && now.location;
-  if (!tablets.size || JSON.stringify(next) === JSON.stringify(whereNow)) return;
-  whereNow = next;
+  const now = tablets.size ? telemetry.flight() : null, you = now && telemetry.actor(), sys = now && telemetry.systems();
+  const next = [now && now.location, !you ? "" : you.move === "foot" || you.move === "eva" ? "foot" : WORK[now.operator] || (telemetry.status().vehicle ? "fly" : ""),
+    sys && (sys.net || sys.server) ? { ping: sys.net ? sys.net.ping : null, fps: sys.server ? sys.server.fps : null } : null];
+  if (!tablets.size || JSON.stringify(next) === JSON.stringify([whereNow, doingNow, netNow])) return;
+  [whereNow, doingNow, netNow] = next;
   for (const c of tablets) sendTelemetry(c);
 }, 1000).unref();
 if (config.telemetry !== false) telemetry.start();
@@ -1892,7 +1897,7 @@ setInterval(() => {
   const readers = [...tablets].filter((c) => c.wantsFlight);
   if (!readers.length) return;
   const now = telemetry.flight();
-  const text = JSON.stringify({ t: "flight", live: Boolean(now), flight: now && now.flight, quantum: now && now.quantum, weapons: now && now.weapons, operator: now ? now.operator : 0, actor: now && telemetry.actor(), location: now && now.location });
+  const text = JSON.stringify({ t: "flight", live: Boolean(now), flight: now && now.flight, quantum: now && now.quantum, weapons: now && now.weapons, operator: now ? now.operator : 0, actor: now && telemetry.actor(), systems: now && telemetry.systems(), location: now && now.location });
   for (const c of readers) if (c.flightSent !== text) { c.flightSent = text; c.send(JSON.parse(text)); }
 }, FLIGHT_MS).unref();
 

@@ -5,6 +5,25 @@ section becomes the notes of its
 [GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
 before tagging a release.
 
+## Következő kiadás
+
+- **Új képernyő: Gyalog.** Középen a karaktered, körülötte az élet és az oxigén, a pulzus, a
+  kinti hőmérséklet, belélegezhető-e a levegő, étel, víz és testhő. Mellette a fegyverek, a
+  készlet, a sisak, a lámpa és a tárgyak. Ha nincs levegő, a sisak levétele második koppintást kér.
+- **Új képernyő: Beszéd.** Nagy beszédgomb, hangcsatorna, meghívások és hívások, középen mind
+  a 34 gesztus a kedvenceiddel, jobbra a követett küldetés a hátralévő idővel és a CrimeStat.
+- **Új képernyő: Rendszer.** Minden, amit a játék telemetriája küld, és máshol nincs helye: a tíz
+  figyelmeztető lámpa, mi kap áramot, a repülőszámítógép és a célzó összes beállítása
+  kapcsolóként, a géped és a szerver adatai. Az egyenleg csak koppintásra látszik. Kilenc
+  beállításhoz telepítsd újra a billentyűprofilt.
+- **Rakétariasztás minden képernyőn,** amíg a játék rakétát jelez.
+- **A gyártók színei az új képernyőkön is.** A Deck beállításokban választott téma most már
+  ezeket is átszínezi. A piros mindenhol a veszélyé maradt.
+- **A hajó színei** (új kapcsoló a Deck beállításokban): hajóban a gyártója színeit veszi fel.
+- **Kövesse, mit csinálok** (új kapcsoló): kiszálláskor a Gyalog, bányászatkor és mentéskor az
+  Ipar képernyőre vált, utána vissza.
+- A felső sávban a szerver képkockaszáma, a Pilótán az utánégető és a kvantumcélzás is látszik.
+
 ## 2.2.1-hu.28 (2026-12-19)
 
 - **Könnyebb megtalálni az új elrendezéseket.** A tablet listájában elöl állnak, és a nevük

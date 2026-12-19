@@ -200,3 +200,15 @@ body:has(.fg-alarm) #battleStrip[data-kind="fire"] { display: none; }
 #canvas[data-skin="pilot"] .em-tile { font-size: 15px; } #canvas[data-skin="pilot"] .em-tile .hud-ico { color: hsl(calc(var(--ah) - 3) calc(100% * var(--as)) 78.0%); }
 @media (prefers-reduced-motion: reduce) { .ft-fill path { transition: none; } }
 #canvas[data-skin="pilot"] .hud-tab.on, #canvas[data-skin="pilot"] .pl-key.pl-mode.sel, .pl-tab.on, .fg-cat.on, .in-two .on, .ft-where span { box-shadow: inset 0 -3px 0 var(--trim); }
+.pl-stage:not(.fg-stage) .pl-tanks { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* ---------- the Systems screen (systems.js) ---------- */
+.sy-stage .pl-mid { display: flex; flex-direction: column; gap: 10px; }
+.sy-lamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; } .sy-lamp { height: 44px; display: grid; place-items: center; border-radius: 10px; background: hsl(var(--sh) calc(73% * var(--ss)) calc(10% * var(--sl))); color: hsl(var(--sh) calc(40% * var(--ss)) 45%); font-size: 15px; font-weight: 700; }
+.sy-lamp.ok { background: #123f33; color: var(--green); } .sy-lamp.off { opacity: .6; } .sy-lamp.minor { background: #5a3a08; color: var(--amber); } .sy-lamp.major { background: #8f1020; color: #fff; } .sy-lamp.flash { animation: lv-blink .6s steps(2) infinite; }
+.sy-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .sy-chip { position: relative; height: 38px; padding: 5px 4px 0; display: grid; place-items: center; text-align: center; border-radius: 10px; background: hsl(var(--sh) calc(68% * var(--ss)) calc(16% * var(--sl))); color: var(--ink-dim); font-size: 14px; line-height: 1; } .sy-chip::before { content: ""; position: absolute; left: 50%; top: 5px; width: 22px; height: 3px; margin-left: -11px; border-radius: 2px; background: hsl(var(--sh) calc(53% * var(--ss)) 37%); } .sy-chip.on { color: var(--ink); } .sy-chip.on::before { background: hsl(var(--ah) calc(100% * var(--as)) 78%); }
+.sy-stage .sy-bars { position: static; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 4px 0; }
+.sy-list { margin: 0; padding: 8px 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; border-radius: 14px; background: hsl(var(--sh) calc(68% * var(--ss)) calc(16% * var(--sl))); font-size: 15px; } .sy-list dt { color: var(--ink-dim); } .sy-list dd { margin: 0; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.sy-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } #canvas[data-skin="pilot"] .sy-grid .pl-key, .sy-show { box-sizing: border-box; height: 70px; } #canvas[data-skin="pilot"] .sy-show { display: flex; border-radius: 13px; background: hsl(var(--sh) calc(68% * var(--ss)) calc(16% * var(--sl))); font: 600 17px/1.1 var(--font-body); } .sy-none { opacity: .45; }
+.sy-note { margin: 0; color: var(--ink-dim); font-size: 14px; } .sy-note:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .sy-lamp.flash { animation: none; } }

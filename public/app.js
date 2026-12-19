@@ -127,7 +127,8 @@
 
   // ---------- theme ----------
 
-  function applyTheme(id) {
+  // `own` is the player's pick, kept for the device; the ship's colors (below) aren't.
+  function applyTheme(id, own = true) {
     const theme = themeById[id] || THEMES[0];
     const changed = document.documentElement.dataset.theme !== theme.id;
     document.documentElement.dataset.theme = theme.id;
@@ -135,7 +136,7 @@
     for (const m of document.querySelectorAll("#brandMark, .js-emblem")) m.innerHTML = emblemSvg(theme.emblem);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
-    store.set("theme", theme.id);
+    if (own) store.set("theme", theme.id);
     for (const card of document.querySelectorAll(".card")) card.classList.toggle("current", card.dataset.theme === theme.id);
     // Controls drawn from the maker's shape (the mode dial) follow the new theme.
     if (changed && deckCanvas) deckCanvas.render();
@@ -158,7 +159,7 @@
         <div class="swatches"><i style="background:var(--accent)"></i><i style="background:var(--green)"></i><i style="background:var(--amber)"></i><i style="background:var(--red)"></i><i style="background:var(--blue)"></i></div>`;
       card.querySelector(".name").textContent = t.name;
       card.querySelector(".tag").textContent = `${t.full} · ${tr(t.tag)}`;
-      card.onclick = () => { applyTheme(t.id); closePicker(); };
+      card.onclick = () => { applyTheme(t.id); if (followShip()) toggleShipColors(); closePicker(); }; // a pick ends following the ship
       cards.appendChild(card);
     }
   }
@@ -171,7 +172,7 @@
     note.hidden = !gameInUse;
     if (gameInUse) note.textContent = tr(gameInUse.picked ? "Star Citizen {0}, from the folder picked in the PC app's Settings." : "Star Citizen {0}, found automatically.", `${gameInUse.channel}: ${gameInUse.dir}`);
   };
-  const openPicker = () => { $("picker").classList.add("open"); applyTheme(document.documentElement.dataset.theme); fillLayoutPick(); fillLinks(); fillSounds(); fillSwipes(); fillAwake(); fillGame(); };
+  const openPicker = () => { $("picker").classList.add("open"); applyTheme(document.documentElement.dataset.theme, false); fillLayoutPick(); fillLinks(); fillSounds(); fillSwipes(); fillAwake(); fillGame(); };
 
   // ---------- sounds ----------
 
@@ -305,7 +306,7 @@
     window.DeckI18n.set(langPick.value);
     window.DeckI18n.apply();
     buildPicker();
-    applyTheme(document.documentElement.dataset.theme);
+    applyTheme(document.documentElement.dataset.theme, false);
     fillLayoutPick();
     refreshStatus();
     fillSounds();
@@ -593,6 +594,40 @@
   $("awakeBtn").onclick = () => { const A = window.DeckAwake; if (A) { A.setOn(!A.on()); fillAwake(); } };
 
   // Follow Stream Deck scenes: on unless turned off on this device.
+  // The ship's colors: while you sit in one, its maker's theme, then your own again. Makers
+  // without a theme here leave yours.
+  const MAKERS = { AEGS: "aegis", ANVL: "anvil", ARGO: "argo", BANU: "banu", CNOU: "cnou", CRUS: "crusader", DRAK: "drake", ESPR: "esperia", MISC: "misc", MRAI: "misc", ORIG: "origin", RSI: "rsi", XIAN: "aopoa", XNAA: "aopoa", GAMA: "aopoa", VNCL: "esperia" };
+  const followShip = () => store.get("ship-colors") === "on";
+  function shipColors() {
+    const own = store.get("theme") || "rsi";
+    const want = (followShip() && MAKERS[((window.DeckTelemetry || {}).shipClass || "").split("_")[0]]) || own;
+    if (want !== document.documentElement.dataset.theme) applyTheme(want, want === own);
+  }
+  function toggleShipColors() {
+    store.set("ship-colors", followShip() ? "" : "on");
+    $("shipColorsBtn").setAttribute("aria-checked", String(followShip()));
+    shipColors();
+  }
+  $("shipColorsBtn").setAttribute("aria-checked", String(followShip()));
+  $("shipColorsBtn").onclick = toggleShipColors;
+
+  // Follow what you do: the screen for it, when the layout has one, and back to the one before.
+  // Only a change turns the page, so paging away yourself stays.
+  const SCREENS = { foot: "onfoot", mining: "industry", salvage: "industry" };
+  const followDoing = () => store.get("follow-doing") === "on";
+  let doing = null, turnedFrom = null;
+  function follow(now) {
+    if (!now) return; // the game left for a moment: what you did last still counts
+    const was = doing;
+    doing = now;
+    if (was === null || was === now || !followDoing() || !deckCanvas || !layout || !layout.panels) return;
+    const shown = (document.querySelector(".hud-panel") || {}).dataset?.panel, to = SCREENS[now];
+    if (to && layout.panels[to]) { if (shown !== to) { if (!Object.values(SCREENS).includes(shown)) turnedFrom = shown; deckCanvas.showPanel(to); } }
+    else if (!to && turnedFrom && shown === SCREENS[was]) { deckCanvas.showPanel(turnedFrom); turnedFrom = null; }
+  }
+  $("doingBtn").setAttribute("aria-checked", String(followDoing()));
+  $("doingBtn").onclick = () => { store.set("follow-doing", followDoing() ? "" : "on"); $("doingBtn").setAttribute("aria-checked", String(followDoing())); };
+
   const followScenes = () => store.get("follow-scenes") !== "off";
   $("followBtn").setAttribute("aria-checked", String(followScenes()));
   $("followBtn").onclick = () => {
@@ -716,7 +751,7 @@
   function refreshStatus() {
     const shown = online.on && rtt !== null;
     const tlm = online.on && telemetry.live ? ` · ${telemetry.ship || tr("Telemetry")}` : "";
-    const text = tr(online.text) + (shown ? ` · ${Math.max(1, Math.round(rtt))} ms` : "") + tlm;
+    const text = tr(online.text) + (shown ? ` · ${Math.max(1, Math.round(rtt))} ms` : "") + tlm + (shown && telemetry.net && telemetry.net.fps ? ` · ${tr("server {0} fps", telemetry.net.fps)}` : "");
     document.body.classList.toggle("offline", !online.on);
     for (const d of document.querySelectorAll("#dot, .js-dot")) {
       d.classList.toggle("on", online.on);
@@ -799,8 +834,8 @@
       // A scene picked on a Stream Deck (its SpoolUp plugin): flip to its panels. It's
       // newer than a page still waiting to go to the Stream Deck, which would undo it.
       else if (msg.t === "scene") { stopPaging(); if (followScenes() && deckCanvas && deckCanvas.showPanels(msg)) window.DeckSound.play("page"); }
-      else if (msg.t === "state") { states[msg.group] = msg.on; showStates(msg.group); }
-      else if (msg.t === "states") { states = msg.states || {}; showStates(); }
+      else if (msg.t === "state") { states[msg.group] = msg.on; showStates(msg.group); alarm(); }
+      else if (msg.t === "states") { states = msg.states || {}; showStates(); alarm(); }
       else if (msg.t === "voice-status") applyVoiceStatus(msg);
       else if (msg.t === "heard") { toast(tr("Heard: {0}", msg.text || tr(msg.label))); window.DeckSound.play("heard"); }
       else if (msg.t === "unheard") { toast("Didn't catch that"); window.DeckSound.play("unheard"); }
@@ -819,12 +854,14 @@
       else if (msg.t === "units") { if (window.DeckUnits) window.DeckUnits.update(msg.ships); } // pilot.js
       else if (msg.t === "flight") { if (window.DeckFlight) window.DeckFlight.update(msg); } // instruments.js
       else if (msg.t === "telemetry") {
-        telemetry = { live: Boolean(msg.live), ship: String(msg.ship || ""), location: msg.live && msg.location ? msg.location : null };
+        telemetry = { live: Boolean(msg.live), ship: String(msg.ship || ""), location: msg.live && msg.location ? msg.location : null, net: msg.live && msg.net ? msg.net : null };
+        follow(String(msg.doing || ""));
         refreshStatus();
         // The shield level, for the shield clusters (clusters.js); null when the game sends none.
         // shipClass ("ANVL_Asgard") picks the ship's pictures (holo.js); "" while not in a vehicle.
         window.DeckTelemetry = { shields: msg.live && msg.shields && Array.isArray(msg.shields.faces) ? msg.shields : null, shipClass: String(msg.shipClass || "") };
         window.dispatchEvent(new Event("deck-telemetry"));
+        shipColors();
       }
     };
   }
@@ -918,6 +955,7 @@
     }
   }
   // Demo mode has no PC, so presses change the state here, the way server.js does.
+  const alarm = () => { if (window.DeckBattle) window.DeckBattle.missile(Boolean(states["missile-alert"])); };
   function demoState(btn) {
     const s = btn.state;
     states[s.group] = typeof s.set === "boolean" ? s.set : !states[s.group];

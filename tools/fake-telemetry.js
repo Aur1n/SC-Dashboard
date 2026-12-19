@@ -81,9 +81,12 @@ function frame(n) {
   const vitals = Buffer.concat([field(1, gauge(62 + 38 * Math.cos(t / 14), 100)), field(2, gauge(80 + 20 * Math.sin(t / 8), 100)), field(3, gauge(64 - (t % 50), 100)), field(4, gauge(81 - (t % 60), 100)),
     field(5, gauge(36.8 + Math.sin(t / 10), 45)), f32(7, 84 + 20 * Math.sin(t / 5)), f32(8, 0.91), f32(9, 0.97)]);
   const contract = message([[1, 1 + Math.floor(t / 30) % 100], [2, message([[2, "Recover the Lost Cargo"], [3, "Covalex Shipping"], [4, message([[1, "Deliver 3/5 boxes to Everus Harbor"]])], [5, 2], [6, 5], [7, Date.now() + 25 * 60000]])]]);
-  const you = message([[1, FOOT ? 1 : 3], [5, FOOT ? 0 : OPERATOR || (on(3) ? 5 : 3)], [6, location], [7, contract], [8, 2]]);
+  const you = message([[2, FOOT ? 0 : 1], [3, FOOT ? "" : "Pilot Seat"], [4, 1284350], [1, FOOT ? 1 : 3], [5, FOOT ? 0 : OPERATOR || (on(3) ? 5 : 3)], [6, location], [7, contract], [8, 2]]);
   const actor = Buffer.concat([field(1, vitals), field(2, you), field(3, Buffer.concat([f32(1, -14), f32(2, 0.02), message([[3, !on(4)]])]))]);
-  return message([...(FOOT ? [] : [[3, message([[2, Buffer.concat([vehicle, health])]])], [4, weapons]]), [6, actor]]);
+  const debug = message([[6, message([[1, 9800], [2, 14500]])], [7, Buffer.concat([f32(1, 21 + 9 * Math.sin(t)), f32(2, 0.2), message([[3, 412000], [4, 96000]])])], [8, Buffer.concat([f32(1, 27 + 3 * Math.sin(t / 4)), f32(3, 48), message([[4, 12]])])], [9, Date.UTC(2956, 11, 19, 18, 30)], [11, "pub-euw1b-12345678-101"]]);
+  const game = message([[1, 3], [3, "SC_Default"], [5, Buffer.concat([f32(1, 71 + 6 * Math.sin(t / 2)), f32(2, 14.1), f32(3, 9.2), f32(4, 7.7), f32(5, 12.6), debug])]]);
+  const feedback = Buffer.concat([f32(4, on(2) ? 0.4 : 0), f32(5, Math.max(0, Math.sin(t / 7)))]);
+  return message([[9, game], [7, feedback], ...(FOOT ? [] : [[3, message([[2, Buffer.concat([vehicle, health])]])], [4, weapons]]), [6, actor]]);
 }
 
 const server = http2.createServer();

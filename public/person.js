@@ -38,6 +38,8 @@
     return { root, left, mid, right, key, title, row, watch, W: W / k, H: H / k, gap: () => ctx.make("div", "in-gap") };
   }
 
+  DW.pilot.frame = frame; // systems.js
+
   // ---------- on foot ----------
 
   // A suited figure in two arcs, health on the left and blood oxygen on the right.

@@ -56,6 +56,7 @@
   // What the strip says for each event; "hit" and "clear" follow the fight.
   function alert(event, st) {
     if (!on()) { hide(); return; }
+    if (missile) return;
     if (event === "hit" || (event === "sync" && st.fire)) {
       show("fire", st.from ? `${tr("Under fire")} · ${tr(st.from)}${st.hits > 1 ? ` ×${st.hits}` : ""}` : tr("Under fire"));
     } else if (event === "clear" || event === "reset") {
@@ -64,6 +65,15 @@
     else if (event === "ship-2") show("destroyed", tr("Ship destroyed"), STRIP_MS);
     else if (event === "dead") show("dead", st.by ? `${tr("You died")} · ${tr(st.by)}` : tr("You died"), STRIP_MS);
     else if (event === "kill") show("kill", `${tr("Kill")} · ${tr(st.killed)}${st.kills > 1 ? ` (${st.kills})` : ""}`, STRIP_MS);
+  }
+
+  // A missile on its way to you (the telemetry's warning panel), over anything else here.
+  let missile = false;
+  function setMissile(now) {
+    if (now === missile) return;
+    missile = now;
+    if (now && on()) show("missile", tr("Missile incoming"));
+    else if (strip && strip.dataset.kind === "missile") { hide(); if (state && state.fire) alert("sync", state); }
   }
 
   // ---------- the Last hits readout ----------
@@ -173,7 +183,7 @@
     window.dispatchEvent(new CustomEvent("deck-battle", { detail: String(msg.event || "") })); // fight.js
   }
   // Disconnected: what was shown may be out of date.
-  function offline() { hide(); }
+  function offline() { missile = false; hide(); }
 
   // ---------- Deck settings ----------
 
@@ -194,5 +204,5 @@
     else hookSwitch();
   }
 
-  if (typeof window !== "undefined") window.DeckBattle = { update, offline, on, state: () => (on() ? state : null), since: (at) => Math.max(0, Date.now() - skew - at) };
+  if (typeof window !== "undefined") window.DeckBattle = { update, offline, on, missile: setMissile, state: () => (on() ? state : null), since: (at) => Math.max(0, Date.now() - skew - at) };
 })();

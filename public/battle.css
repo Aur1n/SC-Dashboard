@@ -25,6 +25,7 @@
 #battleStrip[data-kind="kill"] { --bt: var(--green); }
 /* Under fire: the dot breathes slowly while the fight lasts. */
 #battleStrip[data-kind="fire"] i { animation: bt-breathe 1.6s ease-in-out infinite; }
+#battleStrip[data-kind="missile"] { --bt: var(--red); background: #8f1020; color: #fff; font-size: 20px; padding: 12px 28px; } #battleStrip[data-kind="missile"] i { animation: bt-breathe .5s ease-in-out infinite; }
 @keyframes bt-breathe { 50% { opacity: .35; } }
 html[data-night] #battleStrip { opacity: 0; }
 html[data-night] #battleStrip.show { opacity: .7; }

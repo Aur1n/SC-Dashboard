@@ -12,6 +12,7 @@
       "industry",
       "onfoot",
       "talk",
+      "systems",
       "pilot",
       "fight"
     ],
@@ -1137,6 +1138,268 @@
               "keys": "escape",
               "mode": "tap",
               "color": "red"
+            }
+          ]
+        }
+      ]
+    },
+    "systems": {
+      "title": "Systems screen",
+      "tab": "Systems",
+      "cols": 12,
+      "wide": true,
+      "elements": [
+        {
+          "type": "systems",
+          "id": "sy-screen",
+          "label": "Systems screen",
+          "at": [
+            0,
+            0
+          ],
+          "span": [
+            12,
+            8
+          ],
+          "flight": [
+            {
+              "key": "coupled",
+              "button": {
+                "id": "sy-fa-decoupled",
+                "icon": "swap",
+                "label": "Coupled",
+                "keys": "c",
+                "scAction": "v_ifcs_vector_decoupling_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "esp",
+              "button": {
+                "id": "sy-fa-esp",
+                "icon": "target",
+                "label": "Toggle ESP",
+                "keys": "lalt+semicolon",
+                "scAction": "v_ifcs_toggle_esp",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "gsafe",
+              "button": {
+                "id": "sy-fa-gsafe",
+                "icon": "power-shields",
+                "label": "G-Safety",
+                "keys": "lalt+i",
+                "scAction": "v_ifcs_toggle_gforce_safety",
+                "mode": "tap",
+                "color": "amber"
+              }
+            },
+            {
+              "key": "limiter",
+              "button": {
+                "id": "sy-fa-limiter",
+                "icon": "speed",
+                "label": "Speed Limiter",
+                "keys": "lalt+minus",
+                "scAction": "v_ifcs_speed_limiter_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "cruise",
+              "button": {
+                "id": "fa-throttle",
+                "icon": "speed",
+                "label": "Cruise",
+                "voice": [
+                  "throttle mode",
+                  "swap throttle mode"
+                ],
+                "keys": "lalt+c",
+                "scAction": "v_ifcs_throttle_swap_mode",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "prox",
+              "button": {
+                "id": "sy-pt-prox",
+                "label": "Proximity Assist",
+                "icon": "target",
+                "keys": "rctrl+z",
+                "scAction": "v_ifcs_proximity_assist_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "gravity",
+              "button": {
+                "id": "sy-gravity",
+                "label": "Gravity comp.",
+                "keys": "rctrl+g",
+                "scAction": "v_ifcs_gravity_compensation_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "wind",
+              "button": {
+                "id": "sy-wind",
+                "label": "Wind comp.",
+                "keys": "rctrl+b",
+                "scAction": "v_ifcs_wind_compensation_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "stability",
+              "button": {
+                "id": "sy-stability",
+                "label": "Stability",
+                "keys": "rctrl+y",
+                "scAction": "v_ifcs_stability_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "command",
+              "button": {
+                "id": "sy-command",
+                "label": "Command",
+                "keys": "rctrl+u",
+                "scAction": "v_ifcs_command_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "core",
+              "guard": true,
+              "button": {
+                "id": "sy-core",
+                "label": "Core",
+                "keys": "rctrl+j",
+                "scAction": "v_ifcs_core_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "lightAmp",
+              "button": {
+                "id": "sy-cr-light-amp",
+                "icon": "light-amp",
+                "label": "Light Amp",
+                "anim": "glow",
+                "keys": "ralt+l",
+                "scAction": "v_light_amplification_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "hudScm",
+              "button": {
+                "id": "sy-hud",
+                "label": "Advanced HUD",
+                "keys": "rctrl+q",
+                "scAction": "v_flight_advanced_hud_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "proxLanding",
+              "label": "Proximity, landing"
+            },
+            {
+              "key": "course",
+              "label": "Course line"
+            },
+            {
+              "key": "hudLabels",
+              "label": "HUD labels"
+            },
+            {
+              "key": "brakeBoost",
+              "label": "Brake boosts"
+            },
+            {
+              "key": "boostNoGsafe",
+              "label": "Boost over G-Safe"
+            }
+          ],
+          "sight": [
+            {
+              "key": "staggered",
+              "button": {
+                "id": "sy-fg-stagger",
+                "label": "Staggered fire",
+                "keys": "rctrl+k",
+                "scAction": "v_weapon_staggered_fire_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "fixed",
+              "button": {
+                "id": "sy-fg-gimbal",
+                "label": "Fixed gimbals",
+                "keys": "g",
+                "scAction": "v_weapon_gimbals_state_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "lag",
+              "button": {
+                "id": "cb-pips",
+                "icon": "power-weapons",
+                "label": "Lag pips",
+                "voice": [
+                  "toggle pips",
+                  "switch pips"
+                ],
+                "keys": "lalt+np_7",
+                "scAction": "v_weapon_pip_toggle_lead_lag",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "single",
+              "button": {
+                "id": "sy-single",
+                "label": "One pip",
+                "keys": "rctrl+r",
+                "scAction": "v_weapon_pip_combination_type_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "lines",
+              "button": {
+                "id": "sy-lines",
+                "label": "Precision lines",
+                "keys": "rctrl+p",
+                "scAction": "v_weapon_pip_prec_line_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "fading",
+              "button": {
+                "id": "sy-fading",
+                "label": "Fading pips",
+                "keys": "rctrl+e",
+                "scAction": "v_weapon_pip_fade_toggle",
+                "mode": "tap"
+              }
+            },
+            {
+              "key": "magnified",
+              "label": "Magnified"
+            },
+            {
+              "key": "convergence",
+              "label": "Fixed convergence"
             }
           ]
         }

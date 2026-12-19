@@ -1,8 +1,8 @@
-// Builds layouts/pilot.json, fight.json, industry.json, on-foot.json and talk.json from the HUD:
+// Builds layouts/pilot.json, fight.json, industry.json, on-foot.json, talk.json and systems.json from the HUD:
 // one-screen layouts for two tablets, flying on one, the rest on the other. The ship's hologram stands
 // in the middle of each. Each layout has all the screens, its own one first, and the pager at the
 // bottom switches between them, so one tablet is enough too. Each screen is one widget
-// (public/pilot.js, public/fight.js, public/industry.js, public/person.js); this file only says which of the HUD's buttons it has, so every key, keybind and light is the HUD's own.
+// (public/pilot.js, public/fight.js, public/industry.js, public/person.js, public/systems.js); this file only says which of the HUD's buttons it has, so every key, keybind and light is the HUD's own.
 //
 //   node tools/make-pilot-layout.js      (after editing layouts/hud.json)
 "use strict";
@@ -176,6 +176,28 @@ const talk = {
   more: [button("cm-pit"), button("ft-escape", { label: "Leave" })],
 };
 
+// Settings the game has a key or an action for, and the ones it only shows. Those without a
+// default key get a right Ctrl one (the keybind profile).
+const systemsKey = (id, label, keys, scAction) => ({ id: `sy-${id}`, label, keys: `rctrl+${keys}`, scAction, mode: "tap" });
+const systems = {
+  type: "systems", id: "sy-screen", label: "Systems screen", at: [0, 0], span: [12, 8],
+  flight: [
+    { key: "coupled", button: button("fa-decoupled", { label: "Coupled" }) }, { key: "esp", button: button("fa-esp") }, { key: "gsafe", button: button("fa-gsafe") },
+    { key: "limiter", button: button("fa-limiter") }, { key: "cruise", button: button("fa-throttle", { label: "Cruise" }) }, { key: "prox", button: keys.prox },
+    { key: "gravity", button: systemsKey("gravity", "Gravity comp.", "g", "v_ifcs_gravity_compensation_toggle") }, { key: "wind", button: systemsKey("wind", "Wind comp.", "b", "v_ifcs_wind_compensation_toggle") },
+    { key: "stability", button: systemsKey("stability", "Stability", "y", "v_ifcs_stability_toggle") }, { key: "command", button: systemsKey("command", "Command", "u", "v_ifcs_command_toggle") },
+    { key: "core", guard: true, button: systemsKey("core", "Core", "j", "v_ifcs_core_toggle") }, { key: "lightAmp", button: button("cr-light-amp", { label: "Light Amp" }) },
+    { key: "hudScm", button: systemsKey("hud", "Advanced HUD", "q", "v_flight_advanced_hud_toggle") }, { key: "proxLanding", label: "Proximity, landing" }, { key: "course", label: "Course line" },
+    { key: "hudLabels", label: "HUD labels" }, { key: "brakeBoost", label: "Brake boosts" }, { key: "boostNoGsafe", label: "Boost over G-Safe" },
+  ],
+  sight: [
+    { key: "staggered", button: fight.stagger }, { key: "fixed", button: { ...fight.gimbal, label: "Fixed gimbals" } }, { key: "lag", button: button("cb-pips", { label: "Lag pips" }) },
+    { key: "single", button: systemsKey("single", "One pip", "r", "v_weapon_pip_combination_type_toggle") }, { key: "lines", button: systemsKey("lines", "Precision lines", "p", "v_weapon_pip_prec_line_toggle") },
+    { key: "fading", button: systemsKey("fading", "Fading pips", "e", "v_weapon_pip_fade_toggle") }, { key: "magnified", label: "Magnified" }, { key: "convergence", label: "Fixed convergence" },
+  ],
+};
+for (const s of systems.flight) if (s.button) { const { state, ...rest } = s.button; s.button = rest; } // the screen lights them itself
+
 // All screens are in one layout, where every button needs an id of its own: a later screen's
 // copy of an earlier one's button gets one, and leaves the voice phrases to the original.
 const taken = new Set();
@@ -198,15 +220,17 @@ const panels = {
   industry: { title: "Industry screen", tab: "Industry", cols: 12, wide: true, elements: [own("in", industry)] },
   onfoot: { title: "On foot screen", tab: "On foot", cols: 12, wide: true, elements: [own("of", onfoot)] },
   talk: { title: "Talk screen", tab: "Talk", cols: 12, wide: true, elements: [own("tk", talk)] },
+  systems: { title: "Systems screen", tab: "Systems", cols: 12, wide: true, elements: [own("sy", systems)] },
 };
 
 const eol = hudText.includes("\r\n") ? "\r\n" : "\n";
 for (const [file, about, order] of [
-  ["pilot", "One tablet held sideways, for flying: the ship's hologram with speed, altitude and shields in the middle, power on the left, gear and the rest on the right. The other screens are the next panels.", ["pilot", "fight", "industry", "onfoot", "talk"]],
-  ["fight", "A second tablet beside the Pilot screen: the ship from above in its shields, targets on the left, countermeasures and missiles on the right, the guns below. The other screens are the next panels.", ["fight", "industry", "onfoot", "talk", "pilot"]],
-  ["industry", "A second tablet beside the Pilot screen, for mining and salvage: the laser's power lever or the salvage heads around the ship and its beams. The other screens are the next panels.", ["industry", "onfoot", "talk", "pilot", "fight"]],
-  ["on-foot", "For when you're out of the ship: your weapons and gear around your vital signs and the air outside. The other screens are the next panels.", ["onfoot", "talk", "pilot", "fight", "industry"]],
-  ["talk", "Voice, invites and calls beside the emote board and the contract you track. The other screens are the next panels.", ["talk", "pilot", "fight", "industry", "onfoot"]],
+  ["pilot", "One tablet held sideways, for flying: the ship's hologram with speed, altitude and shields in the middle, power on the left, gear and the rest on the right. The other screens are the next panels.", ["pilot", "fight", "industry", "onfoot", "talk", "systems"]],
+  ["fight", "A second tablet beside the Pilot screen: the ship from above in its shields, targets on the left, countermeasures and missiles on the right, the guns below. The other screens are the next panels.", ["fight", "industry", "onfoot", "talk", "systems", "pilot"]],
+  ["industry", "A second tablet beside the Pilot screen, for mining and salvage: the laser's power lever or the salvage heads around the ship and its beams. The other screens are the next panels.", ["industry", "onfoot", "talk", "systems", "pilot", "fight"]],
+  ["on-foot", "For when you're out of the ship: your weapons and gear around your vital signs and the air outside. The other screens are the next panels.", ["onfoot", "talk", "systems", "pilot", "fight", "industry"]],
+  ["talk", "Voice, invites and calls beside the emote board and the contract you track. The other screens are the next panels.", ["talk", "systems", "pilot", "fight", "industry", "onfoot"]],
+  ["systems", "Everything else the game's telemetry tells: the warning panel, the flight computer's and the gunsight's settings, your PC and the server. The other screens are the next panels.", ["systems", "pilot", "fight", "industry", "onfoot", "talk"]],
 ]) {
   const layout = {
     name: panels[order[0]].title, notes: `Generated by tools/make-pilot-layout.js from the HUD layout; edit that script, not this file. ${about}`,

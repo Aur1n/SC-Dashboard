@@ -145,7 +145,16 @@ has their operator modes (7 and 11, `ActorOperatorMode`), which turn the screen 
 side, so the rest shows what the deck sent; its power lever sends the `down` and `up` of a
 held button. The Fight screen's last hits join two sources: who, from `Game.log`
 (`DeckBattle.state()`), and the side, from the shields. Its gun sizes come from
-`public/gun-sizes.json` (`tools/make-gun-sizes.js`).
+`public/gun-sizes.json` (`tools/make-gun-sizes.js`). The On foot and Talk screens
+(`public/person.js`) and the Systems screen (`public/systems.js`) read the `flight` message's
+`actor` (`readActor()`, with the tracked contract, whose details the game sends once per
+revision) and `systems` (`readSystems()`). Left out on purpose: your name, and triggering
+actions through the stream, as every press goes through the focus check.
+
+The one-screen look is drawn in blue and toned to the maker: `pilot.css` has every blue as
+`hsl()` of two tones that a theme sets (`--sh`, `--ss`, `--sl` for plates, `--ah`, `--as` for
+what's lit), and `DeckWidgets.pilot.tone(hex)` does the same for canvas drawing. Red, amber and
+green keep their meaning in every theme.
 
 Since 5.0 each call needs `authorization: Bearer <passphrase>`. The passphrase is a
 secret: the app window keeps it in `%APPDATA%\SC-Dashboard\telemetry.dat`, encrypted

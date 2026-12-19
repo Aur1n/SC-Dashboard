@@ -79,6 +79,7 @@ const DEPLOYED = new Set([2, 3]); // VehicleComponentDeploymentState DEPLOYING, 
 const NAVIGATION = 1;             // VehicleMasterMode
 const OPENED = 1, LOCKED = 2;     // VehicleDoorState
 const UNAUTHENTICATED = "16", UNAVAILABLE = "14"; // gRPC status codes
+const MINOR = 3;                  // AnnunciatorState: from here on something is wrong
 const ANNUNCIATOR_OFF = 2;        // AnnunciatorState (0 unspecified, 1 nominal, 3-6 minor/major)
 
 // One TelemetryStreamResponse: { vehicle, ship, groups } with the deck's state groups (layouts' "state":
@@ -128,6 +129,8 @@ function readFrame(buf) {
   // from OFF to NOMINAL with NAV / Quantum mode, so that stands in where there's no master mode.
   const ann = msg(v, 7);     // VehicleAnnunciator
   if (ann && num(ann, 6)) groups["nav-mode"] = groups["quantum-mode"] = num(ann, 6) !== ANNUNCIATOR_OFF;
+  // An incoming missile, flashing or steady: the decks' alarm (battle.js), on every screen.
+  if (ann) groups["missile-alert"] = num(ann, 10) >= MINOR;
   const master = msg(v, 12); // VehicleMasterModeState
   if (master && master[1]) groups["nav-mode"] = groups["quantum-mode"] = num(master, 1) === NAVIGATION;
   // Flight Ready has no field of its own (nothing in the frame changed with it in a live
@@ -180,7 +183,7 @@ function readFlight(buf) {
   const qt = v && msg(v, 13);  // VehicleQuantumTravel
   if (qt && QUANTUM_AIMED.has(num(qt, 1))) {
     const left = last(qt, 6);  // a double
-    quantum = { to: name(qt, 4), eta: opt(qt, 5, 0), left: Buffer.isBuffer(left) && left.length === 8 ? Math.round(left.readDoubleLE(0) / 1000) * 1000 : null };
+    quantum = { to: name(qt, 4), eta: opt(qt, 5, 0), ready: num(qt, 1) === 3 ? Math.min(get(qt, 2, 2), get(qt, 3, 2)) : null, left: Buffer.isBuffer(left) && left.length === 8 ? Math.round(left.readDoubleLE(0) / 1000) * 1000 : null };
   }
   const actor = msg(res, 6), state = actor && msg(actor, 2), loc = state && msg(state, 6); // ActorLocation
   if (loc) {
@@ -202,8 +205,8 @@ function readFlight(buf) {
 }
 
 // You, on foot or seated, for the On foot screen: vital signs, the air around you and your
-// CrimeStat. Gauges are parts of full (0 to 1). The stream also has your name and balance;
-// those aren't read, as a deck is often in view of a camera.
+// CrimeStat. Gauges are parts of full (0 to 1). The stream also has your name; that isn't read,
+// as nothing needs it and a deck is often in view of a camera.
 function readActor(buf) {
   const actor = msg(fields(buf), 6);
   if (!actor) return null;
@@ -216,6 +219,40 @@ function readActor(buf) {
     health: part(1), oxygen: part(2), food: part(3), water: part(4), body: body ? round(float(body, 1), 1) : null,
     heart: v ? round(float(v, 7), 0) : null, gravity: v ? round(float(v, 8), 2) : null, pressure: v ? round(float(v, 9), 2) : null, drunk: v ? num(v, 10) : 0,
     outside: env ? round(float(env, 1), 0) : null, radiation: env ? round(float(env, 2), 2) : null, air: env ? bool(env, 3) : null,
+  };
+}
+// Everything else the stream tells, for the Systems screen: the warning panel, what has power,
+// every setting of the flight computer and the gunsight, boost, the quantum drive, the force
+// feedback, your seat, and the game's and the server's own numbers. A setting is 2 while in
+// effect, 1 while it's only available, 0 without it. Null where the game sends nothing.
+const ANN = ["pwr", "wpn", "thr", "shld", "cool", "qdrv", "radr", "prox", "hit", "misl"];
+const POWERED = ["reactor", "engines", "weapons", "coolers", "life", "gravity", "sensors", "shields", "emitters"];
+const FLIGHT = { coupled: 1, esp: 2, gravity: 3, gsafe: 4, cruise: 5, limiter: 7, prox: 8, proxLanding: 9, stability: 10, core: 11, wind: 16, command: 18 };
+const FLIGHT_FLAGS = { brakeBoost: 6, hudScm: 12, hudNav: 13, hudLabels: 14, course: 15, boostNoGsafe: 17, lightAmp: 19 };
+const SIGHT = ["convergence", "magnified", "lines", "staggered", "lag", "single", "fading", "fixed"];
+function readSystems(buf) {
+  const res = fields(buf);
+  const round = (n, digits) => { const p = 10 ** digits; return Math.round(n * p) / p; };
+  const f = (m, no, digits) => (m ? round(float(m, no), digits) : null);
+  const from = (names, read) => Object.fromEntries(names.map((name, i) => [name, read(i + 1)]));
+  const frame = msg(res, 3), v = frame && msg(frame, 2), ann = v && msg(v, 7), power = v && msg(v, 9), fl = v && msg(v, 8);
+  const st = fl && msg(fl, 1), set = fl && msg(fl, 2), ins = fl && msg(fl, 3), boost = ins && msg(ins, 5), qt = v && msg(v, 13);
+  const wf = msg(res, 4), sight = wf && msg(wf, 1), ffb = msg(res, 7), turret = msg(res, 8), actor = msg(res, 6), me = actor && msg(actor, 2);
+  const game = msg(res, 9), dbg = game && msg(game, 5), vram = dbg && msg(dbg, 6), net = dbg && msg(dbg, 7), host = dbg && msg(dbg, 8);
+  const avail = (no) => { const a = msg(set, no); return !a ? 0 : bool(a, 2) ? 2 : bool(a, 1) ? 1 : 0; };
+  return {
+    ann: ann && from(ANN, (no) => num(ann, no)), power: power && from(POWERED, (no) => bool(power, no)),
+    flight: set && { ...Object.fromEntries(Object.entries(FLIGHT).map(([k, no]) => [k, avail(no)])), ...Object.fromEntries(Object.entries(FLIGHT_FLAGS).map(([k, no]) => [k, bool(set, no) ? 2 : 1])) },
+    sight: sight && from(SIGHT, (no) => (bool(sight, no) ? 2 : 1)), group: wf ? str(wf, 3) : "",
+    parts: st && { gear: num(st, 2), vtol: num(st, 3), shape: num(st, 4) },
+    boost: boost && { on: bool(boost, 1), output: f(boost, 2, 2), left: f(boost, 3, 2), critical: bool(boost, 4) }, air: f(ins, 9, 2),
+    quantum: qt && { state: num(qt, 1), spool: f(qt, 2, 2), aim: f(qt, 3, 2) },
+    shake: ffb && { gunfire: f(ffb, 4, 1), stall: f(ffb, 5, 1) }, turret: turret ? { lightAmp: bool(turret, 1) } : null,
+    you: me && { seat: str(me, 3), role: num(me, 2), balance: num(me, 4) },
+    game: game && { state: num(game, 1), menu: bool(game, 2), mode: str(game, 3) },
+    client: dbg && { fps: f(dbg, 1, 0), frame: f(dbg, 2, 1), main: f(dbg, 3, 1), render: f(dbg, 4, 1), gpu: dbg[5] ? f(dbg, 5, 1) : null, vram: vram ? [num(vram, 1), num(vram, 2)] : null, clock: num(dbg, 9), shard: str(dbg, 11) || str(dbg, 10) },
+    net: net && { ping: f(net, 1, 0), loss: f(net, 2, 1), down: Math.round(num(net, 3) / 1000), up: Math.round(num(net, 4) / 1000) },
+    server: host && { fps: f(host, 1, 0), slowest: f(host, 3, 0), hitches: num(host, 4) },
   };
 }
 // The contract you track, or null. The game sends its details once for each revision, so the
@@ -373,9 +410,13 @@ function create({ ports = [2942, 29420], passphrase = "", onUpdate = () => {}, l
       if (!st.live || !newest) return null;
       try { const a = readActor(newest); return a && { ...a, contract }; } catch { return null; }
     },
+    systems() {
+      if (!st.live || !newest) return null;
+      try { return readSystems(newest); } catch { return null; }
+    },
     // True while frames arrive from a vehicle and the last one told this group.
     owns: (group) => st.live && st.vehicle && Object.prototype.hasOwnProperty.call(st.groups, group),
   };
 }
 
-module.exports = { create, readFrame, readFlight, readActor, readContract, fields };
+module.exports = { create, readFrame, readFlight, readActor, readContract, readSystems, fields };

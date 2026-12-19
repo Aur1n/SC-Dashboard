@@ -265,7 +265,7 @@
       <div class="pl-n br"><b data-o="vs"></b><span data-o="vsw"></span></div>
       <div class="pl-jump"></div>
       <div class="pl-shp" role="group"><button type="button" aria-label="${tr("Shields −")}">−</button><span>${tr("Shields")} <b></b></span><button type="button" aria-label="${tr("Shields +")}">+</button></div>
-      <div class="pl-tanks">${[["h2", "Hydrogen"], ["qt", "Quantum fuel"], ["hull", "Hull"]].map(([id, label]) => `<div data-t="${id}"><span>${tr(label)}</span><b></b><i></i></div>`).join("")}</div>`;
+      <div class="pl-tanks">${[["h2", "Hydrogen"], ["qt", "Quantum fuel"], ["boost", "Boost"], ["hull", "Hull"]].map(([id, label]) => `<div data-t="${id}"><span>${tr(label)}</span><b></b><i></i></div>`).join("")}</div>`;
     box.querySelector(".pl-modes").append(...e.modes.map((d) => key({ ...d, icon: undefined, anim: undefined }, "pl-mode")));
     // Which mode is on: the same state group lights neither button by itself (SCM is "not NAV").
     const modes = box.querySelector(".pl-modes");
@@ -299,7 +299,7 @@
         t.style.setProperty("--v", `${has(n) ? Math.round(n * 100) : 0}%`);
       }
       const q = (d && d.quantum) || null, s = q && has(q.eta) ? Math.max(0, Math.round(q.eta)) : null;
-      put(jump, q && q.to ? `▸ ${q.to}${s === null ? "" : `, ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`}` : "");
+      put(jump, q && q.to ? `▸ ${q.to}${s === null ? (has(q.ready) ? `, ${Math.round(q.ready * 100)}%` : "") : `, ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`}` : "");
     };
     if (window.DeckFlight) window.DeckFlight.watch({ root: box, paint }); else paint(null);
 
