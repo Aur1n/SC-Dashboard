@@ -1,7 +1,7 @@
 // Builds layouts/mfd-left.json and layouts/mfd-right.json from the HUD layout: one tablet
 // per MFD. The left half is five dense MFD pages (Power, Weapons, Targets, Comms, Scan /
 // Config); the half's bottom arrows page the tablet and the game's screen together. The right
-// half is seven panels made of the HUD's own buttons (Flight, Combat, Shields, Ship, Industry, On Foot /
+// half is eight panels made of the HUD's own buttons (Flight, Landing, Combat, Shields, Ship, Industry, On Foot /
 // Comms, Emotes). layouts/hud.json itself, and every other layout made from it, stay as they are.
 //
 //   node tools/make-mfd-layouts.js      (after editing layouts/hud.json)
@@ -119,6 +119,14 @@ function actionButton(id, scAction, extra = {}) {
 
 // ---------- the left half: MFD pages ----------
 
+// The HUD's shield cluster without its top and bottom faces: the game's ships have none, so
+// those buttons did nothing.
+function shieldCluster() {
+  const sh = clone(hudElement("sh-cluster"));
+  delete sh.faces.top; delete sh.faces.bottom;
+  return sh;
+}
+
 // Power management as the HUD's power distribution, 6 × 4: Weapons, Thrusters and Shields
 // sliders (swipe up and down, max above, min below); beside them Power on / off, the Quantum
 // Drive lamp (on in Quantum mode) and Center sliders.
@@ -169,11 +177,10 @@ const PAGES = [
       powerBlock(pid, [0, 1]),
       // The HUD's shield cluster across the page: tap a side to raise it (the game only raises
       // a face, which lowers the others), the hull to balance them, the ring to turn them on or
-      // off; the side view beside it for top and bottom. Inside the ring the ship's own
-      // hologram from above, where there's one (holo.js). Shld + / − aren't here: the Shields
+      // off. Inside the ring the ship's own hologram from above, where there's one (holo.js). Shld + / − aren't here: the Shields
       // slider above sends the same. The power throttle (F9 / F10) changed nothing in a live
       // test, so it's left out.
-      at(renamed(hudElement("sh-cluster"), pid), 0, 5, 6, 3),
+      at(renamed(shieldCluster(), pid), 0, 5, 6, 3),
     ];
   }],
   // No direct page action: Power management, then one page on (»).
@@ -224,7 +231,7 @@ function english(node) {
   return out;
 }
 
-// ---------- the right half: the HUD's buttons, seven panels ----------
+// ---------- the right half: the HUD's buttons, eight panels ----------
 
 // [id, title, elements]: HUD elements by id with their place, [id, col, row, w, h], or a ready
 // element. They keep the HUD's ids, keys, voice phrases and lights.
@@ -240,13 +247,14 @@ function rightPanels(side) {
   // The shield cluster's own buttons, one per face (the game raises a face, which lowers the
   // others, so there's no minus), with their HUD ids and voice phrases: the cluster on the
   // Power page has its ids prefixed, so these stay unique.
-  const sh = hudElement("sh-cluster");
+  const sh = shieldCluster();
   const shButton = (def, label, row) => ({ ...clone(def), type: "button", label, labels: "show", at: [4, row], span: [2, 1] });
   return [
     ["flight", "Flight", [
       el("qt-flight-ready", 0, 0, 2, 1), el("fa-scm", 2, 0, 2, 1), el("fa-nav", 4, 0, 2, 1),
       bank,
-      el("pl-group", 0, 2, 6, 3),
+      // Speed, heading, altitude, fuel and place from the game's telemetry (instruments.js).
+      { type: "instruments", id: `${side}-fl-inst`, label: "Flight instruments", at: [0, 2], span: [6, 3] },
       el("qt-quantum", 0, 5, 4, 2),
       { type: "button", id: `${side}-fl-qt-mode`, icon: "quantum-mode", label: "Quantum Mode", keys: OWN.v_toggle_quantum_mode[2], scAction: "v_toggle_quantum_mode", mode: "tap", state: { group: "quantum-mode" }, at: [4, 5], span: [2, 1] },
       // The game's one ATC request asks for landing in flight and for takeoff on a pad; with
@@ -254,6 +262,12 @@ function rightPanels(side) {
       { type: "button", id: `${side}-fl-atc`, icon: atc.icon || "comms", label: "Request Landing", keys: atc.keys, scAction: atc.scAction, mode: "tap",
         state: { group: "landed", display: "label", label: { on: "Request Takeoff", off: "Request Landing" } }, at: [4, 6], span: [2, 1] },
       el("fa-range", 0, 7, 4, 1), el("fa-exit", 4, 7, 2, 1),
+    ]],
+    // The same instruments over the landing controls: landing needs the altitude in sight.
+    ["landing", "Landing", [
+      { type: "ref", id: `${side}-ld-inst`, ref: `${side}-fl-inst`, at: [0, 0], span: [6, 3] },
+      el("pl-group", 0, 3, 6, 3),
+      { type: "ref", id: `${side}-ld-atc`, ref: `${side}-fl-atc`, at: [0, 6], span: [6, 1] },
     ]],
     ["combat", "Combat", [
       el("tg-cluster", 0, 0, 4, 4),
@@ -268,9 +282,8 @@ function rightPanels(side) {
       { type: "shipholo", id: `${side}-sh-holo`, label: "Ship hologram", at: [0, 0], span: [4, 6] },
       shButton(sh.faces.front, "Front", 0), shButton(sh.faces.back, "Back", 1),
       shButton(sh.faces.left, "Left", 2), shButton(sh.faces.right, "Right", 3),
-      shButton(sh.faces.top, "Top", 4), shButton(sh.faces.bottom, "Bottom", 5),
-      shButton(sh.reset, "Reset", 6), shButton(sh.power, "Shields On/Off", 7),
-      at(renamed(hudElement("cb-hits"), `${side}-sh`), 0, 6, 4, 2),
+      shButton(sh.reset, "Reset", 4), shButton(sh.power, "Shields On/Off", 5),
+      at(renamed(hudElement("cb-hits"), `${side}-sh`), 0, 6, 6, 2),
     ]],
     ["ship", "Ship", [
       el("cr-hull", 0, 0, 4, 3),
@@ -328,7 +341,7 @@ function mfdLayout(side) {
   return {
     name: side === "left" ? "Left MFD" : "Right MFD",
     notes: `Generated by tools/make-mfd-layouts.js from the HUD layout; edit that script, not this file. One tablet for the ${side} MFD (MFD ${n}): ` +
-      "the left half is that screen in five pages; its bottom arrows page the tablet and the game together. The right half is seven panels of the HUD's buttons.",
+      "the left half is that screen in five pages; its bottom arrows page the tablet and the game together. The right half is eight panels of the HUD's buttons.",
     grid,
     chrome: hud.chrome,
     panels,

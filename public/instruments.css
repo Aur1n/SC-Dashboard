@@ -1,0 +1,31 @@
+/* Flight instruments (instruments.js): the colors, type, line ends and glow come from the
+   theme's tokens and the maker's cluster look, like the clusters. */
+.cl-inst { --c: var(--accent); touch-action: auto; container-type: size; }
+.in-art text { stroke: none; fill: var(--ink); font-family: var(--font-display); font-weight: 600; font-variant-numeric: tabular-nums; }
+.in-art .in-cap { fill: var(--ink-dim); font-family: var(--font-body); font-size: 11px; }
+.in-art .in-mode { fill: var(--amber); font-size: 13px; letter-spacing: .16em; }
+.in-art .in-mode.spooling { opacity: .55; }
+.in-art .in-tick { stroke: color-mix(in srgb, var(--c) 45%, var(--hud-line)); stroke-width: 1; }
+.in-art .in-frame { stroke: var(--line-hi); stroke-width: 1; stroke-linecap: butt; }
+.in-art .in-box { fill: color-mix(in srgb, var(--c) 14%, var(--bg)); stroke: color-mix(in srgb, var(--c) 70%, transparent); stroke-width: 1; }
+.in-art .in-seg { stroke: color-mix(in srgb, var(--c) 20%, transparent); stroke-width: calc(5px + var(--cl-seg) * .6px); stroke-linecap: butt; }
+.in-art .in-seg.on { stroke: var(--c); }
+.in-art .in-chip { fill: color-mix(in srgb, var(--c) 20%, transparent); }
+.in-art .in-chip.on { fill: var(--c); }
+.in-art .in-track { stroke: color-mix(in srgb, var(--c) 20%, transparent); stroke-width: 4; stroke-linecap: butt; }
+.in-art .in-gbar { stroke: var(--c); stroke-width: 4; stroke-linecap: butt; }
+.in-art .in-peak { stroke: var(--amber); stroke-width: 2; stroke-linecap: butt; }
+.in-art .in-vsi { fill: var(--c); }
+.in-bar[data-level="warn"] { --c: var(--amber); } .in-bar[data-level="low"] { --c: var(--red); }
+.in-art .in-bar[data-level="warn"] .in-num, .in-art .in-bar[data-level="low"] .in-num { fill: var(--c); }
+.cl-inst.off .in-art .in-peak, .cl-inst.off .in-art .in-vsi { opacity: 0; }
+/* Where you are (left) and whose law holds (right), either side of the heading tape. */
+.in-place { display: flex; flex-direction: column; gap: .15em; line-height: 1.15; pointer-events: none; }
+.in-right { text-align: right; }
+.in-place b, .in-place span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.in-place b { color: var(--ink); font: 600 1.1em/1.15 var(--font-body); }
+.in-place span { color: var(--ink-dim); font: 500 .88em/1.2 var(--font-body); }
+.in-right span { color: var(--green); }
+.in-place.jump b { color: var(--c); }
+html[data-contrast] .in-art .in-box { fill: #000; stroke: #fff; }
+html[data-contrast] .in-art .in-cap, html[data-contrast] .in-place span { fill: #fff; color: #fff; }

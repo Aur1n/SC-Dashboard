@@ -393,15 +393,18 @@ static class Lang
         { "Picked {0}. Click Save to use it.", new[] { "Elegiste {0}. Pulsa Guardar para usarla.", "Dossier choisi : {0}. Cliquez sur Enregistrer pour l'utiliser.", "{0} gewählt. Klicke auf Speichern, um ihn zu nutzen." } },
         { "Back to automatic. Click Save to use it.", new[] { "De vuelta a automático. Pulsa Guardar para usarlo.", "Retour en automatique. Cliquez sur Enregistrer pour l'appliquer.", "Wieder automatisch. Klicke auf Speichern, um es zu nutzen." } },
         { "Keybinds, the keybind profile and battle alerts use this copy of the game.", new[] { "Las teclas, el perfil de teclas y las alertas de combate usan esta copia del juego.", "Les touches, le profil de touches et les alertes de combat utilisent cette copie du jeu.", "Tastenbelegung, Tastenprofil und Kampfmeldungen nutzen diese Kopie des Spiels." } },
-        { "Game telemetry (read only)", new[] { "Telemetría del juego (solo lectura)", "Télémétrie du jeu (lecture seule)", "Spieltelemetrie (nur lesen)" } },
-        { "Reads Star Citizen's own telemetry on this PC, so the tablet's lights show what the game says. Unofficial and read only: SC-Dashboard sends the game nothing through it.", new[] { "Lee la telemetría propia de Star Citizen en este PC, para que las luces de la tablet muestren lo que dice el juego. No oficial y de solo lectura: SC-Dashboard no le envía nada al juego por ahí.", "Lit la télémétrie de Star Citizen sur ce PC, pour que les voyants de la tablette montrent ce que dit le jeu. Non officiel et en lecture seule : SC-Dashboard n'envoie rien au jeu par ce biais.", "Liest die eigene Telemetrie von Star Citizen auf diesem PC, damit die Lichter des Tablets zeigen, was das Spiel sagt. Inoffiziell und nur lesend: SC-Dashboard schickt dem Spiel darüber nichts." } },
-        { "Off. Turn it on, then restart the RSI Launcher and the game.", new[] { "Desactivada. Actívala y reinicia el RSI Launcher y el juego.", "Désactivée. Activez-la, puis redémarrez le RSI Launcher et le jeu.", "Aus. Schalte sie ein und starte dann den RSI Launcher und das Spiel neu." } },
-        { "On. If the lights don't follow the game yet, quit the RSI Launcher and the game and start them again.", new[] { "Activada. Si las luces aún no siguen al juego, cierra el RSI Launcher y el juego y vuelve a abrirlos.", "Activée. Si les voyants ne suivent pas encore le jeu, quittez le RSI Launcher et le jeu, puis relancez-les.", "An. Wenn die Lichter dem Spiel noch nicht folgen, beende den RSI Launcher und das Spiel und starte sie neu." } },
+        { "Game telemetry passphrase", new[] { "Contraseña de la telemetría del juego", "Phrase secrète de la télémétrie du jeu", "Passphrase der Spieltelemetrie" } },
+        { "With it SC-Dashboard reads the game's state on this PC, so the tablet's lights show what the game says. Read only. It's kept encrypted for your Windows account and never shown or logged.", new[] { "Con ella SC-Dashboard lee el estado del juego en este PC, para que las luces de la tablet muestren lo que dice el juego. Solo lectura. Se guarda cifrada para tu cuenta de Windows y nunca se muestra ni se registra.", "Grâce à elle, SC-Dashboard lit l'état du jeu sur ce PC, pour que les voyants de la tablette montrent ce que dit le jeu. Lecture seule. Elle est conservée chiffrée pour votre compte Windows et n'est jamais affichée ni journalisée.", "Damit liest SC-Dashboard den Zustand des Spiels auf diesem PC, damit die Lichter des Tablets zeigen, was das Spiel sagt. Nur lesend. Sie wird verschlüsselt für dein Windows-Konto gespeichert und nie angezeigt oder protokolliert." } },
+        { "Remove", new[] { "Quitar", "Supprimer", "Entfernen" } },
+        { "None saved. In the game, under Options > Comms, FOIP, VR & Head Tracking, turn on Game Telemetry, click Game Telemetry Passphrase to copy it, and paste it here.", new[] { "Ninguna guardada. En el juego, en Options > Comms, FOIP, VR & Head Tracking, activa Game Telemetry, pulsa Game Telemetry Passphrase para copiarla y pégala aquí.", "Aucune enregistrée. Dans le jeu, sous Options > Comms, FOIP, VR & Head Tracking, activez Game Telemetry, cliquez sur Game Telemetry Passphrase pour la copier, puis collez-la ici.", "Keine gespeichert. Schalte im Spiel unter Options > Comms, FOIP, VR & Head Tracking Game Telemetry ein, klicke auf Game Telemetry Passphrase, um sie zu kopieren, und füge sie hier ein." } },
+        { "Saved. It's used as soon as the game runs with Game Telemetry on.", new[] { "Guardada. Se usa en cuanto el juego funcione con Game Telemetry activado.", "Enregistrée. Elle sert dès que le jeu tourne avec Game Telemetry activé.", "Gespeichert. Sie wird genutzt, sobald das Spiel mit eingeschaltetem Game Telemetry läuft." } },
+        { "The game didn't accept the saved passphrase. Copy it from the game again and paste it here.", new[] { "El juego no aceptó la contraseña guardada. Cópiala otra vez del juego y pégala aquí.", "Le jeu n'a pas accepté la phrase secrète enregistrée. Copiez-la à nouveau depuis le jeu et collez-la ici.", "Das Spiel hat die gespeicherte Passphrase nicht angenommen. Kopiere sie erneut aus dem Spiel und füge sie hier ein." } },
+        { "Click Save to use it.", new[] { "Pulsa Guardar para usarla.", "Cliquez sur Enregistrer pour l'utiliser.", "Klicke auf Speichern, um sie zu nutzen." } },
+        { "Click Save to remove it.", new[] { "Pulsa Guardar para quitarla.", "Cliquez sur Enregistrer pour la supprimer.", "Klicke auf Speichern, um sie zu entfernen." } },
+        { "That isn't a passphrase from the game: it has up to 128 plain letters, numbers and signs.", new[] { "Eso no es una contraseña del juego: tiene hasta 128 letras, números y signos sencillos.", "Ce n'est pas une phrase secrète du jeu : elle compte jusqu'à 128 lettres, chiffres et signes simples.", "Das ist keine Passphrase aus dem Spiel: Sie hat bis zu 128 einfache Buchstaben, Ziffern und Zeichen." } },
+        { "Couldn't save the telemetry passphrase:\n\n{0}", new[] { "No se pudo guardar la contraseña de la telemetría:\n\n{0}", "Impossible d'enregistrer la phrase secrète de la télémétrie :\n\n{0}", "Die Passphrase der Telemetrie ließ sich nicht speichern:\n\n{0}" } },
         { "Live: reading {0}.", new[] { "Activa: leyendo {0}.", "Active : lecture de {0}.", "Aktiv: liest {0}." } },
         { "Live: reading the game (not in a ship).", new[] { "Activa: leyendo el juego (sin nave).", "Active : lecture du jeu (hors vaisseau).", "Aktiv: liest das Spiel (in keinem Schiff)." } },
-        { "Click Save, then quit the RSI Launcher and the game completely and start them again.", new[] { "Pulsa Guardar y luego cierra del todo el RSI Launcher y el juego y vuelve a abrirlos.", "Cliquez sur Enregistrer, puis quittez complètement le RSI Launcher et le jeu et relancez-les.", "Klicke auf Speichern, beende dann den RSI Launcher und das Spiel ganz und starte sie neu." } },
-        { "Click Save. The game stops sharing its state from its next start.", new[] { "Pulsa Guardar. El juego deja de compartir su estado desde su próximo inicio.", "Cliquez sur Enregistrer. Le jeu cessera de partager son état à son prochain démarrage.", "Klicke auf Speichern. Das Spiel teilt seinen Zustand ab dem nächsten Start nicht mehr." } },
-        { "Couldn't change the Windows setting for the game's telemetry:\n\n{0}", new[] { "No se pudo cambiar el ajuste de Windows para la telemetría del juego:\n\n{0}", "Impossible de modifier le réglage Windows de la télémétrie du jeu :\n\n{0}", "Die Windows-Einstellung für die Spieltelemetrie ließ sich nicht ändern:\n\n{0}" } },
         { "Install keybind profile...", new[] { "Instalar perfil de teclas...", "Installer le profil de touches...", "Tastenprofil installieren..." } },
         { "Language", new[] { "Idioma", "Langue", "Sprache" } },
         { "Automatic", new[] { "Automático", "Automatique", "Automatisch" } },
@@ -618,15 +621,18 @@ static class Lang
         { "Picked {0}. Click Save to use it.", "Kiválasztva: {0}. A használatához kattints a Mentés gombra." },
         { "Back to automatic. Click Save to use it.", "Vissza automatikusra. A használatához kattints a Mentés gombra." },
         { "Keybinds, the keybind profile and battle alerts use this copy of the game.", "A billentyűkiosztás, a kiosztási profil és a harci riasztások a játék ezen példányát használják." },
-        { "Game telemetry (read only)", "Játéktelemetria (csak olvasás)" },
-        { "Reads Star Citizen's own telemetry on this PC, so the tablet's lights show what the game says. Unofficial and read only: SC-Dashboard sends the game nothing through it.", "A Star Citizen saját telemetriáját olvassa ezen a PC-n, így a tablet lámpái azt mutatják, amit a játék mond. Nem hivatalos, és csak olvas: az SC-Dashboard ezen át semmit nem küld a játéknak." },
-        { "Off. Turn it on, then restart the RSI Launcher and the game.", "Ki. Kapcsold be, utána indítsd újra az RSI Launchert és a játékot." },
-        { "On. If the lights don't follow the game yet, quit the RSI Launcher and the game and start them again.", "Be. Ha a lámpák még nem követik a játékot, lépj ki az RSI Launcherből és a játékból, és indítsd újra őket." },
+        { "Game telemetry passphrase", "Játéktelemetria jelszava" },
+        { "With it SC-Dashboard reads the game's state on this PC, so the tablet's lights show what the game says. Read only. It's kept encrypted for your Windows account and never shown or logged.", "Ezzel olvassa az SC-Dashboard a játék állapotát ezen a PC-n, így a tablet lámpái azt mutatják, amit a játék mond. Csak olvas. Titkosítva, a Windows-fiókodhoz kötve tárolja, soha nem mutatja meg és nem naplózza." },
+        { "Remove", "Törlés" },
+        { "None saved. In the game, under Options > Comms, FOIP, VR & Head Tracking, turn on Game Telemetry, click Game Telemetry Passphrase to copy it, and paste it here.", "Nincs mentve. A játékban az Options > Comms, FOIP, VR & Head Tracking alatt kapcsold be a Game Telemetry-t, a Game Telemetry Passphrase gombbal másold ki, és illeszd be ide." },
+        { "Saved. It's used as soon as the game runs with Game Telemetry on.", "Mentve. Akkor lép életbe, amikor a játék bekapcsolt Game Telemetry mellett fut." },
+        { "The game didn't accept the saved passphrase. Copy it from the game again and paste it here.", "A játék nem fogadta el a mentett jelszót. Másold ki újra a játékból, és illeszd be ide." },
+        { "Click Save to use it.", "A használatához kattints a Mentés gombra." },
+        { "Click Save to remove it.", "A törléséhez kattints a Mentés gombra." },
+        { "That isn't a passphrase from the game: it has up to 128 plain letters, numbers and signs.", "Ez nem a játék jelszava: az legfeljebb 128 ékezet nélküli betűből, számból és jelből áll." },
+        { "Couldn't save the telemetry passphrase:\n\n{0}", "Nem sikerült menteni a telemetria jelszavát:\n\n{0}" },
         { "Live: reading {0}.", "Él: {0} olvasása." },
         { "Live: reading the game (not in a ship).", "Él: a játékot olvassa (nem ülsz hajóban)." },
-        { "Click Save, then quit the RSI Launcher and the game completely and start them again.", "Kattints a Mentés gombra, utána lépj ki teljesen az RSI Launcherből és a játékból, és indítsd újra őket." },
-        { "Click Save. The game stops sharing its state from its next start.", "Kattints a Mentés gombra. A játék a következő indításától nem osztja meg az állapotát." },
-        { "Couldn't change the Windows setting for the game's telemetry:\n\n{0}", "Nem sikerült módosítani a játék telemetriájának Windows-beállítását:\n\n{0}" },
     };
 }
 
@@ -1595,6 +1601,7 @@ class DeckWindow : Form
     Dictionary<string, object> readyGame; // the copy of the game in use, from "ready" (gameInUse in server.js)
     bool telemetryLive;        // the server reads the game's telemetry ("telemetry" events, telemetry.js)
     string telemetryShip = ""; // the ship it reads, "" when not in one
+    string telemetryProblem = ""; // why the game's telemetry isn't read: "missing", "wrong" or "unset" (passphrase), else ""
     readonly RichTextBox log = new RichTextBox();
     readonly NotifyIcon tray = new NotifyIcon();
     readonly System.Windows.Forms.Timer copiedTimer = new System.Windows.Forms.Timer();
@@ -2087,6 +2094,16 @@ class DeckWindow : Form
         server = proc;
         proc.BeginOutputReadLine();
         proc.BeginErrorReadLine();
+        telemetryLive = false;
+        telemetryProblem = "";
+        string passphrase = TelemetryPassphrase.Load();
+        if (passphrase != "") SendPassphrase(passphrase);
+    }
+
+    // On stdin rather than the command line, which other programs can read.
+    void SendPassphrase(string passphrase)
+    {
+        SendToServer("telemetry-passphrase " + passphrase);
     }
 
     void OnUi(MethodInvoker action)
@@ -2210,6 +2227,7 @@ class DeckWindow : Form
             case "telemetry":
                 telemetryLive = Bool(ev, "live");
                 telemetryShip = Str(ev, "ship");
+                telemetryProblem = Str(ev, "problem");
                 break;
             case "voice-commands":
                 voiceCommands.Clear();
@@ -2678,10 +2696,11 @@ class DeckWindow : Form
         bool running = serverReady && server != null && !server.HasExited;
         using (var dialog = new SettingsWindow(current ?? new Dictionary<string, object>(), serverArgs.Contains("--port"), Icon,
             Path.Combine(appDir, "keybinds", "SC-Dashboard-StarCitizen.xml"), publicNetwork, running ? readyGame : null,
-            running && telemetryLive, telemetryShip))
+            running && telemetryLive, telemetryShip, running ? telemetryProblem : ""))
         {
             var result = dialog.ShowDialog(this);
             if (result == DialogResult.OK && dialog.LanguageChanged) ApplyLanguage();
+            if (result == DialogResult.OK && dialog.Passphrase != null) SendPassphrase(dialog.Passphrase);
             if (result != DialogResult.OK || dialog.Changes.Count == 0) return;
             if (serverReady && server != null && !server.HasExited)
             {
@@ -3211,6 +3230,37 @@ class KeybindProfileWindow : HudDialog
 
 // Settings that would otherwise mean editing config.json. Only what changed ends up in
 // Changes, as setting name -> text value (see SETTINGS in server.js).
+// The passphrase of the game's telemetry (telemetry.js): a secret, so it's kept apart from
+// config.json, encrypted by Windows for this user (DPAPI), and never shown again.
+static class TelemetryPassphrase
+{
+    static string FilePath
+    {
+        get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SC-Dashboard", "telemetry.dat"); }
+    }
+
+    // "" when none is saved, or when it can't be read (another user's or PC's file).
+    public static string Load()
+    {
+        try { return Encoding.UTF8.GetString(ProtectedData.Unprotect(File.ReadAllBytes(FilePath), null, DataProtectionScope.CurrentUser)); }
+        catch (Exception) { return ""; }
+    }
+
+    // "" removes it. Throws when the file can't be written.
+    public static void Save(string passphrase)
+    {
+        if (passphrase == "") { File.Delete(FilePath); return; }
+        Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
+        File.WriteAllBytes(FilePath, ProtectedData.Protect(Encoding.UTF8.GetBytes(passphrase), null, DataProtectionScope.CurrentUser));
+    }
+
+    // What the game allows: up to 128 printable ASCII characters, no space at either end.
+    public static bool IsValid(string text)
+    {
+        return System.Text.RegularExpressions.Regex.IsMatch(text, @"\A[!-~]([ -~]{0,126}[!-~])?\z");
+    }
+}
+
 class SettingsWindow : HudDialog
 {
     public readonly List<KeyValuePair<string, string>> Changes = new List<KeyValuePair<string, string>>();
@@ -3271,12 +3321,12 @@ class SettingsWindow : HudDialog
         if (list.Count > 12) { MessageBox.Show(this, Lang.T("Up to 12 links, please."), "SC-Dashboard", MessageBoxButtons.OK, MessageBoxIcon.Warning); return null; }
         return new JavaScriptSerializer().Serialize(list);
     }
-    readonly HudView.Item pttSound, shortEmotes, pttButton, discoveryOn, telemetryOn;
-    Note telemetryNote;
-    bool telemetryWas;
-    // Star Citizen 4.x serves its local telemetry stream (telemetry.js reads it) only when this
-    // Windows variable is "true" for the user when the RSI Launcher starts.
-    const string TelemetryVariable = "GRPC_CLIENT_SERVER_ENABLED";
+    readonly HudView.Item pttSound, shortEmotes, pttButton, discoveryOn;
+    // The passphrase of the game's telemetry. The field starts empty also when one is saved;
+    // Passphrase is what Save stored, "" for none, null when nothing changed.
+    readonly TextBox telemetryPass = new TextBox();
+    bool removePass;
+    public string Passphrase;
     int pttKey;          // Windows virtual-key code, 0 = none
     string pttName = "";
     bool capturing;      // waiting for the player to press the push-to-talk key
@@ -3330,7 +3380,7 @@ class SettingsWindow : HudDialog
     // network on the right, and the buttons along the bottom. 16 pixels inside each panel,
     // 12 between them.
     public SettingsWindow(Dictionary<string, object> current, bool portFromCommandLine, Icon icon, string keybindProfile, string publicNetwork,
-        Dictionary<string, object> runningGame, bool telemetryLive, string telemetryShip)
+        Dictionary<string, object> runningGame, bool telemetryLive, string telemetryShip, string telemetryProblem)
         : base("SC-Dashboard settings", icon, 840, 896)
     {
         this.current = current;
@@ -3438,25 +3488,38 @@ class SettingsWindow : HudDialog
             ? Convert.ToString(((object[])folders)[0], CultureInfo.InvariantCulture).Trim() : "";
         gameFolder = savedFolder;
         resetFolder.Enabled = gameFolder != "";
-        // The game's telemetry: a Windows variable for this user, not a server setting, so it's
-        // set here when saving; the line beside it says whether the server reads the game now.
-        telemetryWas = TelemetryIsOn();
-        telemetryOn = Switch("Game telemetry (read only)", telemetryWas, 32, 772, 420);
-        telemetryOn.Tip = "Reads Star Citizen's own telemetry on this PC, so the tablet's lights show what the game says. Unofficial and read only: SC-Dashboard sends the game nothing through it.";
-        telemetryNote = Hint("", 464, 764, 344, 64);
-        string liveText = telemetryLive ? (telemetryShip != "" ? Lang.F("Live: reading {0}.", telemetryShip) : Lang.T("Live: reading the game (not in a ship).")) : null;
+        // The game's telemetry: its passphrase, and beside it whether the server reads the game now.
+        bool passSaved = TelemetryPassphrase.Load() != "";
+        Caption("Game telemetry passphrase", 32, 768);
+        Field(telemetryPass, 32, 788, 280, 32);
+        telemetryPass.UseSystemPasswordChar = true;
+        telemetryPass.MaxLength = 200; // the game's are up to 128; a longer paste gets a message, not a cut
+        telemetryPass.AccessibleName = Lang.T("Game telemetry passphrase");
+        HudView.Item removeButton = null;
+        var telemetryNote = Hint("", 464, 760, 344, 72);
         MethodInvoker showTelemetry = delegate
         {
-            telemetryNote.Mark = Color.Empty;
             telemetryNote.Color = Hud.Dim;
-            if (telemetryOn.On != telemetryWas)
-                telemetryNote.Text = Lang.T(telemetryOn.On ? "Click Save, then quit the RSI Launcher and the game completely and start them again." : "Click Save. The game stops sharing its state from its next start.");
-            else if (!telemetryOn.On) telemetryNote.Text = Lang.T("Off. Turn it on, then restart the RSI Launcher and the game.");
-            else if (liveText != null) { telemetryNote.Text = liveText; telemetryNote.Color = Hud.Good; }
-            else telemetryNote.Text = Lang.T("On. If the lights don't follow the game yet, quit the RSI Launcher and the game and start them again.");
+            if (telemetryPass.Text.Trim() != "") telemetryNote.Text = Lang.T("Click Save to use it.");
+            else if (removePass) telemetryNote.Text = Lang.T("Click Save to remove it.");
+            else if (telemetryLive)
+            {
+                telemetryNote.Text = telemetryShip != "" ? Lang.F("Live: reading {0}.", telemetryShip) : Lang.T("Live: reading the game (not in a ship).");
+                telemetryNote.Color = Hud.Good;
+            }
+            else if (passSaved && telemetryProblem == "wrong")
+            {
+                telemetryNote.Text = Lang.T("The game didn't accept the saved passphrase. Copy it from the game again and paste it here.");
+                telemetryNote.Color = Hud.Warn;
+            }
+            else telemetryNote.Text = Lang.T(passSaved ? "Saved. It's used as soon as the game runs with Game Telemetry on."
+                : "None saved. In the game, under Options > Comms, FOIP, VR & Head Tracking, turn on Game Telemetry, click Game Telemetry Passphrase to copy it, and paste it here.");
+            removeButton.Enabled = passSaved && !removePass;
             Redraw();
         };
-        telemetryOn.Click = showTelemetry;
+        removeButton = Button("Remove", 324, 788, 112, delegate { removePass = true; telemetryPass.Text = ""; showTelemetry(); });
+        removeButton.Tip = "With it SC-Dashboard reads the game's state on this PC, so the tablet's lights show what the game says. Read only. It's kept encrypted for your Windows account and never shown or logged.";
+        telemetryPass.TextChanged += delegate { showTelemetry(); };
         showTelemetry();
         if (runningGame != null) ShowGame(runningGame);
         else
@@ -3488,27 +3551,25 @@ class SettingsWindow : HudDialog
 
     // ---------- the game's telemetry ----------
 
-    static bool TelemetryIsOn()
+    // Stores a pasted passphrase, or removes the saved one; false (with a message) if it can't.
+    bool SavePassphrase()
     {
-        try { return string.Equals(Environment.GetEnvironmentVariable(TelemetryVariable, EnvironmentVariableTarget.User), "true", StringComparison.OrdinalIgnoreCase); }
-        catch (Exception) { return false; }
-    }
-
-    // Sets or removes the variable for this user; Windows tells running programs, and the RSI
-    // Launcher started after this passes it on to the game.
-    bool SaveTelemetry()
-    {
-        if (telemetryOn.On == telemetryWas) return true;
-        try
+        string pasted = telemetryPass.Text.Trim();
+        if (pasted == "" && !removePass) return true;
+        if (pasted != "" && !TelemetryPassphrase.IsValid(pasted))
         {
-            Environment.SetEnvironmentVariable(TelemetryVariable, telemetryOn.On ? "true" : null, EnvironmentVariableTarget.User);
-            return true;
-        }
-        catch (Exception e)
-        {
-            MessageBox.Show(this, Lang.F("Couldn't change the Windows setting for the game's telemetry:\n\n{0}", e.Message), "SC-Dashboard", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(this, Lang.T("That isn't a passphrase from the game: it has up to 128 plain letters, numbers and signs."), "SC-Dashboard", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            telemetryPass.Focus();
             return false;
         }
+        try { TelemetryPassphrase.Save(pasted); }
+        catch (Exception e)
+        {
+            MessageBox.Show(this, Lang.F("Couldn't save the telemetry passphrase:\n\n{0}", e.Message), "SC-Dashboard", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
+        }
+        Passphrase = pasted;
+        return true;
     }
 
     // ---------- Star Citizen folder ----------
@@ -3641,7 +3702,7 @@ class SettingsWindow : HudDialog
             if (json == null) { Changes.Clear(); NeedsRestart = false; links.Focus(); return; }
             Change("links", "", json, false);
         }
-        if (!SaveTelemetry()) { Changes.Clear(); NeedsRestart = false; return; }
+        if (!SavePassphrase()) { Changes.Clear(); NeedsRestart = false; return; }
         string chosen = Lang.Choices[Math.Max(0, windowLanguage.SelectedIndex)][0];
         if (chosen != Lang.Saved)
         {

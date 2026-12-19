@@ -19,6 +19,8 @@
   "use strict";
   const DW = (typeof window !== "undefined" && window.DeckWidgets) || null;
   if (!DW) return;
+  // What instruments.js draws with, so its arcs follow each maker like the clusters'.
+  DW.kit = { clamp: (...a) => clamp(...a), f1: (n) => f1(n), looks, arcPath, segments };
 
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const rad = (d) => (d * Math.PI) / 180;
@@ -201,7 +203,7 @@
   // ---------- shields ----------
 
   // Top-down ship ringed by four arcs (front, right, back, left), a side view with the top
-  // and bottom arcs, and an outer ring that is the power switch. Slide a finger toward a
+  // and bottom arcs (only where the element has a top or bottom face), and an outer ring that is the power switch. Slide a finger toward a
   // face to shift strength there, one tap of that face per step; tap a face for one; tap
   // the ship to reset; tap the ring for power. Each face shows its taps since the reset.
   const FACES = [["front", -90], ["right", 0], ["back", 90], ["left", 180]];
@@ -215,9 +217,10 @@
     const root = ctx.make("div", "cl-cluster cl-shields");
     const g = small ? 6 : 10;
     // The side view sits beside the main ring on a wide box, under it on a tall one.
-    const wide = W >= H;
+    // Without top and bottom faces the ring has the whole box.
+    const wide = W >= H, hasSide = Boolean(faces.top || faces.bottom);
     const sideW = wide ? clamp(W * 0.22, 52, 120) : W, sideH = wide ? H : clamp(H * 0.22, 48, 100);
-    const mw = wide ? W - sideW - g : W, mh = wide ? H : H - sideH - g;
+    const mw = wide && hasSide ? W - sideW - g : W, mh = wide || !hasSide ? H : H - sideH - g;
     const S = Math.max(40, Math.min(mw, mh));
     const cx = mw / 2, cy = mh / 2, R = S / 2 - 2;
     const band = clamp(S * 0.075, 12, 26);
@@ -246,8 +249,8 @@
       ${FACES.map(([f, mid]) => `<path class="cl-guide f-${f}" d="${arcPath(cx, cy, ra + (small ? 9 : 13), mid - 30, mid + 30, look.facet)}"/>${segments(cx, cy, ra, mid, 64, 5, look, `cl-seg f-${f}`)}`).join("")}
       <circle class="cl-hull-ring" cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(shipR)}"/>
       ${ship(SHIP_TOP, cx - shipR * 0.78, cy - shipR * 0.78, shipR * 1.56, shipR * 1.56, "cl-ship cl-ship-top")}
-      <g class="cl-side">${ship(SHIP_SIDE, sx, sy - sideShip.h * 0.18, sideShip.w, sideShip.h * 1.36)}${ship(SHIP_SIDE_FIN, sx, sy - sideShip.h * 0.18, sideShip.w, sideShip.h * 1.36)}
-      ${sideArc(true)}${sideArc(false)}</g>`);
+      ${!hasSide ? "" : `<g class="cl-side">${ship(SHIP_SIDE, sx, sy - sideShip.h * 0.18, sideShip.w, sideShip.h * 1.36)}${ship(SHIP_SIDE_FIN, sx, sy - sideShip.h * 0.18, sideShip.w, sideShip.h * 1.36)}
+      ${sideArc(true)}${sideArc(false)}</g>`}`);
 
     // The ship's own picture (holo.js), when there's one, fills the ring's inside in place of
     // the plain silhouette: its hologram seen from above, nose up, or its top-down outline where
@@ -281,9 +284,9 @@
       faceZones[f] = z;
     }
     const hull = put(zone(ctx, root, "cl-reset", "Reset shields", e.reset && e.reset.id, () => send(ctx, e.reset, hull)), cx - shipR, cy - shipR, shipR * 2, shipR * 2);
-    const topZ = put(zone(ctx, root, "cl-face f-top cl-side-zone", FACE_LABEL.top, faces.top && faces.top.id, () => send(ctx, faces.top, topZ)), gx, gy, sideW, sideH / 2);
-    const botZ = put(zone(ctx, root, "cl-face f-bottom cl-side-zone", FACE_LABEL.bottom, faces.bottom && faces.bottom.id, () => send(ctx, faces.bottom, botZ)), gx, gy + sideH / 2, sideW, sideH / 2);
-    faceZones.top = topZ; faceZones.bottom = botZ;
+    const topZ = !hasSide ? null : put(zone(ctx, root, "cl-face f-top cl-side-zone", FACE_LABEL.top, faces.top && faces.top.id, () => send(ctx, faces.top, topZ)), gx, gy, sideW, sideH / 2);
+    const botZ = !hasSide ? null : put(zone(ctx, root, "cl-face f-bottom cl-side-zone", FACE_LABEL.bottom, faces.bottom && faces.bottom.id, () => send(ctx, faces.bottom, botZ)), gx, gy + sideH / 2, sideW, sideH / 2);
+    if (hasSide) { faceZones.top = topZ; faceZones.bottom = botZ; }
 
     // While the game's telemetry sends shield levels (5.0), the segments show them, five per
     // face from empty to full; otherwise they count the taps sent to each face, as before.
@@ -350,7 +353,7 @@
     root.addEventListener("keydown", (ev) => {
       if (ev.target !== root || ev.repeat) return;
       const f = { ArrowUp: "front", ArrowDown: "back", ArrowLeft: "left", ArrowRight: "right", PageUp: "top", PageDown: "bottom" }[ev.key];
-      if (f) { ev.preventDefault(); send(ctx, faces[f], faceZones[f]); }
+      if (f && faceZones[f]) { ev.preventDefault(); send(ctx, faces[f], faceZones[f]); }
       else if (ev.key === "Enter") { ev.preventDefault(); send(ctx, e.reset, hull); }
       else if (ev.key === " ") { ev.preventDefault(); send(ctx, e.power, ring); }
     });

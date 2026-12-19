@@ -7,10 +7,42 @@ before tagging a release.
 
 ## Következő kiadás
 
-- **Felkészülés az 5.0-ra:** a szerver a 29420-as porton is keresi a játék
-  telemetriáját (az 5.0 PTU-útmutatók ezt állítják be a `user.cfg`-ben), és ha
-  a játék pajzsszintet küld (az 5.0 küld, a 4.10 nem), a pajzskör szegmensei a
-  négy oldal valódi töltöttségét mutatják. Adat nélkül minden marad a régi.
+- **Repülési műszerek a tableten.** Az MFD-tabletek Repülés paneljén a játék
+  telemetriájából látszik a sebesség, az irány, a magasság, a G-terhelés, az
+  utánégető, az üzemanyag, a hajótest, a helyszín és a fegyvermentes zóna,
+  kvantumugrás közben pedig a cél és a hátralévő idő.
+- A leszállás vezérlői saját **Leszállás** panelre kerültek, a Repülés mögé,
+  ugyanezekkel a műszerekkel felül.
+- **Hajó-hologram.** Az MFD-tabletek pajzsgyűrűjében felülnézetből látszik a hajó,
+  amiben ülsz, az új **Pajzsok** panelen pedig nagyban, ujjal forgatható 3D-ben,
+  a négy oldal töltöttségével és a gombjaikkal. A hajót a játék telemetriája
+  választja ki. A képek az adatmappa `ships` almappájából jönnek, a telepítő nem
+  tartalmazza őket; nélkülük a sima hajósziluett látszik.
+- Az MFD-tableteken nincs többé felső és alsó pajzsoldal, mert a játékban sincs.
+  A Power oldalon a CENTER gomb a játék alaphelyzetét küldi (F8).
+
+## 2.2.1-hu.24 (2026-12-19)
+
+- **A telemetria az 5.0-val is működik.** A játék az 5.0-tól jelszót kér hozzá.
+  Másold ki a játékból (Options > Comms, FOIP, VR & Head Tracking > Game Telemetry
+  Passphrase), és illeszd be az app Beállítások → Star Citizen részén. Az app a
+  Windows-fiókodhoz kötve titkosítja, csak a játéknak küldi el ezen a gépen, és
+  soha nem mutatja meg vagy naplózza. Kiírja, ha a jelszó hiányzik vagy hibás.
+- A pajzskör a négy oldal valódi töltöttségét mutatja. Az egy- és kétoldalas
+  pajzsú hajókon is mind a négy ív ki van töltve.
+- A hajó neve úgy jelenik meg, ahogy a játék írja, és kiszálláskor eltűnik.
+- A telepítő és az app régi telemetria-kapcsolója megszűnt: az 5.0-ban a
+  telemetriát a játék beállításaiban kell bekapcsolni.
+
+## 2.2.1-hu.23 (2026-12-19)
+
+- **Star Citizen 5.0: az ajtógombok újra működnek.** Az 5.0 az ajtók
+  nyitását, zárását, váltását, zárolását és feloldását másik parancscsoportba
+  tette, ezért a régi profil kötései nem éltek. A profil most az új csoportba
+  ír. **Telepítés után a profilt újra kell telepíteni és a játékban betölteni.**
+- A profil és az összefésülés az 5.0 gyári kiosztásához igazodik.
+- Fejlesztőknek: `tools/game-actions.js` a telepített játékból olvassa ki a
+  gyári kiosztást, és jelzi, ha egy patch érinti a gombjainkat.
 
 ## 2.2.1-hu.22 (2026-11-21)
 

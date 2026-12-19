@@ -27,6 +27,8 @@
   try { picked = localStorage.getItem(KEY) || ""; } catch { /* private mode: no memory */ }
 
   function load() {
+    // Not on a deck (the layout editor has no pairing helper): no ships, so no refused request.
+    if (!window.DeckPaired) { list = []; return Promise.resolve(); }
     if (!loading) {
       loading = fetch(paired("/ships.json"), { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : { ships: [] }))
@@ -230,7 +232,7 @@ void main(){ vec4 w = vec4(max(-vd.z, 0.0), max(vd.x, 0.0), max(vd.z, 0.0), max(
       }).catch(() => {});
     }
 
-    const START = { yaw: 2.35, pitch: 0.45, dist: 3.2 };
+    const START = { yaw: 2.35, pitch: 0.45, dist: 3.6 }; // far enough for the longest bubble (1.3) at any angle
     const cam = { ...START };
     if (interactive) {
       // One finger turns it; data-drag keeps the deck's one-finger page swipe off it.

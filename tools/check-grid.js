@@ -31,7 +31,7 @@ const fail = (msg) => problems.push(msg);
 // ---------- widgets ----------
 // Each widget script runs in a context with window = itself and no document, the way a
 // tool would load it; it registers with the same DeckWidgets.
-for (const file of ["dial.js", "holo.js", "clusters.js", "emotes.js", "battle.js"]) {
+for (const file of ["dial.js", "holo.js", "clusters.js", "instruments.js", "emotes.js", "battle.js"]) {
   const p = path.join(ROOT, "public", file);
   if (!fs.existsSync(p)) { notes.push(`public/${file} isn't there yet: its widgets fall back to plain buttons.`); continue; }
   const sandbox = { DeckGrid, DeckWidgets, console, setTimeout, clearTimeout, Math, JSON };

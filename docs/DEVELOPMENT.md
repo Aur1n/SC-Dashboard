@@ -103,7 +103,7 @@ node server.js --dry-run --port 8790 --game-log sample-Game.log
 ### Game telemetry
 
 `telemetry.js` reads the gRPC stream Star Citizen serves on 127.0.0.1 once
-`GRPC_CLIENT_SERVER_ENABLED=true` is set in Windows (port 2942, else 29420, the port 5.0 PTU guides set in `user.cfg`, else 50051;
+Game Telemetry is on in the game's options (port 2942, else 29420;
 `telemetryPorts` in `config.json`), calling
 `sc.game.telemetry.v1.GameTelemetryService/TelemetryStream` over Node's own
 `http2` and decoding only the fields it needs (the schema's source is in the
@@ -114,10 +114,26 @@ lights, light amplification, doors, door lock, NAV and Quantum mode, and `landed
 `setGroup()`, and presses leave those groups alone; anything else, and
 everything once the stream stops for 2 s, works from presses as before. Paired
 tablets get `{ t: "telemetry", live, ship, shields }` (not Stream Decks; `shields` is
-`{ level, faces: [front, back, left, right] }` from 0 to 1 in 5 % steps when the game sends
-them, 5.0 does and 4.10 doesn't, else `null`; the face order is a guess until a live test),
+`{ level, faces: [front, back, left, right] }` from 0 to 1 in 5 % steps, or `null` without
+shields; a bubble or a front and back shield is spread over the four),
 the shield clusters light their five segments per face from it, and the deck
 adds the ship's name to its status line. `"telemetry": false` turns it off.
+
+The flight instruments (`public/instruments.js`, widget type `instruments`) get their
+numbers apart: a deck with one on screen sends `{ t: "want", flight: true }`, and the
+server then sends it `{ t: "flight", live, flight, quantum, location }` when the numbers
+change, at most five times a second, until it sends `false`. `readFlight()` in
+`telemetry.js` names the fields; what the game leaves out is `null`.
+
+Since 5.0 each call needs `authorization: Bearer <passphrase>`. The passphrase is a
+secret: the app window keeps it in `%APPDATA%\SC-Dashboard\telemetry.dat`, encrypted
+with DPAPI for the Windows user, and hands it to the server on stdin
+(`telemetry-passphrase <text>`, nothing after it clears it); without the window the server
+takes `SC_TELEMETRY_PASSPHRASE`. Never put it in `config.json`, a command line, a log or a
+message to the tablets. The window hears `{ t: "telemetry", live, ship, problem }`, where
+`problem` is `missing`, `wrong` or `unset` while the game refuses the stream, else empty.
+A refused passphrase is tried again only every 30 s. Cloud Imperium's terms for the
+telemetry don't allow anything to act in the game in response to it: keep it to showing.
 
 To try it without the game, run the stand-in stream and point a dry run at it:
 
@@ -125,6 +141,9 @@ To try it without the game, run the stand-in stream and point a dry run at it:
 node tools/fake-telemetry.js --port 2943
 node server.js --dry-run --port 8790 --telemetry-port 2943
 ```
+
+`--passphrase test-pass` on the stand-in refuses readers without it (start the server with
+`SC_TELEMETRY_PASSPHRASE=test-pass`), and `--faces 1` or `2` sends the smaller shield layouts.
 
 ### The apps' discovery
 
@@ -155,7 +174,7 @@ layout from `layouts/`, and presses only play their animations. The website's
 | `gamelog.js` | follows Star Citizen's `Game.log` for battle alerts |
 | `telemetry.js` | reads Star Citizen's local telemetry stream for the lights and the ship's name |
 | `discovery.js` | the mDNS answers the SpoolUp apps find the PC by |
-| `public/` | the deck (`index.html`, `app.js`, `canvas.js`, `grid.js`, the widgets in `dial.js`, `clusters.js`, `emotes.js` and `battle.js`, `i18n.js`, themes, icons, animations, `sound.js`), the layout editor (`editor.*`) and the showcase |
+| `public/` | the deck (`index.html`, `app.js`, `canvas.js`, `grid.js`, the widgets in `dial.js`, `clusters.js`, `instruments.js`, `emotes.js` and `battle.js`, `i18n.js`, themes, icons, animations, `sound.js`), the layout editor (`editor.*`) and the showcase |
 | `layouts/` | built-in layouts; `hud.json` is the source, `hud-phone.json` and the starter layouts are generated, `hud-classic*.json` keep the 2.0 HUD as it was |
 | `keybinds/` | the SC-Dashboard Keyboard profile for Star Citizen (generated) |
 | `data/` | Star Citizen 4.10's actions and default keys (`sc-actions-4.10.json`) and which action maps are active together (`sc-contexts.json`), for the profile check and the merged profile |

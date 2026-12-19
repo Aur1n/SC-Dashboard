@@ -389,7 +389,7 @@ function mergeAddToMap(body, map, rows) {
 }
 
 // Builds the merged profile. current: the player's actionmaps.xml; spoolup: SC-Dashboard's plain
-// profile; game: data/sc-actions-4.10.json's actions; contexts: data/sc-contexts.json's map.
+// profile; game: data/sc-actions-5.0.json's actions; contexts: data/sc-contexts.json's map.
 // Returns { xml, added: [{ action, keys, maps, moved }], kept } or null for a file that isn't
 // a profile. `moved` says the bind isn't SC-Dashboard's usual key.
 function mergeKeybindProfile(current, spoolup, game, contexts) {
@@ -505,7 +505,7 @@ if (mergeArg > -1) {
     process.exit(1);
   }
   const merged = mergeKeybindProfile(fs.readFileSync(source, "utf8"), readBundled("keybinds/SC-Dashboard-StarCitizen.xml").toString("utf8"),
-    JSON.parse(readBundled("data/sc-actions-4.10.json")).actions, JSON.parse(readBundled("data/sc-contexts.json")).contexts);
+    JSON.parse(readBundled("data/sc-actions-5.0.json")).actions, JSON.parse(readBundled("data/sc-contexts.json")).contexts);
   if (!merged) {
     console.error(`${source} isn't a Star Citizen keybind file.`);
     process.exit(1);
@@ -1696,6 +1696,7 @@ server.on("upgrade", (req, socket) => {
       }
       return;
     }
+    if (msg.t === "want") { client.wantsFlight = msg.flight === true && config.telemetry !== false; client.flightSent = ""; return; }
     if (msg.t === "open") { openLink(msg.index, client); return; }
     // A Stream Deck scene key: tablets that follow scenes page their HUD halves to its
     // panels. Only a scene name and panel ids pass through; a tablet skips panels its
@@ -1815,26 +1816,34 @@ if (config.gameLog !== false) battle.start();
 
 // ---------- ship state from the game's telemetry ----------
 
-// telemetry.js reads the game's local telemetry stream, when the player turned it on in
-// Windows (GRPC_CLIENT_SERVER_ENABLED=true): the lights then show the game's power, flight
+// telemetry.js reads the game's local telemetry stream, when the player turned it on in the
+// game's options and saved its passphrase in the app window's settings: the lights then show the game's power, flight
 // assists, gear, doors and lights, and the decks show the ship's name. Without it, or when the
 // game isn't running, nothing changes. "telemetry": false in config.json turns it off,
 // "telemetryPorts" picks the ports; --telemetry-port <n> reads that port instead (a test
 // stream from tools/fake-telemetry.js next to a dry run).
+//
+// The passphrase is a secret, so it never goes into config.json, a command line or the log: the
+// app window keeps it encrypted and hands it over on stdin ("telemetry-passphrase <text>").
+// Without the window it comes from SC_TELEMETRY_PASSPHRASE, which is cleared here so the
+// programs the server starts don't inherit it.
+const envPassphrase = process.env.SC_TELEMETRY_PASSPHRASE || "";
+delete process.env.SC_TELEMETRY_PASSPHRASE;
 const telemetryPortArg = process.argv.indexOf("--telemetry-port");
 const telemetry = gameTelemetry.create({
   ports: telemetryPortArg > -1 ? [Number(process.argv[telemetryPortArg + 1]) || 2942]
-    : Array.isArray(config.telemetryPorts) && config.telemetryPorts.length ? config.telemetryPorts : [2942, 29420, 50051],
+    : Array.isArray(config.telemetryPorts) && config.telemetryPorts.length ? config.telemetryPorts : [2942, 29420],
+  passphrase: envPassphrase,
   onUpdate: followTelemetry,
   log: (text) => console.log(text),
 });
 let telemetryShown = "";
 function followTelemetry(st) {
   if (st.live && st.vehicle) for (const [group, on] of Object.entries(st.groups)) if (Boolean(buttonStates.get(group)) !== on) setGroup(group, on);
-  const shown = JSON.stringify({ live: st.live, ship: st.vehicle ? st.ship : "", shipClass: st.vehicle ? st.shipClass : "", shields: st.live && st.vehicle ? st.shields : null });
+  const shown = JSON.stringify({ live: st.live, ship: st.vehicle ? st.ship : "", shipClass: st.vehicle ? st.shipClass : "", shields: st.live && st.vehicle ? st.shields : null, problem: st.problem });
   if (shown === telemetryShown) return;
   telemetryShown = shown;
-  ui({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "" }); // the app window's settings
+  ui({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "", problem: st.problem }); // the app window's settings
   if (DRY_RUN) console.log(`Telemetry: ${st.live ? (st.vehicle ? st.ship : "live, no vehicle") : "not live"}`);
   for (const c of tablets) sendTelemetry(c);
 }
@@ -1847,6 +1856,16 @@ function sendTelemetry(client) {
     shields: st.live && st.vehicle ? st.shields : null });
 }
 if (config.telemetry !== false) telemetry.start();
+// The flight instruments' numbers (public/instruments.js): five times a second at most, when
+// they changed, and only to decks that have the instruments on screen ({ t: "want" }).
+const FLIGHT_MS = 200;
+setInterval(() => {
+  const readers = [...tablets].filter((c) => c.wantsFlight);
+  if (!readers.length) return;
+  const now = telemetry.flight();
+  const text = JSON.stringify({ t: "flight", live: Boolean(now), ...now });
+  for (const c of readers) if (c.flightSent !== text) { c.flightSent = text; c.send(JSON.parse(text)); }
+}, FLIGHT_MS).unref();
 
 // ---------- start ----------
 
@@ -2039,6 +2058,11 @@ if (UI) {
     pendingInput = lines.pop();
     for (const line of lines.map((l) => l.trim())) {
       if (line === "quit") { shutdown(); return; }
+      const pass = /^telemetry-passphrase(?: (.*))?$/.exec(line); // never logged; none clears it
+      if (pass) {
+        if (!telemetry.setPassphrase(pass[1] || "")) console.error("Telemetry: that passphrase can't be one of the game's.");
+        continue;
+      }
       const set = /^set (\w+) (.+)$/.exec(line);
       if (set) applySetting(set[1], set[2].trim());
     }

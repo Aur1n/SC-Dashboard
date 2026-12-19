@@ -162,6 +162,10 @@ words on a button with no icon.
   power gauge and Fracture/Extract switch; the salvage beams that widen and
   narrow) with their buttons around it.
 - **Switch banks:** rocker switches lit by their state.
+- **Flight instruments** (`public/instruments.js`): the game's own numbers, not steps
+  sent: a segmented speed arc under a heading tape, with slanted segment bars for boost,
+  fuel and hull that turn amber under 25% and red under 10%. No face, and no glow or
+  transitions: they redraw five times a second.
 
 Like the buttons, the art shows the steps SpoolUp sent, and its timers
 animate the picture. The emote board's tiles are

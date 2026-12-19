@@ -684,6 +684,7 @@
     online = { on, text };
     if (!on) rtt = null;
     if (!on && window.DeckBattle) window.DeckBattle.offline(); // battle alerts may be out of date
+    if (window.DeckFlight) { if (on) window.DeckFlight.online(send); else window.DeckFlight.offline(); }
     refreshStatus();
   }
   // While the PC reads the game's telemetry it adds the ship you sit in ("Connected · 8 ms ·
@@ -791,6 +792,7 @@
       else if (msg.t === "opened") toast(tr(msg.dryRun ? "{0}: test mode, not opened" : "Opened {0} on the PC", msg.name));
       // Battle alerts from Star Citizen's Game.log (battle.js); they press nothing.
       else if (msg.t === "battle") { if (window.DeckBattle) window.DeckBattle.update(msg); }
+      else if (msg.t === "flight") { if (window.DeckFlight) window.DeckFlight.update(msg); } // instruments.js
       else if (msg.t === "telemetry") {
         telemetry = { live: Boolean(msg.live), ship: String(msg.ship || "") };
         refreshStatus();

@@ -2,8 +2,11 @@
 // it serves the same gRPC call on 127.0.0.1 and sends a made-up ship whose power, flight
 // assists, gear, doors and lights change every few seconds. For development only.
 //
-//   node tools/fake-telemetry.js [--port 2943] [--ship "Anvil Arrow"]
+//   node tools/fake-telemetry.js [--port 2943] [--ship "Anvil Arrow"] [--faces 4] [--passphrase test-pass]
 //   node server.js --dry-run --port 8790 --telemetry-port 2943
+//
+// --faces 1 or 2 sends a bubble or a front and back shield. --passphrase refuses readers
+// without it, as the game does since 5.0; give a made-up one, never the game's own.
 //
 // Port 2943 by default, so it never stands in front of the real game's 2942.
 "use strict";
@@ -12,6 +15,8 @@ const http2 = require("http2");
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : fallback; };
 const PORT = Number(arg("--port", 2943));
 const SHIP = String(arg("--ship", "Anvil Arrow"));
+const FACES = Number(arg("--faces", 4));
+const PASSPHRASE = String(arg("--passphrase", ""));
 const FRAME_MS = 60;  // about the game's 17 frames a second
 const STEP_MS = 3000; // the made-up ship changes this often
 
@@ -32,6 +37,10 @@ function message(pairs) {
 }
 // Floats as 4-byte little-endian values, packed one after another.
 const f32s = (list) => { const b = Buffer.alloc(list.length * 4); list.forEach((v, i) => b.writeFloatLE(v, i * 4)); return b; };
+const f32 = (no, v) => Buffer.concat([tag(no, 5), f32s([v])]);
+const f64 = (no, v) => { const b = Buffer.alloc(8); b.writeDoubleLE(v); return Buffer.concat([tag(no, 1), b]); };
+const field = (no, body) => Buffer.concat([tag(no, 2), varint(body.length), body]); // a nested message
+const place = (name) => message([[1, name.replace(/ /g, "_")], [2, name]]);
 // Availability { enabled = 1, active = 2 }.
 const avail = (on) => message([[1, true], [2, on]]);
 
@@ -41,16 +50,26 @@ function frame(n) {
   const power = message([[1, !on(9)], [2, !on(9)], [3, on(2)], [4, !on(9)], [5, !on(9)], [8, !on(3)], [9, !on(3)]]);
   const state = message([[1, on(4)], [2, on(4) ? 3 : 1], [3, on(5) ? 3 : 1]]);
   const settings = message([[1, avail(!on(6))], [2, avail(true)], [4, avail(on(7))], [7, avail(false)], [8, avail(on(3, 0.5))], [19, on(8)]]);
-  const flight = message([[1, state], [2, settings]]);
+  // Instruments: climbing, turning and burning fuel; every third 12 s away from any planet.
+  const t = Date.now() / 1000, space = Math.floor(t / 12) % 3 === 2, nav = on(6, 0.5);
+  const height = 1300 + 900 * Math.sin(t / 9);
+  const instruments = Buffer.concat([
+    f32(1, (nav ? 800 : 170) * (1 + 0.4 * Math.sin(t / 5))), f32(2, 0.6 + 0.35 * Math.cos(t / 20)), f32(3, 0.2 + 0.18 * Math.sin(t / 11)),
+    field(4, Buffer.concat([f32(1, 1.2 + Math.abs(3 * Math.sin(t / 3))), f32(2, 6.4)])), field(5, f32(3, 0.5 + 0.5 * Math.cos(t / 6))),
+    ...(space ? [] : [f32(6, height + 765)]), f32(7, height), f32(8, 100 * Math.cos(t / 9)), f32(10, (t * 6) % 360)]);
+  const flight = message([[1, state], [2, settings], [3, instruments]]);
   const doors = message([[1, on(5) ? 1 : 2], [2, on(10) ? 2 : 1]]);
   // 4.10 sends no master mode; its QDRV annunciator is NOMINAL (1) in NAV / Quantum mode, else OFF (2).
   const annunciators = message([[1, 1], [6, on(6, 0.5) ? 1 : 2]]);
-  // Shields as 5.0 sends them (4.10 doesn't): a level and four faces, draining and recharging.
+  // Shields: a level and the faces (front, back, left, right), draining and recharging.
   const wave = (k) => 0.5 + 0.5 * Math.cos((Date.now() / 4000) + k);
-  const faces = [wave(0), wave(1.5), wave(3), wave(4.5)];
-  const shields = Buffer.concat([tag(1, 5), f32s([faces.reduce((a, b) => a + b) / 4]), tag(2, 2), varint(16), f32s(faces)]);
-  const vehicle = message([[1, `${SHIP.replace(/ /g, "_")}_942761479621`], [2, SHIP.replace(/ /g, "_")], [4, 1], [5, on(2, 0.5)], [6, doors], [7, annunciators], [8, flight], [9, power], [10, shields]]);
-  return message([[3, message([[2, vehicle]])]]);
+  const faces = [wave(0), wave(1.5), wave(3), wave(4.5)].slice(0, FACES);
+  const shields = Buffer.concat([tag(1, 5), f32s([faces.reduce((a, b) => a + b) / FACES]), tag(2, 2), varint(FACES * 4), f32s(faces)]);
+  const vehicle = message([[1, SHIP], [2, SHIP.replace(/ /g, "_")], [4, 1], [5, on(2, 0.5)], [6, doors], [7, annunciators], [8, flight], [9, power], [10, shields], [12, message([[1, nav ? 1 : 2], [2, true]])],
+    [13, nav ? Buffer.concat([message([[1, 4], [4, place("Baijini Point")]]), f32(5, 134 - (t % 120)), f64(6, 18.4e6 * (1 - (t % 120) / 134))]) : message([[1, 2]])]]);
+  const health = f32(11, 0.55 + 0.45 * Math.cos(t / 15));
+  const location = message([...["Stanton", "Hurston", "Lorville"].map((p) => [1, place(p)]), [2, place("Hurston Dynamics")], [3, on(2)]]);
+  return message([[3, message([[2, Buffer.concat([vehicle, health])]])], [6, message([[2, message([[6, location]])]])]]);
 }
 
 const server = http2.createServer();
@@ -62,6 +81,11 @@ server.on("stream", (stream, headers) => {
     stream.respond({ ":status": 200, "content-type": "application/grpc" }, { waitForTrailers: true });
     stream.on("wantTrailers", () => stream.sendTrailers({ "grpc-status": "12" }));
     stream.end();
+    return;
+  }
+  if (PASSPHRASE && headers.authorization !== `Bearer ${PASSPHRASE}`) {
+    console.log("Refused a reader: missing or wrong passphrase.");
+    stream.respond({ ":status": 200, "content-type": "application/grpc", "grpc-status": "16", "grpc-message": "Missing or wrong telemetry passphrase." }, { endStream: true });
     return;
   }
   stream.respond({ ":status": 200, "content-type": "application/grpc" });
