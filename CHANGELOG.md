@@ -5,7 +5,7 @@ section becomes the notes of its
 [GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
 before tagging a release.
 
-## Következő kiadás
+## 2.2.1-hu.25 (2026-12-19)
 
 - **Repülési műszerek a tableten.** Az MFD-tabletek Repülés paneljén a játék
   telemetriájából látszik a sebesség, az irány, a magasság, a G-terhelés, az
