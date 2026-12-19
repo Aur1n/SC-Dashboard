@@ -976,7 +976,12 @@
         const it = { ...e, x, y: iy, w, h: ih };
         if (e.type === "talk" && !label) delete it.label;
         const el = e.type === "button" ? R.button(it) : R[e.type](it);
-        if (flex(e)) el.classList.toggle("dot-only", w < 110);
+        if (flex(e)) {
+          el.classList.toggle("dot-only", w < 110);
+          // Where you are, from the game's telemetry: app.js fills it and fits it in the room
+          // between the status line and the first button that shows.
+          canvas.appendChild(make("div", "hud-where js-where", "<i></i><span class=\"w-at\"><b></b><small></small></span><span class=\"w-law\"><b></b><small></small></span>"));
+        }
         canvas.appendChild(el);
       };
       let x = mx;

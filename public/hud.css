@@ -598,3 +598,19 @@ html[data-keys][data-large] .hud-key { font-size: 10px; }
 .lbl-off .lvl-cap .hud-ico:not(:empty) + .t, .lbl-off .fd-head .hud-ico:not(:empty) + .t, .lbl-off .cl-word { display: none; }
 /* Where a layout has a widget this page does not know (canvas.js fallback). */
 .hud-unknown { position: absolute; display: grid; place-items: center; padding: 12px; box-sizing: border-box; text-align: center; color: var(--amber); border: 1px dashed color-mix(in srgb, var(--amber) 50%, transparent); font: 600 14px/1.3 var(--font-body); }
+/* The top bar's place (app.js showWhere): a slanted mark, the spot over the way to it, a
+   hairline, then the law over the armistice zone. Centered in the room the bar has left. */
+.hud-where { position: absolute; display: none; align-items: center; justify-content: center; gap: 12px; pointer-events: none; }
+.hud-where.show { display: flex; }
+.hud-where.tight { display: none; }
+.hud-where > i { flex: none; width: 4px; height: 26px; background: var(--accent); transform: skewX(-14deg); }
+.hud-where span { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.15; }
+.hud-where .w-at { flex: 0 1 auto; }
+.hud-where .w-law { flex: 0 2 auto; padding-left: 12px; border-left: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.hud-where.no-law .w-law { display: none; }
+.hud-where b, .hud-where small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-where b:empty, .hud-where small:empty { display: none; }
+.hud-where b { color: var(--ink); font: 600 16px/1.15 var(--font-body); letter-spacing: .02em; }
+.hud-where .w-law b { font-size: 13px; }
+.hud-where small { color: var(--ink-dim); font: 500 11px/1.2 var(--font-body); }
+.hud-where .w-law small { color: var(--green); font-weight: 600; }

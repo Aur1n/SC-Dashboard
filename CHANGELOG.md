@@ -5,6 +5,13 @@ section becomes the notes of its
 [GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
 before tagging a release.
 
+## Következő kiadás
+
+- **A helyszín a képernyő tetejére került.** A felső sávban látszik, hol vagy
+  (rendszer, bolygó, helyszín), kinek a joghatósága érvényes, és hogy fegyvermentes
+  zónában vagy-e, bármelyik panelt nézed. A műszerek sarkában kvantumugrás közben a cél és
+  a hátralévő idő látszik.
+
 ## 2.2.1-hu.26 (2026-12-19)
 
 - **Frissítés után a tablet mindig az új oldalt tölti be.** Eddig egy

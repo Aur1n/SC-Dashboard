@@ -113,7 +113,9 @@ coolers, gear, VTOL, decoupled, ESP, G-safety, speed limiter, proximity assist,
 lights, light amplification, doors, door lock, NAV and Quantum mode, and `landed`, which stays on for 3 s after the game's is_landed flickers off) are set from it with
 `setGroup()`, and presses leave those groups alone; anything else, and
 everything once the stream stops for 2 s, works from presses as before. Paired
-tablets get `{ t: "telemetry", live, ship, shields }` (not Stream Decks; `shields` is
+tablets get `{ t: "telemetry", live, ship, shields, location }` (not Stream Decks; `location` is
+`{ places, law, armistice }`, outermost place first, or `null`, drawn in the top bar by
+`showWhere()` in `app.js`; `shields` is
 `{ level, faces: [front, back, left, right] }` from 0 to 1 in 5 % steps, or `null` without
 shields; a bubble or a front and back shield is spread over the four),
 the shield clusters light their five segments per face from it, and the deck
@@ -121,7 +123,7 @@ adds the ship's name to its status line. `"telemetry": false` turns it off.
 
 The flight instruments (`public/instruments.js`, widget type `instruments`) get their
 numbers apart: a deck with one on screen sends `{ t: "want", flight: true }`, and the
-server then sends it `{ t: "flight", live, flight, quantum, location }` when the numbers
+server then sends it `{ t: "flight", live, flight, quantum }` when the numbers
 change, at most five times a second, until it sends `false`. `readFlight()` in
 `telemetry.js` names the fields; what the game leaves out is `null`.
 

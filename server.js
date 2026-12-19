@@ -1823,8 +1823,18 @@ function followTelemetry(st) {
 function sendTelemetry(client) {
   if (client.device === "streamdeck" || config.telemetry === false) return;
   const st = telemetry.status();
-  client.send({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "", shields: st.live && st.vehicle ? st.shields : null });
+  client.send({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "", shields: st.live && st.vehicle ? st.shields : null, location: st.live ? whereNow : null });
 }
+// Where the player is ({ places, law, armistice }), for the decks' top bar: on foot too, and
+// looked at once a second, since it changes rarely.
+let whereNow = null;
+setInterval(() => {
+  const now = tablets.size ? telemetry.flight() : null;
+  const next = now && now.location;
+  if (!tablets.size || JSON.stringify(next) === JSON.stringify(whereNow)) return;
+  whereNow = next;
+  for (const c of tablets) sendTelemetry(c);
+}, 1000).unref();
 if (config.telemetry !== false) telemetry.start();
 // The flight instruments' numbers (public/instruments.js): five times a second at most, when
 // they changed, and only to decks that have the instruments on screen ({ t: "want" }).
@@ -1833,7 +1843,7 @@ setInterval(() => {
   const readers = [...tablets].filter((c) => c.wantsFlight);
   if (!readers.length) return;
   const now = telemetry.flight();
-  const text = JSON.stringify({ t: "flight", live: Boolean(now), ...now });
+  const text = JSON.stringify({ t: "flight", live: Boolean(now), flight: now && now.flight, quantum: now && now.quantum });
   for (const c of readers) if (c.flightSent !== text) { c.flightSent = text; c.send(JSON.parse(text)); }
 }, FLIGHT_MS).unref();
 

@@ -485,8 +485,9 @@ sends the game no action through it, and when it's off or a patch changes it,
 the deck works as before.
 
 The MFD layouts' **Flight** and **Landing** panels also draw flight instruments from
-it: speed, heading, altitude, G-load, boost, fuel, hull, where you are, and in
-quantum travel the destination and time left. What your ship or place doesn't have
+it: speed, heading, altitude, G-load, boost, fuel, hull, and in quantum travel the
+destination and time left. The top bar of any grid layout shows where you are, whose
+law holds there and armistice zones, where it has the room. What your ship or place doesn't have
 reads as a dash. In your own layouts, add **Flight instruments** in the layout editor.
 
 Since Star Citizen 5.0 the game asks for a passphrase. To set it up, once:

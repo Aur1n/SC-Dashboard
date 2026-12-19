@@ -1,6 +1,5 @@
 // Flight instruments from the game's telemetry: the `instruments` widget (speed arc, heading
-// tape, altitude, G, boost, fuel, hull, and where you are or, in quantum travel, where you're
-// going). They only show: nothing here presses a key.
+// tape, altitude, G, boost, fuel, hull, and in quantum travel where you're going). They only show: nothing here presses a key.
 //
 // The PC sends the numbers ({ t: "flight" }, up to five times a second) only while this
 // deck has one of these on screen: the deck asks with { t: "want", flight: true } and takes
@@ -127,14 +126,14 @@
       <text class="in-num in-alt" x="${f1(rightX)}" y="190" text-anchor="end" font-size="14"></text>
       ${bars}</svg>`;
 
-    // Place names run long, so the two top corners are text boxes that cut with an ellipsis.
+    // Names run long, so the two top corners are text boxes that cut with an ellipsis.
     const place = (side) => {
       const el = ctx.make("div", `in-place in-${side}`, "<b></b><span></span>");
       Object.assign(el.style, { [side]: `${f1(((W - vw * k) / 2) + 18 * k)}px`, top: `${f1(oy + 10 * k)}px`, width: `${f1((tx - 32) * k)}px`, fontSize: `${f1(clamp(12.5 * k, 9, 18))}px` });
       root.appendChild(el);
       return { big: el.querySelector("b"), small: el.querySelector("span"), el };
     };
-    const where = place("left"), law = place("right");
+    const to = place("left"), eta = place("right");
 
     const q = (s) => root.querySelector(s);
     const segs = [...root.querySelectorAll(".in-seg")], boost = [...root.querySelectorAll(".in-boost .in-chip")];
@@ -144,7 +143,7 @@
     const G_FULL = 12; // the G bar's right end
 
     const paint = (d) => {
-      const f = (d && d.flight) || {}, loc = (d && d.location) || null;
+      const f = (d && d.flight) || {};
       root.classList.toggle("off", !(d && d.flight));
       put(els.heading, has(f.heading) ? `${String(Math.round(f.heading) % 360).padStart(3, "0")}°` : DASH);
       attr(tape, "transform", `translate(${f1(cx - (has(f.heading) ? f.heading : 0) * ppd)} 0)`);
@@ -173,20 +172,13 @@
         if (b.g.dataset.level !== lv) b.g.dataset.level = lv;
         light(b.chips, has(n) ? Math.ceil(n * b.chips.length - 0.01) : 0);
       }
-      const names = (loc && loc.places) || [];
+      // In quantum travel the corners tell where to and how long; else they're empty.
       const jump = d && d.quantum && d.quantum.to ? d.quantum : null;
-      where.el.classList.toggle("jump", Boolean(jump));
-      if (jump) {
-        const s = has(jump.eta) ? Math.max(0, Math.round(jump.eta)) : null;
-        const far = !has(jump.left) ? "" : jump.left >= 1e9 ? `${(jump.left / 1e9).toFixed(1)} Gm` : `${whole(jump.left / 1000)} km`;
-        put(where.big, `▸ ${jump.to}`);
-        put(where.small, [s === null ? "" : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`, far].filter(Boolean).join(" · ") || tr("Destination"));
-      } else {
-        put(where.big, names.length ? names[names.length - 1] : "");
-        put(where.small, names.slice(0, -1).join(" › "));
-      }
-      put(law.big, (loc && loc.law) || "");
-      put(law.small, loc && loc.armistice ? tr("Armistice zone") : "");
+      const s = jump && has(jump.eta) ? Math.max(0, Math.round(jump.eta)) : null;
+      put(to.big, jump ? `▸ ${jump.to}` : "");
+      put(to.small, jump ? tr("Destination") : "");
+      put(eta.big, s === null ? "" : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`);
+      put(eta.small, !jump || !has(jump.left) ? "" : jump.left >= 1e9 ? `${(jump.left / 1e9).toFixed(1)} Gm` : `${whole(jump.left / 1000)} km`);
     };
     watch({ root, paint });
     if (ctx.editing) ctx.place(root, e);

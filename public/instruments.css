@@ -19,13 +19,12 @@
 .in-bar[data-level="warn"] { --c: var(--amber); } .in-bar[data-level="low"] { --c: var(--red); }
 .in-art .in-bar[data-level="warn"] .in-num, .in-art .in-bar[data-level="low"] .in-num { fill: var(--c); }
 .cl-inst.off .in-art .in-peak, .cl-inst.off .in-art .in-vsi { opacity: 0; }
-/* Where you are (left) and whose law holds (right), either side of the heading tape. */
+/* Quantum travel's destination (left) and the time and way left (right), beside the heading. */
 .in-place { display: flex; flex-direction: column; gap: .15em; line-height: 1.15; pointer-events: none; }
 .in-right { text-align: right; }
 .in-place b, .in-place span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .in-place b { color: var(--ink); font: 600 1.1em/1.15 var(--font-body); }
 .in-place span { color: var(--ink-dim); font: 500 .88em/1.2 var(--font-body); }
-.in-right span { color: var(--green); }
-.in-place.jump b { color: var(--c); }
+.in-left b { color: var(--c); }
 html[data-contrast] .in-art .in-box { fill: #000; stroke: #fff; }
 html[data-contrast] .in-art .in-cap, html[data-contrast] .in-place span { fill: #fff; color: #fff; }

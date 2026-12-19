@@ -687,7 +687,29 @@
   }
   // While the PC reads the game's telemetry it adds the ship you sit in ("Connected · 8 ms ·
   // Anvil Arrow"), or "Telemetry" when you aren't in one, so you can see the lights are the game's.
-  let telemetry = { live: false, ship: "" };
+  let telemetry = { live: false, ship: "", location: null };
+  // The top bar's place: the spot and the way to it, then whose law holds and whether you're in
+  // an armistice zone. Hidden while the game tells none.
+  function showWhere() {
+    const at = (online.on && telemetry.location) || null;
+    const places = (at && Array.isArray(at.places) ? at.places : []).map(String);
+    const law = at ? String(at.law || "") : "";
+    for (const el of document.querySelectorAll(".js-where")) {
+      const line = el.parentElement.querySelector(".hud-status"), word = line && line.querySelector(".js-status");
+      if (!line) continue;
+      const from = line.offsetLeft + Math.min(line.offsetWidth, word.offsetLeft + word.scrollWidth) + 16;
+      // The mic and its help keep their place in the bar while voice is off, unseen.
+      const buttons = [...el.parentElement.children].filter((n) => n !== el && n !== line && n.offsetWidth && n.offsetTop < line.offsetTop + line.offsetHeight
+        && n.offsetLeft >= line.offsetLeft && !n.matches(".hud-rule, .hud-region") && getComputedStyle(n).visibility !== "hidden");
+      const room = Math.min(...buttons.map((n) => n.offsetLeft), el.parentElement.offsetWidth) - 12 - from;
+      Object.assign(el.style, { left: `${from}px`, width: `${Math.max(0, room)}px`, top: `${line.offsetTop}px`, height: `${line.offsetHeight}px` });
+      el.classList.toggle("tight", room < 200);
+      const texts = [places[places.length - 1] || "", places.slice(0, -1).join(" › "), law, at && at.armistice ? tr("Armistice zone") : ""];
+      el.classList.toggle("show", Boolean(texts[0] || texts[2] || texts[3]));
+      el.classList.toggle("no-law", !texts[2] && !texts[3]);
+      el.querySelectorAll("b, small").forEach((n, i) => { if (n.textContent !== texts[i]) n.textContent = texts[i]; });
+    }
+  }
   function refreshStatus() {
     const shown = online.on && rtt !== null;
     const tlm = online.on && telemetry.live ? ` · ${telemetry.ship || tr("Telemetry")}` : "";
@@ -698,6 +720,7 @@
       d.classList.toggle("slow", shown && rtt > SLOW_MS);
     }
     for (const t of document.querySelectorAll("#statusText, .js-status")) t.textContent = text;
+    showWhere();
   }
 
   const connected = () => Boolean(ws && ws.readyState === WebSocket.OPEN);
@@ -792,7 +815,7 @@
       else if (msg.t === "battle") { if (window.DeckBattle) window.DeckBattle.update(msg); }
       else if (msg.t === "flight") { if (window.DeckFlight) window.DeckFlight.update(msg); } // instruments.js
       else if (msg.t === "telemetry") {
-        telemetry = { live: Boolean(msg.live), ship: String(msg.ship || "") };
+        telemetry = { live: Boolean(msg.live), ship: String(msg.ship || ""), location: msg.live && msg.location ? msg.location : null };
         refreshStatus();
         // The shield level, for the shield clusters (clusters.js); null when the game sends none.
         window.DeckTelemetry = { shields: msg.live && msg.shields && Array.isArray(msg.shields.faces) ? msg.shields : null };
