@@ -19,6 +19,8 @@
   "use strict";
   const DW = (typeof window !== "undefined" && window.DeckWidgets) || null;
   if (!DW) return;
+  // What instruments.js draws with, so its arcs follow each maker like the clusters'.
+  DW.kit = { clamp: (...a) => clamp(...a), f1: (n) => f1(n), looks, arcPath, segments };
 
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const rad = (d) => (d * Math.PI) / 180;

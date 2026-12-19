@@ -1663,6 +1663,7 @@ server.on("upgrade", (req, socket) => {
       }
       return;
     }
+    if (msg.t === "want") { client.wantsFlight = msg.flight === true && config.telemetry !== false; client.flightSent = ""; return; }
     if (msg.t === "open") { openLink(msg.index, client); return; }
     // A Stream Deck scene key: tablets that follow scenes page their HUD halves to its
     // panels. Only a scene name and panel ids pass through; a tablet skips panels its
@@ -1820,6 +1821,16 @@ function sendTelemetry(client) {
   client.send({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "", shields: st.live && st.vehicle ? st.shields : null });
 }
 if (config.telemetry !== false) telemetry.start();
+// The flight instruments' numbers (public/instruments.js): five times a second at most, when
+// they changed, and only to decks that have the instruments on screen ({ t: "want" }).
+const FLIGHT_MS = 200;
+setInterval(() => {
+  const readers = [...tablets].filter((c) => c.wantsFlight);
+  if (!readers.length) return;
+  const now = telemetry.flight();
+  const text = JSON.stringify({ t: "flight", live: Boolean(now), ...now });
+  for (const c of readers) if (c.flightSent !== text) { c.flightSent = text; c.send(JSON.parse(text)); }
+}, FLIGHT_MS).unref();
 
 // ---------- start ----------
 

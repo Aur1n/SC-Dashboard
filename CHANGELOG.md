@@ -5,6 +5,15 @@ section becomes the notes of its
 [GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
 before tagging a release.
 
+## Következő kiadás
+
+- **Repülési műszerek a tableten.** Az MFD-tabletek Repülés paneljén a játék
+  telemetriájából látszik a sebesség, az irány, a magasság, a G-terhelés, az
+  utánégető, az üzemanyag, a hajótest, a helyszín és a fegyvermentes zóna,
+  kvantumugrás közben pedig a cél és a hátralévő idő.
+- A leszállás vezérlői saját **Leszállás** panelre kerültek, a Repülés mögé,
+  ugyanezekkel a műszerekkel felül.
+
 ## 2.2.1-hu.24 (2026-12-19)
 
 - **A telemetria az 5.0-val is működik.** A játék az 5.0-tól jelszót kér hozzá.

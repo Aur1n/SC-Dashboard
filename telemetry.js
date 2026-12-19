@@ -146,6 +146,42 @@ function fourFaces(f) {
   return f;
 }
 
+const QUANTUM_AIMED = new Set([3, 4]); // QuantumTravelState ALIGNING, TRAVELING
+const MODES = ["", "NAV", "SCM", "STEALTH"]; // VehicleMasterMode
+
+// The numbers for the deck's flight instruments, from the same response: { flight, quantum,
+// location }, each null when the game sends nothing for it. What a ship doesn't have (a quantum
+// drive) or the game leaves out (altitude, away from planets) is null too, not zero.
+function readFlight(buf) {
+  const res = fields(buf);
+  const opt = (f, no, digits) => { if (!f[no]) return null; const p = 10 ** digits; return Math.round(float(f, no) * p) / p; };
+  const get = (f, no, digits) => opt(f, no, digits) || 0; // zero is left out of the stream
+  const name = (f, no) => { const n = msg(f, no); return n ? str(n, 2) || str(n, 1).replace(/_/g, " ") : ""; }; // LocationName
+  const frame = msg(res, 3), v = frame && msg(frame, 2);
+  const vf = v && msg(v, 8), ins = vf && msg(vf, 3); // VehicleFlightInstruments
+  let flight = null, quantum = null, location = null;
+  if (ins) {
+    const g = msg(ins, 4), boost = msg(ins, 5), master = msg(v, 12);
+    flight = {
+      speed: get(ins, 1, 0), h2: get(ins, 2, 2), qt: opt(ins, 3, 2),
+      g: g ? get(g, 1, 1) : null, gMax: g ? get(g, 2, 1) : null, boost: boost ? get(boost, 3, 1) : null,
+      alt: opt(ins, 6, 0), radar: get(ins, 7, 0), vs: get(ins, 8, 0), heading: get(ins, 10, 0),
+      hull: opt(v, 11, 2), mode: master ? MODES[num(master, 1)] || "" : "", spooled: master ? bool(master, 2) : true,
+    };
+  }
+  const qt = v && msg(v, 13);  // VehicleQuantumTravel
+  if (qt && QUANTUM_AIMED.has(num(qt, 1))) {
+    const left = last(qt, 6);  // a double
+    quantum = { to: name(qt, 4), eta: opt(qt, 5, 0), left: Buffer.isBuffer(left) && left.length === 8 ? Math.round(left.readDoubleLE(0) / 1000) * 1000 : null };
+  }
+  const actor = msg(res, 6), state = actor && msg(actor, 2), loc = state && msg(state, 6); // ActorLocation
+  if (loc) {
+    const places = (loc[1] || []).filter(Buffer.isBuffer).map((b) => { const n = fields(b); return str(n, 2) || str(n, 1).replace(/_/g, " "); }).filter(Boolean);
+    location = { places, law: name(loc, 2), armistice: bool(loc, 3) };
+  }
+  return { flight, quantum, location };
+}
+
 // To the nearest 5 %: the deck shows five steps per face, and finer values would only send
 // the tablets a message a frame while shields recharge.
 const round2 = (n) => Math.round(Math.max(0, Math.min(1, n)) * 20) / 20;
@@ -170,7 +206,7 @@ const isPassphrase = (text) => typeof text === "string" && /^[!-~]([ -~]{0,126}[
 // isn't read: "missing" or "wrong" (the passphrase), "unset" (the game has none yet), else "".
 function create({ ports = [2942, 29420], passphrase = "", onUpdate = () => {}, log = () => {} } = {}) {
   let session = null, timer = null, staleTimer = null, stopped = true;
-  let portIndex = 0, reported = "", landedAt = 0, vehicleAt = 0;
+  let portIndex = 0, reported = "", landedAt = 0, vehicleAt = 0, newest = null;
   let secret = isPassphrase(passphrase) ? passphrase : "";
   let st = { live: false, vehicle: false, ship: "", groups: {}, shields: null, problem: "" };
 
@@ -244,6 +280,7 @@ function create({ ports = [2942, 29420], passphrase = "", onUpdate = () => {}, l
           if (compressed) continue; // not asked for (no grpc-accept-encoding), so not expected
           let frame;
           try { frame = readFrame(body); } catch (err) { note(`Telemetry: a frame didn't read (${err.message})`); continue; }
+          newest = body;
           if (!heard) { heard = true; note(`Telemetry: reading the game on port ${port}.`); }
           clearTimeout(staleTimer);
           staleTimer = setTimeout(() => set({ ...st, live: false }), STALE_MS);
@@ -278,9 +315,14 @@ function create({ ports = [2942, 29420], passphrase = "", onUpdate = () => {}, l
     start() { if (!stopped) return; stopped = false; connect(); },
     stop() { stopped = true; clearTimeout(timer); timer = null; drop(); },
     status,
+    // The instruments' numbers from the newest frame, read only when asked; null when not live.
+    flight() {
+      if (!st.live || !newest) return null;
+      try { return readFlight(newest); } catch { return null; }
+    },
     // True while frames arrive from a vehicle and the last one told this group.
     owns: (group) => st.live && st.vehicle && Object.prototype.hasOwnProperty.call(st.groups, group),
   };
 }
 
-module.exports = { create, readFrame, fields };
+module.exports = { create, readFrame, readFlight, fields };
