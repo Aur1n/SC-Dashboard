@@ -43,6 +43,7 @@
     online(send) { link = send; wanted = false; look(); },
     offline() { link = null; wanted = false; data = null; paintAll(); },
     update(msg) { data = msg.live ? msg : null; paintAll(); },
+    watch, // { root, paint(data) }: the numbers for another widget (pilot.js)
   };
 
   // ---------- drawing ----------

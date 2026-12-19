@@ -162,6 +162,9 @@ words on a button with no icon.
   power gauge and Fracture/Extract switch; the salvage beams that widen and
   narrow) with their buttons around it.
 - **Switch banks:** rocker switches lit by their state.
+- **Pilot screen** (`public/pilot.js`, `pilot.css`): the one layout with its own look,
+  dark blue in every theme. Red and amber are for warnings and dangerous buttons only,
+  green for "down and locked". Striped blocks are units the deck can't change.
 - **Flight instruments** (`public/instruments.js`): the game's own numbers, not steps
   sent: a segmented speed arc under a heading tape, with slanted segment bars for boost,
   fuel and hull that turn amber under 25% and red under 10%. No face, and no glow or

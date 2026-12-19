@@ -364,7 +364,7 @@ void main(){ vec4 w = vec4(max(-vd.z, 0.0), max(vd.x, 0.0), max(vd.z, 0.0), max(
     return { stop, levels: () => level.slice(), live: () => Boolean(gameShields()) };
   }
 
-  window.DeckHolo = { create, whileShown };
+  window.DeckHolo = { create, whileShown, model };
 
   // ---------- the hologram widget ----------
 

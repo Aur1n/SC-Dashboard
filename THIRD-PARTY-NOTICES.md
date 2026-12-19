@@ -36,6 +36,12 @@ labels and default keys, as the game's own `defaultProfile.xml` and
 `global.ini` give them; they belong to Cloud Imperium Games. SC-Dashboard uses them
 only to check and place its own keybinds, and never shows them to players.
 
+### Ship power numbers
+
+`public/ship-power.json` holds each ship's power units, read from the public API of the
+[Star Citizen Wiki](https://star-citizen.wiki) (`api.star-citizen.wiki`). The numbers
+come from the game's files and belong to Cloud Imperium Games.
+
 ### Star Citizen telemetry schema
 
 Cloud Imperium documents the telemetry service in

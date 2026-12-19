@@ -1,0 +1,109 @@
+/* The Pilot screen (pilot.js, layouts/pilot.json) has its own look, dark blue in every theme:
+   the layout's "skin" sets these tokens on the canvas, over the theme's. Red and amber stay for
+   warnings and the dangerous buttons, green for "down and locked". The parts are sized in the
+   design's own pixels; pilot.js scales the whole screen to the tablet. */
+#canvas[data-skin="pilot"] {
+  --accent: #5fa8ff; --blue: #5fa8ff; --green: #7fe3b0; --amber: #ffbe5c; --red: #ff5365;
+  --ink: #eef6ff; --ink-dim: #93b3d3; --text: #eef6ff; --dim: #93b3d3; --line-hi: #2f6ea8; --hud-line: #1c4468;
+  --bg: #061427; --panel: #0d2744; --font-display: "Saira Condensed", system-ui, sans-serif; --font-body: "Saira Condensed", system-ui, sans-serif;
+  --label-case: none; --label-track: 0; --label-weight: 600; --btn-radius: 13px; --btn-clip: none; --key-radius: 13px; --key-clip: none;
+  --bg-art: none; --icon-glow: none;
+}
+body:has(#canvas[data-skin="pilot"]) { background: radial-gradient(70% 80% at 50% 45%, #123056 0, #0a1e38 55%, #061427 100%) fixed; }
+body:has(#canvas[data-skin="pilot"])::before, body:has(#canvas[data-skin="pilot"])::after { display: none; }
+#canvas[data-skin="pilot"], #canvas[data-skin="pilot"] .hud-region, #canvas[data-skin="pilot"] .hud-panel { background: none; box-shadow: none; border: 0; }
+#canvas[data-skin="pilot"]::before, #canvas[data-skin="pilot"]::after,
+#canvas[data-skin="pilot"] .hud-region::before, #canvas[data-skin="pilot"] .hud-region::after, #canvas[data-skin="pilot"] .hud-rule { display: none; }
+
+/* Buttons: one plate, a light bar that comes on with the state, the label over its word. */
+#canvas[data-skin="pilot"] .hud-btn {
+  border: 0; border-radius: 13px; clip-path: none; background: linear-gradient(#1b426b, #12304f); box-shadow: none; outline: none;
+  color: var(--ink); font: 600 17px/1.1 var(--font-body); letter-spacing: 0; text-transform: none; text-shadow: none; transform: none; filter: none;
+}
+#canvas[data-skin="pilot"] .hud-lbl, #canvas[data-skin="pilot"] .fx-state { text-shadow: none; }
+#canvas[data-skin="pilot"] .hud-btn::before, #canvas[data-skin="pilot"] .hud-btn::after { content: none; }
+#canvas[data-skin="pilot"] .hud-btn.pressed { background: #2f6ea8; }
+#canvas[data-skin="pilot"] .hud-btn:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); }
+#canvas[data-skin="pilot"] .hud-btn.s-top { background: linear-gradient(#1b426b, #12304f); }
+#canvas[data-skin="pilot"] .hud-status { text-transform: none; letter-spacing: 0; font: 600 14px/1.2 var(--font-body); }
+
+.pl-root { position: absolute; overflow: hidden; }
+.pl-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: grid; grid-template-columns: 326px minmax(0, 1fr) 262px; gap: 18px; color: var(--ink); font: 600 15px/1.2 var(--font-body); }
+.pl-stage section { position: relative; min-width: 0; min-height: 0; }
+.pl-left, .pl-right { display: flex; flex-direction: column; gap: 10px; }
+.pl-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+#canvas[data-skin="pilot"] .pl-key { position: relative; left: auto; top: auto; width: 100%; height: 64px; min-width: 0; padding: 0 12px 8px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 1px; text-align: left; overflow: hidden; }
+#canvas[data-skin="pilot"] .pl-key .hud-ico { display: none; }
+#canvas[data-skin="pilot"] .pl-key .hud-lbl { font: inherit; text-align: left; line-height: 1.02; max-width: 100%; position: static; transform: none; padding: 0; }
+#canvas[data-skin="pilot"] .pl-key .fx-state, #canvas[data-skin="pilot"] .pl-ready .fx-state { position: static; transform: none; font: 600 13px/1.15 var(--font-body); letter-spacing: 0; text-transform: lowercase; color: var(--ink-dim); opacity: 1; min-height: 0; }
+#canvas[data-skin="pilot"] .pl-key[data-state-group]::before { content: ""; position: absolute; left: 12px; top: 9px; width: 26px; height: 4px; border-radius: 2px; background: #2c5f8f; transform: none; opacity: 1; }
+#canvas[data-skin="pilot"] .pl-key.fx-on::before { background: #8fcbff; box-shadow: 0 0 10px #5fa8ff; }
+#canvas[data-skin="pilot"] .pl-key.fx-on .fx-state { color: #8fcbff; }
+#canvas[data-skin="pilot"] .pl-key.pl-red { background: linear-gradient(#6b2237, #4a182c); }
+#canvas[data-skin="pilot"] .pl-key.unbound { opacity: .5; }
+
+/* Power */
+.pl-budget { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--ink-dim); }
+.pl-budget b { font-size: 21px; color: var(--ink); } .pl-budget.no b { color: var(--red); }
+.pl-cells { display: flex; gap: 3px; margin-top: -4px; } .pl-cells i { flex: 1; height: 12px; border-radius: 3px; background: #1c4468; }
+.pl-cols { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 7px; align-items: end; }
+.pl-col { display: flex; flex-direction: column; gap: 5px; min-height: 0; max-height: 100%; } .pl-col[hidden] { display: none; }
+.pl-num { text-align: center; white-space: nowrap; font-size: 19px; font-variant-numeric: tabular-nums; } .pl-num small { font-size: 12px; color: var(--ink-dim); }
+.pl-stack { display: flex; flex-direction: column-reverse; gap: 4px; touch-action: none; cursor: ns-resize; outline: none; border-radius: 8px; }
+.pl-stack:focus-visible { box-shadow: 0 0 0 2px var(--ink); }
+.pl-stack i { height: 25px; border-radius: 6px; background: #0d2744; box-shadow: inset 0 0 0 1.5px #24578a; }
+.pl-stack i.on { background: linear-gradient(color-mix(in srgb, var(--c) 92%, white), color-mix(in srgb, var(--c) 72%, #12304f)); box-shadow: none; }
+.pl-stack i.on.min { background: color-mix(in srgb, var(--c) 45%, #12304f); }
+.pl-stack.no { animation: pl-no .3s; } @keyframes pl-no { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+/* No keys in the game for these: striped, and they only move while matching. */
+.pl-col.fixed .pl-stack { cursor: default; } .pl-col.fixed .pl-stack i.on { background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--c) 55%, #12304f) 0 5px, color-mix(in srgb, var(--c) 30%, #12304f) 5px 10px); }
+#canvas[data-skin="pilot"] .pl-key.pl-name, .pl-lamp { height: 36px; padding: 5px 0 0; font-size: 14px; text-align: center; display: flex; align-items: center; justify-content: center; border-radius: 9px; }
+#canvas[data-skin="pilot"] .pl-key.pl-name .hud-lbl { text-align: center; } #canvas[data-skin="pilot"] .pl-name .fx-state, #canvas[data-skin="pilot"] .pl-name .hud-key { display: none; }
+#canvas[data-skin="pilot"] .pl-key.pl-name::before { left: 50%; top: 5px; margin-left: -11px; width: 22px; height: 3px; }
+.pl-lamp { position: relative; background: #0d2744; color: var(--ink-dim); } .pl-lamp::before { content: ""; position: absolute; left: 50%; top: 5px; margin-left: -11px; width: 22px; height: 3px; border-radius: 2px; background: #2c5f8f; }
+.pl-lamp.on { color: var(--ink); } .pl-lamp.on::before { background: #8fcbff; box-shadow: 0 0 10px #5fa8ff; }
+.pl-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#canvas[data-skin="pilot"] .pl-tools .pl-tool { height: 38px; padding: 0; border: 0; border-radius: 11px; background: #12304f; color: var(--ink); font: 600 15px/1 var(--font-body); text-align: center; display: flex; align-items: center; justify-content: center; }
+#canvas[data-skin="pilot"] .pl-tools .pl-tool.asks { box-shadow: inset 0 0 0 2px var(--amber); } .pl-left.matching .pl-tools > :first-child { background: #8fcbff !important; color: #06203d !important; }
+.pl-left.matching .pl-cols { border-radius: 12px; box-shadow: 0 0 0 2px #8fcbff66; }
+
+/* The middle */
+.pl-mid canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .pl-gl { touch-action: none; }
+.pl-mid > div { z-index: 1; } .pl-n { position: absolute; pointer-events: none; }
+.pl-n b { display: block; font-size: 58px; line-height: .95; font-variant-numeric: tabular-nums; } .pl-n span { color: var(--ink-dim); font-size: 15px; }
+.pl-n.tl { left: 0; top: 46px; } .pl-n.tr { right: 0; top: 46px; text-align: right; } .pl-n.bl { left: 0; bottom: 64px; } .pl-n.br { right: 0; bottom: 64px; text-align: right; }
+.pl-n.bl b, .pl-n.br b { font-size: 33px; }
+.pl-modes { position: absolute; left: 50%; top: 0; width: 220px; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 1fr; background: #0d2744; border-radius: 15px; padding: 4px; }
+#canvas[data-skin="pilot"] .pl-key.pl-mode { height: 46px; padding: 0; align-items: center; justify-content: center; background: none; font-size: 19px; font-weight: 700; color: var(--ink-dim); border-radius: 12px; }
+#canvas[data-skin="pilot"] .pl-mode .fx-state, #canvas[data-skin="pilot"] .pl-mode .hud-key { display: none; } #canvas[data-skin="pilot"] .pl-key.pl-mode::before { content: none; }
+#canvas[data-skin="pilot"] .pl-key.pl-mode.sel { background: #8fcbff; color: #06203d; } #canvas[data-skin="pilot"] .pl-key.pl-mode.sel.nav { background: #c4e9ff; }
+.pl-jump { position: absolute; left: 0; right: 0; top: 60px; text-align: center; font-size: 17px; color: #c4e9ff; pointer-events: none; }
+.pl-shp { position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%); display: flex; align-items: center; background: #0d2744ee; border-radius: 24px; box-shadow: inset 0 0 0 1.5px #2f6ea8; white-space: nowrap; }
+.pl-shp button { width: 58px; height: 48px; border: 0; background: none; color: inherit; font: 600 28px/1 var(--font-body); border-radius: 24px; } .pl-shp button:active { background: #2f6ea8; } .pl-shp b { font-size: 18px; }
+.pl-tanks { position: absolute; left: 0; right: 0; bottom: 2px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.pl-tanks div { --c: #5fa8ff; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; color: var(--ink-dim); } .pl-tanks b { font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-tanks i { flex: 0 0 100%; height: 7px; border-radius: 4px; background: linear-gradient(90deg, var(--c) var(--v, 0%), #1c4468 var(--v, 0%)); }
+.pl-tanks [data-level="warn"] { --c: var(--amber); } .pl-tanks [data-level="low"] { --c: var(--red); } .pl-tanks [data-level="warn"] b, .pl-tanks [data-level="low"] b { color: var(--c); }
+
+/* The right side */
+#canvas[data-skin="pilot"] .pl-ready .pl-key { height: 72px; padding: 0 16px 0 66px; justify-content: center; border-radius: 16px; background: #12304f; box-shadow: inset 0 0 0 2px #2f6ea8; font-size: 21px; font-weight: 700; }
+#canvas[data-skin="pilot"] .pl-ready .hud-ico { display: flex; position: absolute; left: 18px; top: 50%; transform: translateY(-50%); } #canvas[data-skin="pilot"] .pl-ready .hud-ico svg { width: 36px; height: 36px; }
+#canvas[data-skin="pilot"] .pl-ready .pl-key::before { content: none; }
+#canvas[data-skin="pilot"] .pl-ready .pl-key.fx-on { background: linear-gradient(#8fcbff, #4b9bee); color: #06203d; box-shadow: 0 0 22px #4b9bee66; } #canvas[data-skin="pilot"] .pl-ready .fx-on .fx-state { color: #0d355f; }
+.pl-tabs { display: flex; gap: 4px; background: #0d2744; border-radius: 14px; padding: 4px; } .pl-tab { flex: 1; height: 42px; border: 0; border-radius: 11px; background: none; color: var(--ink-dim); font: 600 16px/1 var(--font-body); } .pl-tab.on { background: #38699c; color: var(--ink); }
+.pl-page { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; } .pl-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+#canvas[data-skin="pilot"] .pl-engage { position: relative; left: auto; top: auto; width: 100%; height: 88px; padding: 0 16px 12px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; border-radius: 16px; font-size: 21px; font-weight: 700; overflow: hidden; background: radial-gradient(circle at 60% 130%, #3f8ce0 0, #1f5c9c 45%, #17436f 100%); }
+#canvas[data-skin="pilot"] .pl-engage .hud-ico { display: none; } #canvas[data-skin="pilot"] .pl-engage .hud-lbl { position: static; font: inherit; padding: 0; } #canvas[data-skin="pilot"] .pl-engage .fx-state { position: static; transform: none; font: 600 14px/1.2 var(--font-body); letter-spacing: 0; text-transform: lowercase; color: #c4e9ff; }
+#canvas[data-skin="pilot"] .pl-engage .fx-ring { position: absolute; right: 12px; left: auto; top: 50%; width: 58px; height: 58px; transform: translateY(-50%); }
+.pl-child { position: relative; } .pl-gear { grid-auto-flow: row; grid-template-columns: 127px 1fr; } .pl-side { display: grid; gap: 8px; height: 214px; } #canvas[data-skin="pilot"] .pl-side .pl-key { height: auto; }
+/* The gear lever: the deck's own, as a pill on a track. */
+#canvas[data-skin="pilot"] .hud-lever { --knob: 60px; background: linear-gradient(#1b426b, #12304f); border: 0; border-radius: 16px; clip-path: none; box-shadow: none; padding: 10px 0 8px; gap: 6px; }
+#canvas[data-skin="pilot"] .hud-lever .lv-slot { width: 78px; border: 0; border-radius: 39px; background: #07182c; box-shadow: inset 0 0 0 1.5px #24578a, inset 0 6px 14px #0007; }
+#canvas[data-skin="pilot"] .hud-lever .lv-end { display: none; }
+#canvas[data-skin="pilot"] .hud-lever .lv-knob { left: 8px; right: auto; width: 62px; margin: 0; border: 0; border-radius: 30px; clip-path: none; background: linear-gradient(#f3f9ff, #a9cdf3); box-shadow: 0 6px 14px #000a, 0 0 18px #5fa8ff55; }
+#canvas[data-skin="pilot"] .hud-lever .lv-knob .hud-ico { color: #12304f; } #canvas[data-skin="pilot"] .hud-lever .lv-lamps { display: none; }
+#canvas[data-skin="pilot"] .hud-lever .lv-lbl .t { font: 600 17px/1.1 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink); } #canvas[data-skin="pilot"] .hud-lever .lv-state { font: 600 15px/1.1 var(--font-body); letter-spacing: 0; text-transform: lowercase; color: #8fcbff; }
+#canvas[data-skin="pilot"] .hud-lever.down .lv-state { color: var(--green); } #canvas[data-skin="pilot"] .hud-lever.transit .lv-state { color: var(--amber); animation: lv-blink .9s steps(2) infinite; }
+html[data-contrast] #canvas[data-skin="pilot"] .hud-btn, html[data-contrast] .pl-lamp { background: #000; box-shadow: inset 0 0 0 1px #fff; } html[data-contrast] .pl-n span, html[data-contrast] .pl-budget, html[data-contrast] .pl-tanks div { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .pl-stack.no, #canvas[data-skin="pilot"] .hud-lever.transit .lv-state { animation: none; } }

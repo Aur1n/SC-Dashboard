@@ -7,6 +7,14 @@ before tagging a release.
 
 ## Következő kiadás
 
+- **Új elrendezés: Pilóta.** Egy fekvő tablet, egyetlen képernyő a repüléshez. Középen a
+  hajó forgatható hologramja áll az iránytűn, körülötte a sebesség, a magasság és a négy
+  pajzsfal. Koppints egy falra, és az az oldal erősödik, a hajóra koppintva kiegyenlítődnek.
+  Jobbra mindig látszik a Flight Ready, alatta a futóműkar és a Repülés, Leszállás, Hajó lap.
+- **Energia egységekben.** A Pilóta bal oldalán minden oszlop annyi kocka, amennyit a hajód
+  modulja fel tud venni, közös reaktorkerettel, 302 hajóhoz. Az **Összehangolás** gombbal
+  egyszer állítsd be ugyanazt, amit a játék mutat. A hűtőre, a radarra és az
+  életfenntartásra a játékban nincs billentyű, ezek csak a keretbe számítanak bele.
 - **A helyszín a képernyő tetejére került.** A felső sávban látszik, hol vagy
   (rendszer, bolygó, helyszín), kinek a joghatósága érvényes, és hogy fegyvermentes
   zónában vagy-e, bármelyik panelt nézed. A műszerek sarkában kvantumugrás közben a cél és

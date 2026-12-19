@@ -24,6 +24,8 @@
     const canvas = document.getElementById("canvas");
     stage.hidden = false;
     canvas.classList.toggle("grid-mode", GRID);
+    // A layout's own look over the theme's (pilot.css); none for the others.
+    if (layout.skin) canvas.dataset.skin = layout.skin; else delete canvas.dataset.skin;
     // Small canvases (phone layouts) get tighter menus; wide ones ask phones to turn sideways.
     // Grid layouts fit any shape, so they never ask.
     if (!GRID) canvas.classList.toggle("compact", H < 500);
@@ -918,8 +920,9 @@
     let gridInfo = {}; // region id -> what gridOf() says about it
     const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
     function frame() {
-      const c = DG.CLASSES[cls];
       const g = layout.grid;
+      // "pager": false: a layout of one screen has nothing to page to, so it gets the room.
+      const c = g.pager === false ? { ...DG.CLASSES[cls], pager: 0 } : DG.CLASSES[cls];
       const pv = D.preview || {};
       const pick = (v) => (DG.DENSITIES.includes(v) ? v : null);
       const density = pick(pv.density) || pick(D.store.get(`grid-density-${cls}`)) || pick(g.density && g.density[cls]) || "default";
@@ -1006,7 +1009,7 @@
       const body = make("div", "hud-panel");
       body.dataset.panel = pid || "";
       if (slide && slide.region === region.id) body.classList.add(slide.dir > 0 ? "enter-next" : "enter-prev");
-      const bodyW = region.w, bodyH = region.h - region.pager - 8;
+      const bodyW = region.w, bodyH = region.h - region.pager - (region.pager ? 8 : 0);
       body.style.height = `${bodyH}px`;
       const m = DG.metrics({ width: bodyW, sizeClass: cls, density: f.density });
       const authored = Math.max(1, Math.round(panel.cols) || (panel.wide ? 12 : 6));
@@ -1051,6 +1054,7 @@
         items: placed.cells.map((c) => ({ id: c.item.id, col: c.col, row: c.row, w: c.w, h: c.h, pinned: c.pinned })),
       };
       el.appendChild(body);
+      if (!region.pager) return el;
 
       const last = region === f.regions[f.regions.length - 1];
       const toggle = last && f.canToggle && !D.preview;
