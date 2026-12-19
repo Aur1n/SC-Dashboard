@@ -10,6 +10,8 @@ before tagging a release.
 - **A rakéta típusa és hatótávja a Harcon.** Név, méret, mit követ, meddig repül és meddig fog
   be célt. A játék nem küldi el, mi van a hajón: koppints a kártyára, és jelöld be, mit
   hordasz, akár többfélét is. Hajónként megjegyzi. Amíg nem jelölsz be semmit, a gyárit mutatja.
+- **Több különkiadás kapja meg az alaphajója 3D modelljét**, például a Teach-féle hajók és az
+  Apollo szintjei.
 - **A fegyverek a rendes nevükön** és méretükkel látszanak, nem a játék belső kódnevén.
 - **Tiszta fegyverjelzés a Harcon.** A fegyverek alatti csík töltöttségnek látszott, és
   végig tűzkészt mutatott. Helyette lámpa és felirat van: élesítve, nincs élesítve vagy nincs
