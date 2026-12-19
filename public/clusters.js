@@ -245,9 +245,30 @@
       <g class="cl-power-glyph" transform="translate(${f1(cx)} ${f1(cy + R - band / 2)})"><path d="M-4.5 -3.2A5.5 5.5 0 1 0 4.5 -3.2M0 -6V0"/></g>
       ${FACES.map(([f, mid]) => `<path class="cl-guide f-${f}" d="${arcPath(cx, cy, ra + (small ? 9 : 13), mid - 30, mid + 30, look.facet)}"/>${segments(cx, cy, ra, mid, 64, 5, look, `cl-seg f-${f}`)}`).join("")}
       <circle class="cl-hull-ring" cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(shipR)}"/>
-      ${ship(SHIP_TOP, cx - shipR * 0.78, cy - shipR * 0.78, shipR * 1.56, shipR * 1.56)}
+      ${ship(SHIP_TOP, cx - shipR * 0.78, cy - shipR * 0.78, shipR * 1.56, shipR * 1.56, "cl-ship cl-ship-top")}
       <g class="cl-side">${ship(SHIP_SIDE, sx, sy - sideShip.h * 0.18, sideShip.w, sideShip.h * 1.36)}${ship(SHIP_SIDE_FIN, sx, sy - sideShip.h * 0.18, sideShip.w, sideShip.h * 1.36)}
       ${sideArc(true)}${sideArc(false)}</g>`);
+
+    // The ship's own picture (holo.js), when there's one, fills the ring's inside in place of
+    // the plain silhouette: its hologram seen from above, nose up, or its top-down outline where
+    // there's no hologram (or no WebGL). It only shows: a touch there is still a shield face.
+    const picBox = ra * 1.5;
+    const pic = put(ctx.make("div", "cl-ship-pic"), cx - picBox / 2, cy - picBox / 2, picBox, picBox);
+    root.appendChild(pic);
+    const holoBox = window.DeckHolo && !ctx.editing ? put(ctx.make("canvas", "cl-ship-holo"), cx - picBox / 2, cy - picBox / 2, picBox, picBox) : null;
+    if (holoBox) root.appendChild(holoBox);
+    let holo = null;
+    const showPic = () => {
+      const ships = window.DeckShips, s = ships ? ships.current() : null;
+      if (holoBox && s && s.holo && !holo) holo = window.DeckHolo.create(holoBox, { interactive: false, fps: 10, view: "top", bubble: false });
+      const useHolo = Boolean(holo && s && s.holo);
+      const url = !useHolo && ships ? ships.topUrl(s) : "";
+      pic.style.webkitMaskImage = pic.style.maskImage = url ? `url("${url}")` : "";
+      if (holoBox) holoBox.style.display = useHolo ? "" : "none";
+      root.classList.toggle("has-pic", useHolo || Boolean(url));
+      root.classList.toggle("has-outline", Boolean(url));
+    };
+    if (window.DeckShips) { showPic(); window.DeckShips.load().then(showPic); }
 
     const ring = put(zone(ctx, root, "cl-power", "Shields on and off", e.power && e.power.id, () => send(ctx, e.power, ring)), cx - R, cy - R, R * 2, R * 2);
     const faceZones = {};
@@ -288,6 +309,7 @@
     if (ctx.editing) { ctx.place(root, e); return root; }
     const onTelemetry = () => { if (!root.isConnected) { window.removeEventListener("deck-telemetry", onTelemetry); return; } paint(); };
     window.addEventListener("deck-telemetry", onTelemetry);
+    if (window.DeckHolo) window.DeckHolo.whileShown(root, "deck-ship", showPic);
 
     // Every tap of a face on this deck counts, from here or from anywhere else.
     for (const f of Object.keys(FACE_LABEL)) {

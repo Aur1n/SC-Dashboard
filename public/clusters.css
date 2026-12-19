@@ -60,6 +60,24 @@
 .cl-shields .cl-hull-ring { stroke: var(--hud-line); stroke-width: 1; fill: color-mix(in srgb, var(--face-lo) 70%, transparent); }
 .cl-shields .cl-zone.cl-face { border-radius: 50%; }
 .cl-shields .cl-side-zone { border-radius: var(--btn-radius); }
+/* The ship's own picture (holo.js): its outline as a mask, in the theme's color. */
+.cl-shields .cl-ship-pic { position: absolute; pointer-events: none; background: var(--accent); opacity: .85; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 60%, transparent));
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; display: none; }
+.cl-shields.has-outline .cl-ship-pic { display: block; }
+.cl-shields.has-pic .cl-ship-top, .cl-shields.has-pic .cl-hull-ring { display: none; }
+.cl-shields .cl-ship-holo { position: absolute; pointer-events: none; }
+
+/* ---------- ship hologram (holo.js) ---------- */
+.hl-holo { --c: var(--accent); border-radius: var(--btn-radius); background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%); }
+.hl-holo .hl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.hl-holo .hl-name { position: absolute; left: 8px; top: 6px; background: none; border: 0; padding: 4px 6px; color: var(--ink); font: inherit; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.hl-holo .hl-name:disabled { cursor: default; }
+.hl-holo .hl-name.auto::after { content: "AUTO"; margin-left: 8px; font-size: 10px; padding: 1px 4px; border: 1px solid var(--accent); color: var(--accent); border-radius: 3px; vertical-align: middle; }
+.hl-holo .hl-faces { position: absolute; left: 8px; right: 8px; bottom: 6px; display: flex; justify-content: space-between; pointer-events: none; }
+.hl-holo .hl-faces span { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: .08em; }
+.hl-holo .hl-faces i { font-style: normal; font-size: 16px; color: var(--ink); }
+.hl-holo:not(.live) .hl-faces i { color: var(--ink-dim); }
+.hl-holo .hl-none { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-dim); font-size: 13px; pointer-events: none; text-align: center; padding: 12px; }
 .cl-shields.cl-dragging .cl-ship { stroke: var(--c); }
 
 /* ---------- targeting ---------- */

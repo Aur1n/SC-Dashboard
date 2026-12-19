@@ -1331,7 +1331,26 @@ function wsReader(socket, onText, onClose) {
 
 // ---------- HTTP ----------
 
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json" };
+const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".glb": "model/gltf-binary" };
+
+// ---------- ship pictures ----------
+
+// The player's own ship pictures, made on this PC from their game files (tools/ship-models):
+// ships/<entity class>/top.png (from above, nose up), holo.glb (a light mesh for the deck's
+// hologram) and meta.json (size in meters). They belong to Cloud Imperium Games, so they stay
+// in the data folder: never bundled, never committed (.gitignore).
+const SHIPS_DIR = path.join(DATA_DIR, "ships");
+const SHIP_FILES = new Set(["top.png", "holo.glb", "meta.json"]);
+function shipList() {
+  let dirs = [];
+  try { dirs = fs.readdirSync(SHIPS_DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && /^[A-Za-z0-9_]{1,80}$/.test(d.name)); } catch { return []; }
+  return dirs.map((d) => {
+    const has = (f) => fs.existsSync(path.join(SHIPS_DIR, d.name, f));
+    let size = null;
+    try { size = JSON.parse(fs.readFileSync(path.join(SHIPS_DIR, d.name, "meta.json"), "utf8")).size_m || null; } catch { /* no size: the deck fits the picture as it is */ }
+    return { cls: d.name, top: has("top.png"), holo: has("holo.glb"), size };
+  }).filter((s) => s.top || s.holo);
+}
 
 // ---------- layout editor (public/editor.html) ----------
 
@@ -1531,6 +1550,20 @@ const server = http.createServer((req, res) => {
     } catch (err) {
       res.writeHead(500); res.end(String(err.message));
     }
+    return;
+  }
+  // The ship pictures there are (for the deck's ship choice), and one ship's file.
+  if (url.pathname === "/ships.json") {
+    if (refusePairing(req, res, url)) return;
+    return sendJson(res, 200, { ships: shipList() });
+  }
+  const shipFile = url.pathname.match(/^\/ships\/([A-Za-z0-9_]{1,80})\/([a-z]+\.[a-z]+)$/);
+  if (shipFile) {
+    if (refusePairing(req, res, url)) return;
+    const file = path.join(SHIPS_DIR, shipFile[1], shipFile[2]);
+    if (!SHIP_FILES.has(shipFile[2]) || !fs.existsSync(file)) { res.writeHead(404); res.end("not found"); return; }
+    res.writeHead(200, { "Content-Type": MIME[path.extname(file)], "Cache-Control": "no-cache" });
+    res.end(fs.readFileSync(file));
     return;
   }
   if (url.pathname.startsWith("/editor/")) { handleEditor(req, res, url); return; }
@@ -1798,7 +1831,7 @@ const telemetry = gameTelemetry.create({
 let telemetryShown = "";
 function followTelemetry(st) {
   if (st.live && st.vehicle) for (const [group, on] of Object.entries(st.groups)) if (Boolean(buttonStates.get(group)) !== on) setGroup(group, on);
-  const shown = JSON.stringify({ live: st.live, ship: st.vehicle ? st.ship : "", shields: st.live && st.vehicle ? st.shields : null });
+  const shown = JSON.stringify({ live: st.live, ship: st.vehicle ? st.ship : "", shipClass: st.vehicle ? st.shipClass : "", shields: st.live && st.vehicle ? st.shields : null });
   if (shown === telemetryShown) return;
   telemetryShown = shown;
   ui({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "" }); // the app window's settings
@@ -1809,7 +1842,9 @@ function followTelemetry(st) {
 function sendTelemetry(client) {
   if (client.device === "streamdeck" || config.telemetry === false) return;
   const st = telemetry.status();
-  client.send({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "", shields: st.live && st.vehicle ? st.shields : null });
+  // shipClass picks the ship's pictures on the deck (ships/<class>/ in the data folder).
+  client.send({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "", shipClass: st.live && st.vehicle ? st.shipClass || "" : "",
+    shields: st.live && st.vehicle ? st.shields : null });
 }
 if (config.telemetry !== false) telemetry.start();
 

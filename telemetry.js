@@ -88,7 +88,7 @@ function readFrame(buf) {
   const frame = msg(res, 3); // VehicleFrame
   if (!frame) return null;
   const v = msg(frame, 2);   // VehicleState; none while you aren't in a vehicle
-  if (!v) return { vehicle: false, ship: "", groups: {} };
+  if (!v) return { vehicle: false, ship: "", shipClass: "", groups: {} };
   const groups = {};
   const power = msg(v, 9);   // VehiclePowerState
   if (power) {
@@ -135,7 +135,15 @@ function readFrame(buf) {
   // them out). The faces' order isn't documented; front, back, left, right until a live test.
   const sh = msg(v, 10);     // VehicleShields
   const shields = sh ? { level: round2(float(sh, 1)), faces: floats(sh, 2).map(round2) } : null;
-  return { vehicle: true, ship: shipName(v), groups, shields };
+  return { vehicle: true, ship: shipName(v), shipClass: shipClass(v), groups, shields };
+}
+
+// The entity class as the game names it ("ANVL_Asgard"), for the deck's ship pictures: the
+// class field, else the name without its entity number. Only letters, digits and _ pass,
+// since it becomes a folder name in a URL.
+function shipClass(v) {
+  const c = (str(v, 2) || str(v, 1).replace(/_\d{6,}$/, "")).trim();
+  return /^[A-Za-z0-9_]{1,80}$/.test(c) ? c : "";
 }
 
 // To the nearest 5 %: the deck shows five steps per face, and finer values would only send
@@ -160,10 +168,10 @@ function shipName(v) {
 function create({ ports = [2942, 29420, 50051], onUpdate = () => {}, log = () => {} } = {}) {
   let session = null, timer = null, staleTimer = null, stopped = true;
   let portIndex = 0, reported = "", landedAt = 0;
-  let st = { live: false, vehicle: false, ship: "", groups: {}, shields: null };
+  let st = { live: false, vehicle: false, ship: "", shipClass: "", groups: {}, shields: null };
 
   const set = (next) => {
-    const changed = next.live !== st.live || next.vehicle !== st.vehicle || next.ship !== st.ship
+    const changed = next.live !== st.live || next.vehicle !== st.vehicle || next.ship !== st.ship || next.shipClass !== st.shipClass
       || JSON.stringify(next.shields || null) !== JSON.stringify(st.shields || null)
       || Object.keys(next.groups).length !== Object.keys(st.groups).length
       || Object.entries(next.groups).some(([g, on]) => st.groups[g] !== on);
@@ -220,7 +228,7 @@ function create({ ports = [2942, 29420, 50051], onUpdate = () => {}, log = () =>
           staleTimer.unref();
           if (frame && frame.groups.landed) landedAt = Date.now();
           else if (frame && frame.groups.landed === false && Date.now() - landedAt < LANDED_HOLD_MS) frame.groups.landed = true;
-          if (frame) set({ live: true, vehicle: frame.vehicle, ship: frame.ship, groups: frame.vehicle ? frame.groups : st.groups, shields: frame.vehicle ? frame.shields || null : null });
+          if (frame) set({ live: true, vehicle: frame.vehicle, ship: frame.ship, shipClass: frame.shipClass, groups: frame.vehicle ? frame.groups : st.groups, shields: frame.vehicle ? frame.shields || null : null });
           else if (!st.live) set({ ...st, live: true });
         }
       });
@@ -230,7 +238,7 @@ function create({ ports = [2942, 29420, 50051], onUpdate = () => {}, log = () =>
     });
   }
 
-  function status() { return { live: st.live, vehicle: st.vehicle, ship: st.ship, groups: { ...st.groups }, shields: st.shields }; }
+  function status() { return { live: st.live, vehicle: st.vehicle, ship: st.ship, shipClass: st.shipClass, groups: { ...st.groups }, shields: st.shields }; }
 
   return {
     start() { if (!stopped) return; stopped = false; connect(); },

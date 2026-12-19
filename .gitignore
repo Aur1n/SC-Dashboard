@@ -1,6 +1,10 @@
 # Per-player settings: pairing code, ports and local game paths.
 config.json
 
+# Ship pictures made from the player's own game files (Cloud Imperium Games' property):
+# they stay on that PC, never in the repository or the installer.
+ships/
+
 # Built on first run from native/keysender.cs.
 native/*.exe
 
