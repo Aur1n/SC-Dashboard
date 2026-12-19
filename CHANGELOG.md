@@ -5,6 +5,11 @@ section becomes the notes of its
 [GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
 before tagging a release.
 
+## Következő kiadás
+
+- **Könnyebb megtalálni az új elrendezéseket.** A tablet listájában elöl állnak, és a nevük
+  **Pilóta képernyő** és **Harc képernyő**, így a régi „Harc” elrendezéssel nem keverhetők.
+
 ## 2.2.1-hu.27 (2026-12-19)
 
 - **Új elrendezés: Pilóta.** Egy fekvő tablet, egyetlen képernyő a repüléshez. Középen a

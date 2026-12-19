@@ -347,8 +347,8 @@ choose under **Layout**. Each tablet and phone remembers its own choice:
 | **Prospector** | A Prospector panel first (laser, modules, flight ready, gear, lights, quantum), then Mining; Operator Modes first |
 | **Vulture** | A Vulture panel first (salvage, flight ready, gear, VTOL, quantum, doors), then Salvage; Operator Modes first |
 | **Left MFD** / **Right MFD** | One tablet per cockpit screen. Left: that MFD in five pages (Power with the shield ring, Weapons, Targets, Comms, Scan / Config); paging takes the game's screen to the same page. Right: Flight and Landing with flight instruments, Combat, Shields with the ship's hologram, Ship, Industry, On Foot/Comms and Emotes |
-| **Pilot** | One tablet held sideways, for flying, on one screen: the ship's hologram on its compass with speed, altitude and shields, the reactor's power units on the left, Flight Ready, gear and the rest on the right. Tap a shield wall to strengthen that side, the ship to even them out; drag to turn it |
-| **Fight** | The Pilot layout's partner for a second tablet: the ship from above in its shields with the side you're hit from, a target wheel and the pinned targets, countermeasures with what's left, missiles, and every gun with whether it's ready |
+| **Pilot screen** | One tablet held sideways, for flying, on one screen: the ship's hologram on its compass with speed, altitude and shields, the reactor's power units on the left, Flight Ready, gear and the rest on the right. Tap a shield wall to strengthen that side, the ship to even them out; drag to turn it |
+| **Fight screen** | The Pilot screen's partner for a second tablet: the ship from above in its shields with the side you're hit from, a target wheel and the pinned targets, countermeasures with what's left, missiles, and every gun with whether it's ready |
 | **SC-Dashboard HUD 2.0** | The 2.0 HUD as it was, with its free placement |
 | **Star Citizen** | A simpler tabbed grid of buttons |
 
@@ -492,7 +492,7 @@ destination and time left. The top bar of any grid layout shows where you are, w
 law holds there and armistice zones, where it has the room. What your ship or place doesn't have
 reads as a dash. In your own layouts, add **Flight instruments** in the layout editor.
 
-The **Pilot** layout's power columns have one block per power unit the ship's systems
+The **Pilot screen** layout's power columns have one block per power unit the ship's systems
 can take, as it's sold. Tap above or below the level for one unit, or drag. The game
 doesn't tell how many units each system has, so set them once: tap **Match the game**,
 set every column to what the game's power screen shows (this presses no keys), then

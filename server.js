@@ -1527,7 +1527,9 @@ const server = http.createServer((req, res) => {
     if (refusePairing(req, res, url)) return;
     const phone = url.searchParams.get("device") === "phone";
     const layouts = [];
-    for (const file of layoutFiles()) {
+    // The one-screen layouts first: they're easily missed, and "Combat" reads like "Fight".
+    const first = ["layouts/pilot.json", "layouts/fight.json"];
+    for (const file of [...first, ...layoutFiles().filter((f) => !first.includes(f))]) {
       try {
         const l = JSON.parse(readConfigFile(file));
         if (l.hidden === true) continue;

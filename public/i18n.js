@@ -342,6 +342,7 @@
     "compass S": ["S", "S", "S"],
     "compass W": ["O", "O", "W"],
     "Pilot screen": ["Pantalla de piloto", "Écran pilote", "Pilotenbildschirm"],
+    "Fight screen": ["Pantalla de combate", "Écran de combat", "Kampfbildschirm"],
     // ---------- flight instruments ----------
     "This page is out of date. Close it and open the deck again.": ["Esta página está desactualizada. Ciérrala y abre el deck de nuevo.", "Cette page n'est plus à jour. Fermez-la et rouvrez le deck.", "Diese Seite ist veraltet. Schließe sie und öffne das Deck neu."],
     "Flight instruments": ["Instrumentos de vuelo", "Instruments de vol", "Fluginstrumente"],
@@ -778,6 +779,7 @@
     "compass S": "D",
     "compass W": "Ny",
     "Pilot screen": "Pilóta képernyő",
+    "Fight screen": "Harc képernyő",
     "On": "be",
     "Off": "ki",
     "Fight": "Harc",
