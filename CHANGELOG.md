@@ -11,6 +11,15 @@ before tagging a release.
   telemetriáját (az 5.0 PTU-útmutatók ezt állítják be a `user.cfg`-ben), és ha
   a játék pajzsszintet küld (az 5.0 küld, a 4.10 nem), a pajzskör szegmensei a
   négy oldal valódi töltöttségét mutatják. Adat nélkül minden marad a régi.
+## 2.2.1-hu.23 (2026-12-19)
+
+- **Star Citizen 5.0: az ajtógombok újra működnek.** Az 5.0 az ajtók
+  nyitását, zárását, váltását, zárolását és feloldását másik parancscsoportba
+  tette, ezért a régi profil kötései nem éltek. A profil most az új csoportba
+  ír. **Telepítés után a profilt újra kell telepíteni és a játékban betölteni.**
+- A profil és az összefésülés az 5.0 gyári kiosztásához igazodik.
+- Fejlesztőknek: `tools/game-actions.js` a telepített játékból olvassa ki a
+  gyári kiosztást, és jelzi, ha egy patch érinti a gombjainkat.
 
 ## 2.2.1-hu.22 (2026-11-21)
 

@@ -389,7 +389,7 @@ function mergeAddToMap(body, map, rows) {
 }
 
 // Builds the merged profile. current: the player's actionmaps.xml; spoolup: SC-Dashboard's plain
-// profile; game: data/sc-actions-4.10.json's actions; contexts: data/sc-contexts.json's map.
+// profile; game: data/sc-actions-5.0.json's actions; contexts: data/sc-contexts.json's map.
 // Returns { xml, added: [{ action, keys, maps, moved }], kept } or null for a file that isn't
 // a profile. `moved` says the bind isn't SC-Dashboard's usual key.
 function mergeKeybindProfile(current, spoolup, game, contexts) {
@@ -505,7 +505,7 @@ if (mergeArg > -1) {
     process.exit(1);
   }
   const merged = mergeKeybindProfile(fs.readFileSync(source, "utf8"), readBundled("keybinds/SC-Dashboard-StarCitizen.xml").toString("utf8"),
-    JSON.parse(readBundled("data/sc-actions-4.10.json")).actions, JSON.parse(readBundled("data/sc-contexts.json")).contexts);
+    JSON.parse(readBundled("data/sc-actions-5.0.json")).actions, JSON.parse(readBundled("data/sc-contexts.json")).contexts);
   if (!merged) {
     console.error(`${source} isn't a Star Citizen keybind file.`);
     process.exit(1);

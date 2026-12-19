@@ -57,7 +57,7 @@ const ACTIONMAPS = {
   v_view_look_behind: ["seat_general"],
 
   // Ship systems, power, doors and lights
-  v_close_all_doors: ["spaceship_general", "vehicle_general"],
+  v_close_all_doors: ["seat_general"],
   v_engineering_assignment_engine_decrease: ["spaceship_power"],
   v_engineering_assignment_engine_increase: ["spaceship_power"],
   v_engineering_assignment_engine_max: ["spaceship_power"],
@@ -73,15 +73,15 @@ const ACTIONMAPS = {
   v_engineering_assignment_weapons_min: ["spaceship_power"],
   v_flightready: ["spaceship_general", "vehicle_general"],
   v_lights: ["lights_controller"],
-  v_lock_all_doors: ["spaceship_general", "vehicle_general"],
-  v_open_all_doors: ["spaceship_general", "vehicle_general"],
+  v_lock_all_doors: ["seat_general"],
+  v_open_all_doors: ["seat_general"],
   v_power_toggle: ["spaceship_power"],
   v_power_toggle_shields: ["spaceship_power"],
   v_power_toggle_thrusters: ["spaceship_power"],
   v_power_toggle_weapons: ["spaceship_power"],
   v_self_destruct: ["spaceship_general"],
-  v_toggle_all_doors: ["spaceship_general", "vehicle_general"],
-  v_unlock_all_doors: ["spaceship_general", "vehicle_general"],
+  v_toggle_all_doors: ["seat_general"],
+  v_unlock_all_doors: ["seat_general"],
 
   // Flight
   v_atc_request: ["spaceship_movement"],
@@ -177,7 +177,7 @@ const ACTIONMAPS = {
   v_target_toggle_pin_index_2: ["spaceship_targeting"],
   v_target_toggle_pin_index_3: ["spaceship_targeting"],
   v_target_unlock: ["spaceship_targeting"],
-  v_toggle_all_portlocks: ["spaceship_general", "vehicle_general"],
+  v_toggle_all_portlocks: ["seat_general"],
   v_weapon_countermeasure_decoy_burst_decrease: ["spaceship_defensive"],
   v_weapon_countermeasure_decoy_burst_increase: ["spaceship_defensive"],
   v_weapon_increase_max_missiles: ["spaceship_missiles"],
@@ -320,11 +320,11 @@ const DEFAULTS = {
 const CONTEXTS = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "sc-contexts.json"), "utf8")).contexts;
 const contextOf = (map) => CONTEXTS[map] || "global";
 
-// Every action in Star Citizen 4.10 with its map and default key (data/sc-actions-4.10.json).
+// Every action in Star Citizen 5.0 with its map and default key (data/sc-actions-5.0.json).
 // The list leaves out the menu map "default", so actions only there are taken on trust.
-const GAME = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "sc-actions-4.10.json"), "utf8"));
+const GAME = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "sc-actions-5.0.json"), "utf8"));
 const NOT_IN_GAME_LIST = new Set(["default"]);
-// Actions missing from the 4.10 list but still in the game's own blank layout
+// Actions missing from the 5.0 list but still in the game's own blank layout
 // (Data/Libs/Config/Mappings/layout_all_blank.xml), bound to find out in-game whether they
 // still work. Drop each once it's known.
 const ON_TRIAL = new Set([]);
