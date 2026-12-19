@@ -478,26 +478,27 @@ reads it when it's on, and then the lights show what the game says rather
 than what SC-Dashboard pressed: power, weapons, thrusters, shields, life
 support, coolers, gear, VTOL, flight assists, lights, doors and NAV / Quantum mode, even
 when you switch them with the mouse or a joystick. The status line on the deck
-shows the ship you sit in. When the game sends shield levels (Star Citizen 5.0
-does, 4.10 doesn't), the shield cluster's segments show each face's charge. The MFD tablets' ATC button reads **Request
-Takeoff** while you're landed and **Request Landing** in flight. The stream is unofficial and read only: SC-Dashboard
-sends the game nothing through it, and when it's off or a patch changes it,
+shows the ship you sit in, and the shield cluster's segments show each face's
+charge. The MFD tablets' ATC button reads **Request
+Takeoff** while you're landed and **Request Landing** in flight. It's read only: SC-Dashboard
+sends the game no action through it, and when it's off or a patch changes it,
 the deck works as before.
 
-To turn it on, tick **Turn on the game's telemetry** in the installer, or switch
-on **Game telemetry** under **Settings → Star Citizen** in the SC-Dashboard window,
-or run this once in PowerShell. Then quit the RSI Launcher and the game
-completely and start them again:
+Since Star Citizen 5.0 the game asks for a passphrase. To set it up, once:
 
-```
-setx GRPC_CLIENT_SERVER_ENABLED true
-```
+1. In the game, open **Options > Comms, FOIP, VR & Head Tracking**, scroll to
+   the end and set **Game Telemetry** to **Yes**.
+2. Click **Game Telemetry Passphrase** to copy it.
+3. In the SC-Dashboard window, open **Settings → Star Citizen**, paste it under
+   **Game telemetry passphrase** and click **Save**.
 
-Once your character is in the world, Game.log has a line with
-`<GameTelemetry> Local services server is running`, and the setting's line in
-the window says it's live with your ship's name. Switching it off there (or
-`setx GRPC_CLIENT_SERVER_ENABLED false`) turns it off again from the game's
-next start. `"telemetry": false` in
+The line beside the field says whether it's live, with your ship's name, or
+whether the game refused the passphrase. The passphrase stays the same until you
+click **Regenerate** in the game; then paste the new one. SC-Dashboard keeps it
+encrypted for your Windows account, sends it only to the game on this PC, and
+never shows or logs it. **Remove** deletes it, and SC-Dashboard stops reading the
+game. `SC_TELEMETRY_PASSPHRASE` passes it to a server run without the window.
+`"telemetry": false` in
 `config.json` stops SC-Dashboard reading it.
 
 ### Lit buttons
@@ -723,7 +724,7 @@ Uninstalling keeps them unless you choose to delete them.
 | `gameFolders` | the Star Citizen folder to use instead of finding it automatically: a `StarCitizen` folder, the folder holding it, or one channel's folder (`D:\Games\StarCitizen\PTU`); set with Settings → Star Citizen → **Change...** | `[]` (automatic) |
 | `gameLog` | `false` stops reading Star Citizen's Game.log for battle alerts | on |
 | `telemetry` | `false` stops reading Star Citizen's local telemetry stream (see [The game's own state](#the-games-own-state-telemetry)) | on |
-| `telemetryPorts` | the ports to look for that stream on (29420 is the one the 5.0 PTU guides set in `user.cfg`) | `[2942, 29420, 50051]` |
+| `telemetryPorts` | the ports to look for that stream on (the passphrase is sent to the first that answers) | `[2942, 29420]` |
 | `discovery` | answers the SpoolUp apps on your local network so they can list this PC (mDNS, `_spoolup._tcp`, UDP 5353), with its name, port and version; `false` turns it off (Settings → Network → Let the SpoolUp app find this PC) | on |
 | `tapMs` | how long a tap holds the key, in milliseconds (20 to 200: Star Citizen takes a longer press for a hold) | `60` |
 | `onlyWhenGameFocused` | only press keys while Star Citizen is in front; `false` sends them to whatever window is in front | `true` |

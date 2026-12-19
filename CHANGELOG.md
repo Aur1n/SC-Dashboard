@@ -7,10 +7,17 @@ before tagging a release.
 
 ## Következő kiadás
 
-- **Felkészülés az 5.0-ra:** a szerver a 29420-as porton is keresi a játék
-  telemetriáját (az 5.0 PTU-útmutatók ezt állítják be a `user.cfg`-ben), és ha
-  a játék pajzsszintet küld (az 5.0 küld, a 4.10 nem), a pajzskör szegmensei a
-  négy oldal valódi töltöttségét mutatják. Adat nélkül minden marad a régi.
+- **A telemetria az 5.0-val is működik.** A játék az 5.0-tól jelszót kér hozzá.
+  Másold ki a játékból (Options > Comms, FOIP, VR & Head Tracking > Game Telemetry
+  Passphrase), és illeszd be az app Beállítások → Star Citizen részén. Az app a
+  Windows-fiókodhoz kötve titkosítja, csak a játéknak küldi el ezen a gépen, és
+  soha nem mutatja meg vagy naplózza. Kiírja, ha a jelszó hiányzik vagy hibás.
+- A pajzskör a négy oldal valódi töltöttségét mutatja. Az egy- és kétoldalas
+  pajzsú hajókon is mind a négy ív ki van töltve.
+- A hajó neve úgy jelenik meg, ahogy a játék írja, és kiszálláskor eltűnik.
+- A telepítő és az app régi telemetria-kapcsolója megszűnt: az 5.0-ban a
+  telemetriát a játék beállításaiban kell bekapcsolni.
+
 ## 2.2.1-hu.23 (2026-12-19)
 
 - **Star Citizen 5.0: az ajtógombok újra működnek.** Az 5.0 az ajtók

@@ -103,7 +103,7 @@ node server.js --dry-run --port 8790 --game-log sample-Game.log
 ### Game telemetry
 
 `telemetry.js` reads the gRPC stream Star Citizen serves on 127.0.0.1 once
-`GRPC_CLIENT_SERVER_ENABLED=true` is set in Windows (port 2942, else 29420, the port 5.0 PTU guides set in `user.cfg`, else 50051;
+Game Telemetry is on in the game's options (port 2942, else 29420;
 `telemetryPorts` in `config.json`), calling
 `sc.game.telemetry.v1.GameTelemetryService/TelemetryStream` over Node's own
 `http2` and decoding only the fields it needs (the schema's source is in the
@@ -114,10 +114,20 @@ lights, light amplification, doors, door lock, NAV and Quantum mode, and `landed
 `setGroup()`, and presses leave those groups alone; anything else, and
 everything once the stream stops for 2 s, works from presses as before. Paired
 tablets get `{ t: "telemetry", live, ship, shields }` (not Stream Decks; `shields` is
-`{ level, faces: [front, back, left, right] }` from 0 to 1 in 5 % steps when the game sends
-them, 5.0 does and 4.10 doesn't, else `null`; the face order is a guess until a live test),
+`{ level, faces: [front, back, left, right] }` from 0 to 1 in 5 % steps, or `null` without
+shields; a bubble or a front and back shield is spread over the four),
 the shield clusters light their five segments per face from it, and the deck
 adds the ship's name to its status line. `"telemetry": false` turns it off.
+
+Since 5.0 each call needs `authorization: Bearer <passphrase>`. The passphrase is a
+secret: the app window keeps it in `%APPDATA%\SC-Dashboard\telemetry.dat`, encrypted
+with DPAPI for the Windows user, and hands it to the server on stdin
+(`telemetry-passphrase <text>`, nothing after it clears it); without the window the server
+takes `SC_TELEMETRY_PASSPHRASE`. Never put it in `config.json`, a command line, a log or a
+message to the tablets. The window hears `{ t: "telemetry", live, ship, problem }`, where
+`problem` is `missing`, `wrong` or `unset` while the game refuses the stream, else empty.
+A refused passphrase is tried again only every 30 s. Cloud Imperium's terms for the
+telemetry don't allow anything to act in the game in response to it: keep it to showing.
 
 To try it without the game, run the stand-in stream and point a dry run at it:
 
@@ -125,6 +135,9 @@ To try it without the game, run the stand-in stream and point a dry run at it:
 node tools/fake-telemetry.js --port 2943
 node server.js --dry-run --port 8790 --telemetry-port 2943
 ```
+
+`--passphrase test-pass` on the stand-in refuses readers without it (start the server with
+`SC_TELEMETRY_PASSPHRASE=test-pass`), and `--faces 1` or `2` sends the smaller shield layouts.
 
 ### The apps' discovery
 

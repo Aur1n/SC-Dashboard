@@ -38,6 +38,10 @@ only to check and place its own keybinds, and never shows them to players.
 
 ### Star Citizen telemetry schema
 
+Cloud Imperium documents the telemetry service in
+[cig-oss/starcitizen-sdk](https://github.com/cig-oss/starcitizen-sdk), under its Star
+Citizen Developer Terms; SC-Dashboard contains no code or files from it.
+
 `telemetry.js` reads Star Citizen's local telemetry stream by the field numbers
 of the protocol description in
 [zolij/sc-telemetry-gateway](https://github.com/zolij/sc-telemetry-gateway)

@@ -128,7 +128,7 @@ async function buildApp() {
     return out;
   }
   const window = compileCs("launcher", path.join(APP, "SC-Dashboard.exe"), "SC-Dashboard",
-    { target: "winexe", refs: ["System.Windows.Forms.dll", "System.Drawing.dll", "System.Web.Extensions.dll"], icon: ico });
+    { target: "winexe", refs: ["System.Windows.Forms.dll", "System.Drawing.dll", "System.Web.Extensions.dll", "System.Security.dll"], icon: ico });
   const natives = [
     compileCs("keysender", path.join(APP, "native", "keysender.exe"), "SC-Dashboard key sender"),
     compileCs("voice", path.join(APP, "native", "voice.exe"), "SC-Dashboard voice commands", { refs: ["System.Speech.dll"] }),

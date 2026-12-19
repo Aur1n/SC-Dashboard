@@ -1,14 +1,13 @@
 // Ship state from Star Citizen's local telemetry: a gRPC stream the game serves on this PC
-// (127.0.0.1, no encryption, no sign-in) once GRPC_CLIENT_SERVER_ENABLED=true is set in
-// Windows before the launcher starts. The game then writes "<GameTelemetry> Local services
-// server is running on 127.0.0.1:2942" in its Game.log and streams about 17 frames a second
-// once your character is in the world. It's read only: nothing here sends the game anything.
+// (127.0.0.1, port 2942) once Game Telemetry is on under Options > Comms, FOIP, VR & Head
+// Tracking. Since 5.0 every call carries the passphrase the game shows there; it stays the same
+// until the player clicks Regenerate. It's a secret: it isn't logged, and goes to 127.0.0.1
+// only. It's read only: nothing here sends the game an action.
 //
-// The stream isn't documented by Cloud Imperium; the field numbers below follow the schema the
-// community read out of the game, proto/sc/game/telemetry/v1/{api,types}.proto in
-// https://github.com/zolij/sc-telemetry-gateway (Apache License 2.0, see
-// THIRD-PARTY-NOTICES.md). A patch may change it: fields this doesn't know are skipped, and
-// when the stream can't be reached the deck works as before, from what SC-Dashboard pressed.
+// Cloud Imperium documents the service in https://github.com/cig-oss/starcitizen-sdk
+// (docs/telemetry-service.md, and api.proto and types.proto for the field numbers below). A
+// patch may change it: fields this doesn't know are skipped, and when the stream can't be
+// reached the deck works as before, from what SC-Dashboard pressed.
 //
 // gRPC here is HTTP/2 with a 5-byte frame header, and protobuf a short walk over tagged
 // fields, so this uses Node's built-in http2 and no gRPC library: the server requires this
@@ -18,7 +17,9 @@ const http2 = require("http2");
 
 const PATH = "/sc.game.telemetry.v1.GameTelemetryService/TelemetryStream";
 const AGAIN_MS = 5000;   // try again this long after the stream can't be reached or ends
+const REFUSED_MS = 30000; // the passphrase is missing or wrong: the same one fails again
 const STALE_MS = 2000;   // no frame for this long: the deck goes back to its own guesses
+const LEFT_MS = 1000;    // frames without a vehicle for this long: you left the ship
 // is_landed flickers off for a moment while a ship settles on a pad (a live test, also on a
 // moving carrier), so "landed" ends only once it has been off this long.
 const LANDED_HOLD_MS = 3000;
@@ -77,6 +78,7 @@ const float = (f, no) => { const all = floats(f, no); return all.length ? all[al
 const DEPLOYED = new Set([2, 3]); // VehicleComponentDeploymentState DEPLOYING, DEPLOYED
 const NAVIGATION = 1;             // VehicleMasterMode
 const OPENED = 1, LOCKED = 2;     // VehicleDoorState
+const UNAUTHENTICATED = "16", UNAVAILABLE = "14"; // gRPC status codes
 const ANNUNCIATOR_OFF = 2;        // AnnunciatorState (0 unspecified, 1 nominal, 3-6 minor/major)
 
 // One TelemetryStreamResponse: { vehicle, ship, groups } with the deck's state groups (layouts' "state":
@@ -122,48 +124,58 @@ function readFrame(buf) {
     if (doors[1]) groups.doors = num(doors, 1) === OPENED;
     if (doors[2]) groups["door-lock"] = num(doors, 2) === LOCKED;
   }
-  // NAV and Quantum mode: 4.10 sends no master mode (field 12), but in a live test its QDRV
-  // annunciator went from OFF to NOMINAL each time the ship went to NAV / Quantum mode (and
-  // shields went down with it), and back on SCM. A master mode, where a version sends one, wins.
+  // NAV and Quantum mode: the master mode tells. 4.10 sent none, but its QDRV annunciator went
+  // from OFF to NOMINAL with NAV / Quantum mode, so that stands in where there's no master mode.
   const ann = msg(v, 7);     // VehicleAnnunciator
   if (ann && num(ann, 6)) groups["nav-mode"] = groups["quantum-mode"] = num(ann, 6) !== ANNUNCIATOR_OFF;
   const master = msg(v, 12); // VehicleMasterModeState
   if (master && master[1]) groups["nav-mode"] = groups["quantum-mode"] = num(master, 1) === NAVIGATION;
   // Flight Ready has no field of its own (nothing in the frame changed with it in a live
   // test), so the deck keeps guessing that one from its presses.
-  // Shield level and faces: 5.0 sends them (0 to 1 as observed on the PTU; 4.10 LIVE leaves
-  // them out). The faces' order isn't documented; front, back, left, right until a live test.
   const sh = msg(v, 10);     // VehicleShields
-  const shields = sh ? { level: round2(float(sh, 1)), faces: floats(sh, 2).map(round2) } : null;
+  const shields = sh ? { level: round2(float(sh, 1)), faces: fourFaces(floats(sh, 2).map(round2)) } : null;
   return { vehicle: true, ship: shipName(v), groups, shields };
+}
+
+// The game sends a ship's faces in the order front, back, left, right: all four, front and back
+// only, or one for a bubble. The deck draws four, so a bubble fills them all, and the sides of
+// a front and back shield show the two together.
+function fourFaces(f) {
+  if (f.length === 1) return [f[0], f[0], f[0], f[0]];
+  if (f.length === 2) { const side = round2((f[0] + f[1]) / 2); return [f[0], f[1], side, side]; }
+  return f;
 }
 
 // To the nearest 5 %: the deck shows five steps per face, and finer values would only send
 // the tablets a message a frame while shields recharge.
 const round2 = (n) => Math.round(Math.max(0, Math.min(1, n)) * 20) / 20;
 
-// 4.10 sends the entity as the name ("ANVL_Asgard_942761479621") and the class
-// ("ANVL_Asgard") without a manufacturer, so the deck shows the class made readable
-// ("ANVL Asgard"), else the name without its entity number.
+// The name as the game shows it ("RSI Aurora Mk I MR"), else the class ("RSI_Aurora_MR") made
+// readable. 4.10 sent the entity as the name ("ANVL_Asgard_942761479621"): without its number.
 function shipName(v) {
   const readable = (s) => s.replace(/_\d{6,}$/, "").replace(/_/g, " ").trim();
-  return readable(str(v, 2)) || readable(str(v, 1)) || "Ship";
+  return readable(str(v, 1)) || readable(str(v, 2)) || "Ship";
 }
 
 // ---------- the stream ----------
 
+// What the game allows: up to 128 printable ASCII characters, no space at either end.
+const isPassphrase = (text) => typeof text === "string" && /^[!-~]([ -~]{0,126}[!-~])?$/.test(text);
+
 // create({ ports, onUpdate, log }): follows the telemetry on the first of `ports` that answers,
 // trying again every few seconds while none does. onUpdate(status) hears every change of
-// status(): { live, vehicle, ship, groups }. live is true while frames arrive, vehicle while
-// they come from a vehicle you sit in; groups holds the state groups the game told last (kept
-// after the stream stops, but no longer live).
-function create({ ports = [2942, 29420, 50051], onUpdate = () => {}, log = () => {} } = {}) {
+// status(): { live, vehicle, ship, groups, shields, problem }. live is true while frames arrive,
+// vehicle while they come from a vehicle you sit in; groups holds the state groups the game told
+// last (kept after the stream stops, but no longer live). problem says why a game that answers
+// isn't read: "missing" or "wrong" (the passphrase), "unset" (the game has none yet), else "".
+function create({ ports = [2942, 29420], passphrase = "", onUpdate = () => {}, log = () => {} } = {}) {
   let session = null, timer = null, staleTimer = null, stopped = true;
-  let portIndex = 0, reported = "", landedAt = 0;
-  let st = { live: false, vehicle: false, ship: "", groups: {}, shields: null };
+  let portIndex = 0, reported = "", landedAt = 0, vehicleAt = 0;
+  let secret = isPassphrase(passphrase) ? passphrase : "";
+  let st = { live: false, vehicle: false, ship: "", groups: {}, shields: null, problem: "" };
 
   const set = (next) => {
-    const changed = next.live !== st.live || next.vehicle !== st.vehicle || next.ship !== st.ship
+    const changed = next.live !== st.live || next.vehicle !== st.vehicle || next.ship !== st.ship || next.problem !== st.problem
       || JSON.stringify(next.shields || null) !== JSON.stringify(st.shields || null)
       || Object.keys(next.groups).length !== Object.keys(st.groups).length
       || Object.entries(next.groups).some(([g, on]) => st.groups[g] !== on);
@@ -173,9 +185,9 @@ function create({ ports = [2942, 29420, 50051], onUpdate = () => {}, log = () =>
   // One line per kind of trouble, not one every few seconds.
   const note = (text) => { if (text !== reported) { reported = text; log(text); } };
 
-  function again() {
+  function again(ms = AGAIN_MS) {
     if (stopped || timer) return;
-    timer = setTimeout(() => { timer = null; connect(); }, AGAIN_MS);
+    timer = setTimeout(() => { timer = null; connect(); }, ms);
     timer.unref();
   }
   function drop() {
@@ -194,14 +206,32 @@ function create({ ports = [2942, 29420, 50051], onUpdate = () => {}, log = () =>
     s.on("close", () => {
       if (session !== s) return;
       session = null; drop(); portIndex++; again();
+      if (st.problem) set({ ...st, problem: "" }); // the game is gone, and its answer with it
       note(`Telemetry: no stream from the game on port ${ports.join(" or ")}; looking again every ${AGAIN_MS / 1000} s.`);
     });
     s.on("connect", () => {
-      const req = s.request({ ":method": "POST", ":path": PATH, "content-type": "application/grpc", te: "trailers" });
+      const req = s.request({ ":method": "POST", ":path": PATH, "content-type": "application/grpc", te: "trailers",
+        ...(secret ? { authorization: `Bearer ${secret}` } : {}) });
       req.on("error", () => {});
       req.on("response", (headers) => {
         if (headers[":status"] !== 200) note(`Telemetry: the game answered ${headers[":status"]} on port ${port}`);
+        ended(headers); // a refused call has its status here, without trailers
       });
+      req.on("trailers", (headers) => ended(headers));
+      let refused = false;
+      const ended = (headers) => {
+        const code = headers["grpc-status"];
+        if (code === UNAUTHENTICATED) {
+          refused = true;
+          set({ ...st, live: false, problem: secret ? "wrong" : "missing" });
+          note(secret
+            ? "Telemetry: the game didn't accept the saved passphrase. Copy it again from the game (Options > Comms, FOIP, VR & Head Tracking > Game Telemetry Passphrase) into Settings."
+            : "Telemetry: the game asks for its passphrase. Copy it from the game (Options > Comms, FOIP, VR & Head Tracking > Game Telemetry Passphrase) into Settings.");
+        } else if (code === UNAVAILABLE) {
+          set({ ...st, live: false, problem: "unset" });
+          note("Telemetry: the game has no passphrase yet. Turn on Game Telemetry in the game under Options > Comms, FOIP, VR & Head Tracking.");
+        } else if (code && code !== "0") note(`Telemetry: the game ended the stream (gRPC status ${code}); trying again.`);
+      };
       let pending = Buffer.alloc(0), heard = false;
       req.on("data", (chunk) => {
         pending = pending.length ? Buffer.concat([pending, chunk]) : chunk;
@@ -220,19 +250,31 @@ function create({ ports = [2942, 29420, 50051], onUpdate = () => {}, log = () =>
           staleTimer.unref();
           if (frame && frame.groups.landed) landedAt = Date.now();
           else if (frame && frame.groups.landed === false && Date.now() - landedAt < LANDED_HOLD_MS) frame.groups.landed = true;
-          if (frame) set({ live: true, vehicle: frame.vehicle, ship: frame.ship, groups: frame.vehicle ? frame.groups : st.groups, shields: frame.vehicle ? frame.shields || null : null });
-          else if (!st.live) set({ ...st, live: true });
+          if (frame && frame.vehicle) vehicleAt = Date.now();
+          if (frame) set({ live: true, vehicle: frame.vehicle, ship: frame.ship, groups: frame.vehicle ? frame.groups : st.groups, shields: frame.vehicle ? frame.shields || null : null, problem: "" });
+          // On foot the frames carry no vehicle at all.
+          else if (st.vehicle && Date.now() - vehicleAt > LEFT_MS) set({ ...st, live: true, vehicle: false, ship: "", shields: null, problem: "" });
+          else if (!st.live) set({ ...st, live: true, problem: "" });
         }
       });
       // The game ended the stream (it quit, or the server restarted): start over.
-      req.on("close", () => { if (session === s) { session = null; s.close(); drop(); again(); } });
+      req.on("close", () => { if (session === s) { session = null; s.close(); drop(); again(refused ? REFUSED_MS : AGAIN_MS); } });
       req.end(Buffer.from([0, 0, 0, 0, 0])); // one empty TelemetryStreamRequest
     });
   }
 
-  function status() { return { live: st.live, vehicle: st.vehicle, ship: st.ship, groups: { ...st.groups }, shields: st.shields }; }
+  function status() { return { live: st.live, vehicle: st.vehicle, ship: st.ship, groups: { ...st.groups }, shields: st.shields, problem: st.problem }; }
 
   return {
+    // A new passphrase ("" for none) is tried at once. False when it can't be one.
+    setPassphrase(text) {
+      if (text !== "" && !isPassphrase(text)) return false;
+      if (text === secret) return true;
+      secret = text;
+      reported = "";
+      if (!stopped) { clearTimeout(timer); timer = null; drop(); connect(); }
+      return true;
+    },
     start() { if (!stopped) return; stopped = false; connect(); },
     stop() { stopped = true; clearTimeout(timer); timer = null; drop(); },
     status,

@@ -1782,26 +1782,34 @@ if (config.gameLog !== false) battle.start();
 
 // ---------- ship state from the game's telemetry ----------
 
-// telemetry.js reads the game's local telemetry stream, when the player turned it on in
-// Windows (GRPC_CLIENT_SERVER_ENABLED=true): the lights then show the game's power, flight
+// telemetry.js reads the game's local telemetry stream, when the player turned it on in the
+// game's options and saved its passphrase in the app window's settings: the lights then show the game's power, flight
 // assists, gear, doors and lights, and the decks show the ship's name. Without it, or when the
 // game isn't running, nothing changes. "telemetry": false in config.json turns it off,
 // "telemetryPorts" picks the ports; --telemetry-port <n> reads that port instead (a test
 // stream from tools/fake-telemetry.js next to a dry run).
+//
+// The passphrase is a secret, so it never goes into config.json, a command line or the log: the
+// app window keeps it encrypted and hands it over on stdin ("telemetry-passphrase <text>").
+// Without the window it comes from SC_TELEMETRY_PASSPHRASE, which is cleared here so the
+// programs the server starts don't inherit it.
+const envPassphrase = process.env.SC_TELEMETRY_PASSPHRASE || "";
+delete process.env.SC_TELEMETRY_PASSPHRASE;
 const telemetryPortArg = process.argv.indexOf("--telemetry-port");
 const telemetry = gameTelemetry.create({
   ports: telemetryPortArg > -1 ? [Number(process.argv[telemetryPortArg + 1]) || 2942]
-    : Array.isArray(config.telemetryPorts) && config.telemetryPorts.length ? config.telemetryPorts : [2942, 29420, 50051],
+    : Array.isArray(config.telemetryPorts) && config.telemetryPorts.length ? config.telemetryPorts : [2942, 29420],
+  passphrase: envPassphrase,
   onUpdate: followTelemetry,
   log: (text) => console.log(text),
 });
 let telemetryShown = "";
 function followTelemetry(st) {
   if (st.live && st.vehicle) for (const [group, on] of Object.entries(st.groups)) if (Boolean(buttonStates.get(group)) !== on) setGroup(group, on);
-  const shown = JSON.stringify({ live: st.live, ship: st.vehicle ? st.ship : "", shields: st.live && st.vehicle ? st.shields : null });
+  const shown = JSON.stringify({ live: st.live, ship: st.vehicle ? st.ship : "", shields: st.live && st.vehicle ? st.shields : null, problem: st.problem });
   if (shown === telemetryShown) return;
   telemetryShown = shown;
-  ui({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "" }); // the app window's settings
+  ui({ t: "telemetry", live: st.live, ship: st.live && st.vehicle ? st.ship : "", problem: st.problem }); // the app window's settings
   if (DRY_RUN) console.log(`Telemetry: ${st.live ? (st.vehicle ? st.ship : "live, no vehicle") : "not live"}`);
   for (const c of tablets) sendTelemetry(c);
 }
@@ -2004,6 +2012,11 @@ if (UI) {
     pendingInput = lines.pop();
     for (const line of lines.map((l) => l.trim())) {
       if (line === "quit") { shutdown(); return; }
+      const pass = /^telemetry-passphrase(?: (.*))?$/.exec(line); // never logged; none clears it
+      if (pass) {
+        if (!telemetry.setPassphrase(pass[1] || "")) console.error("Telemetry: that passphrase can't be one of the game's.");
+        continue;
+      }
       const set = /^set (\w+) (.+)$/.exec(line);
       if (set) applySetting(set[1], set[2].trim());
     }

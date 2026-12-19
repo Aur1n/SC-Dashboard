@@ -2,8 +2,11 @@
 // it serves the same gRPC call on 127.0.0.1 and sends a made-up ship whose power, flight
 // assists, gear, doors and lights change every few seconds. For development only.
 //
-//   node tools/fake-telemetry.js [--port 2943] [--ship "Anvil Arrow"]
+//   node tools/fake-telemetry.js [--port 2943] [--ship "Anvil Arrow"] [--faces 4] [--passphrase test-pass]
 //   node server.js --dry-run --port 8790 --telemetry-port 2943
+//
+// --faces 1 or 2 sends a bubble or a front and back shield. --passphrase refuses readers
+// without it, as the game does since 5.0; give a made-up one, never the game's own.
 //
 // Port 2943 by default, so it never stands in front of the real game's 2942.
 "use strict";
@@ -12,6 +15,8 @@ const http2 = require("http2");
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : fallback; };
 const PORT = Number(arg("--port", 2943));
 const SHIP = String(arg("--ship", "Anvil Arrow"));
+const FACES = Number(arg("--faces", 4));
+const PASSPHRASE = String(arg("--passphrase", ""));
 const FRAME_MS = 60;  // about the game's 17 frames a second
 const STEP_MS = 3000; // the made-up ship changes this often
 
@@ -45,11 +50,11 @@ function frame(n) {
   const doors = message([[1, on(5) ? 1 : 2], [2, on(10) ? 2 : 1]]);
   // 4.10 sends no master mode; its QDRV annunciator is NOMINAL (1) in NAV / Quantum mode, else OFF (2).
   const annunciators = message([[1, 1], [6, on(6, 0.5) ? 1 : 2]]);
-  // Shields as 5.0 sends them (4.10 doesn't): a level and four faces, draining and recharging.
+  // Shields: a level and the faces (front, back, left, right), draining and recharging.
   const wave = (k) => 0.5 + 0.5 * Math.cos((Date.now() / 4000) + k);
-  const faces = [wave(0), wave(1.5), wave(3), wave(4.5)];
-  const shields = Buffer.concat([tag(1, 5), f32s([faces.reduce((a, b) => a + b) / 4]), tag(2, 2), varint(16), f32s(faces)]);
-  const vehicle = message([[1, `${SHIP.replace(/ /g, "_")}_942761479621`], [2, SHIP.replace(/ /g, "_")], [4, 1], [5, on(2, 0.5)], [6, doors], [7, annunciators], [8, flight], [9, power], [10, shields]]);
+  const faces = [wave(0), wave(1.5), wave(3), wave(4.5)].slice(0, FACES);
+  const shields = Buffer.concat([tag(1, 5), f32s([faces.reduce((a, b) => a + b) / FACES]), tag(2, 2), varint(FACES * 4), f32s(faces)]);
+  const vehicle = message([[1, SHIP], [2, SHIP.replace(/ /g, "_")], [4, 1], [5, on(2, 0.5)], [6, doors], [7, annunciators], [8, flight], [9, power], [10, shields]]);
   return message([[3, message([[2, vehicle]])]]);
 }
 
@@ -62,6 +67,11 @@ server.on("stream", (stream, headers) => {
     stream.respond({ ":status": 200, "content-type": "application/grpc" }, { waitForTrailers: true });
     stream.on("wantTrailers", () => stream.sendTrailers({ "grpc-status": "12" }));
     stream.end();
+    return;
+  }
+  if (PASSPHRASE && headers.authorization !== `Bearer ${PASSPHRASE}`) {
+    console.log("Refused a reader: missing or wrong passphrase.");
+    stream.respond({ ":status": 200, "content-type": "application/grpc", "grpc-status": "16", "grpc-message": "Missing or wrong telemetry passphrase." }, { endStream: true });
     return;
   }
   stream.respond({ ":status": 200, "content-type": "application/grpc" });
