@@ -5,6 +5,14 @@ section becomes the notes of its
 [GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
 before tagging a release.
 
+## Következő kiadás
+
+- **A fegyverek a rendes nevükön** és méretükkel látszanak, nem a játék belső kódnevén.
+- **Tiszta fegyverjelzés a Harcon.** A fegyverek alatti csík töltöttségnek látszott, és
+  végig tűzkészt mutatott. Helyette lámpa és felirat van: élesítve, nincs élesítve vagy nincs
+  áram. A fegyver fogyó energiáját a játék nem küldi el. A kockák mellett ott áll, hogy ez a
+  fegyverenergia beállítása, nem a töltöttség.
+
 ## 2.2.1-hu.29 (2026-12-19)
 
 - **Új képernyő: Gyalog.** Középen a karaktered, körülötte az élet és az oxigén, a pulzus, a

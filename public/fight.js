@@ -30,9 +30,15 @@
     if (!sizing) sizing = fetch("gun-sizes.json").then((r) => (r.ok ? r.json() : null)).then((j) => {
       const all = (j && j.sizes) || {}, short = {};
       for (const [name, n] of Object.entries(all)) { const s = shortName(name); short[s] = short[s] === undefined || short[s] === n ? n : 0; }
-      sizes = { all, short };
+      sizes = { all, short, classes: (j && j.classes) || {} };
     }).catch(() => { sizing = null; });
     return sizing;
+  };
+  // 5.0 sends a gun's class and number ("KLWE_LaserRepeater_S3_1005230453870"), not its name.
+  const nameOf = (name) => {
+    const cls = String(name).replace(/_\d{6,}$/, "");
+    if (sizes && sizes.classes[cls]) return sizes.classes[cls];
+    return /^[A-Z0-9]{3,5}_\w+$/.test(cls) ? cls.replace(/^[A-Z0-9]+_/, "").replace(/_S\d+.*$/, "").replace(/([a-z])([A-Z])/g, "$1 $2") : cls;
   };
   const sizeOf = (name) => { const n = sizes ? sizes.all[name] || sizes.short[shortName(name)] : 0; return n ? `S${n}` : ""; };
 
@@ -167,7 +173,7 @@
     mid.innerHTML = `<canvas class="pl-ov"></canvas><canvas class="pl-gl"></canvas><div class="pl-modes"></div>
       <div class="pl-n tl"><b></b><span>${tr("shields")}</span></div><div class="pl-n tr"><b></b><span>${tr("hull")}</span></div>
       <div class="fg-alarm" role="status"></div>
-      <div class="pl-shp"></div><div class="fg-guns"><div class="fg-cap"><span></span><div class="fg-pips"></div></div><div class="fg-row"></div></div>`;
+      <div class="pl-shp"></div><div class="fg-guns"><div class="fg-cap"><span></span><span class="fg-power">${tr("Gun power")}</span><div class="fg-pips"></div></div><div class="fg-row"></div></div>`;
     const modes = mid.querySelector(".pl-modes"), alarm = mid.querySelector(".fg-alarm"), [shieldsN, hullN] = mid.querySelectorAll(".pl-n b");
     modes.append(...e.modes.map((d) => key(d, { cls: "pl-mode" })));
     const mode = (i) => [...modes.children].forEach((b, n) => b.classList.toggle("sel", n === i));
@@ -208,16 +214,20 @@
     function guns(list) {
       // Up to eight show one by one; more (a capital ship's) are put together by name.
       const by = new Map();
-      for (const [i, g] of list.entries()) { const id = list.length > 8 ? shortName(g.name) : String(i); const c = by.get(id) || { name: shortName(g.name), full: g.name, all: 0, ready: 0, power: 0 }; c.all++; if (g.ready) c.ready++; if (g.power) c.power++; by.set(id, c); }
+      for (const [i, raw] of list.entries()) { const g = { ...raw, name: nameOf(raw.name) }, id = list.length > 8 ? shortName(g.name) : String(i); const c = by.get(id) || { name: shortName(g.name), full: g.name, all: 0, ready: 0, power: 0 }; c.all++; if (g.ready) c.ready++; if (g.power) c.power++; by.set(id, c); }
       const cells = [...by.values()].slice(0, 8), text = JSON.stringify(cells);
       if (rowEl._was === text) return;
       rowEl._was = text;
       rowEl.innerHTML = "";
       for (const c of cells) {
-        const el = ctx.make("div", `fg-gun ${!c.power ? "off" : c.ready ? "ok" : "wait"}`, "<b></b><span></span><i></i>");
+        const el = ctx.make("div", `fg-gun ${!c.power ? "off" : c.ready ? "ok" : "wait"}`, "<b></b><span></span><i></i><em></em>");
         el.children[0].textContent = c.name;
-        el.children[1].textContent = c.all > 1 ? `${c.ready}/${c.all}` : sizeOf(c.full) || tr(!c.power ? "no power" : c.ready ? "ready" : "waiting");
-        el.title = `${c.full}: ${tr(!c.power ? "no power" : c.ready ? "ready" : "waiting")}`;
+        el.children[1].textContent = c.all > 1 ? `${c.ready}/${c.all}` : sizeOf(c.full) || "";
+        // The game's "ready to fire" only means the guns are armed: measured live in 5.0, it goes
+        // off in missile mode and stays on with the charge shot empty, which it doesn't send.
+        const state = tr(!c.power ? "no power" : c.ready ? "armed" : "not armed");
+        el.children[3].textContent = state;
+        el.title = `${c.full}: ${state}`;
         rowEl.appendChild(el);
       }
     }
@@ -235,7 +245,7 @@
       const cls = shipClass();
       if (cls && cls !== ship) { if (ship) { pins = ["", "", ""]; armed = 1; burst = null; } ship = cls; paintSent(); }
       const list = (w && w.guns) || [];
-      put(cap, list.length ? `${w.group ? `${tr(w.group)}, ` : ""}${tr("{0} of {1} ready").replace("{0}", String(list.filter((g) => g.ready).length)).replace("{1}", String(list.length))}` : tr(d ? "No weapon data" : "No telemetry"));
+      put(cap, list.length ? `${w.group ? `${tr(w.group)}, ` : ""}${tr("{0} of {1} armed").replace("{0}", String(list.filter((g) => g.ready).length)).replace("{1}", String(list.length))}` : tr(d ? "No weapon data" : "No telemetry"));
       guns(list);
       if (d && d.operator === MISSILE) mode(1); else if (d && d.operator === COMBAT) mode(0);
     };

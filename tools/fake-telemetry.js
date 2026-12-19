@@ -72,7 +72,7 @@ function frame(n) {
   const health = f32(11, 0.55 + 0.45 * Math.cos(t / 15));
   const location = message([...["Stanton", "Hurston", "Lorville"].map((p) => [1, place(p)]), [2, place("Hurston Dynamics")], [3, on(2)]]);
   // Weapons: eight guns, one out of power, others cooling down by turns, and the countermeasures.
-  const guns = ["CF-447 Rhino Repeater", "CF-447 Rhino Repeater", ...Array(6).fill("CF-337 Panther Repeater")];
+  const guns = ["CF-447 Rhino Repeater", "CF-447 Rhino Repeater", ...Array.from({ length: 6 }, (_, i) => `KLWE_LaserRepeater_S3_10052304538${30 + i}`)];
   const weapons = message([[1, message([[4, on(3)], [8, on(5)]])], [3, "All Weapons"],
     ...guns.map((name, i) => [4, message([[1, name], [2, i !== 5], [3, i !== 5 && Math.sin(t * 0.8 + i * 1.9) < 0.8], [4, true]])]),
     [5, message([[1, 1], [2, 24 - (Math.floor(t / 4) % 20)]])], [5, message([[1, 2], [2, 6 - (Math.floor(t / 9) % 6)]])]]);

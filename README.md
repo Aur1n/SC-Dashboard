@@ -348,7 +348,7 @@ choose under **Layout**. Each tablet and phone remembers its own choice:
 | **Vulture** | A Vulture panel first (salvage, flight ready, gear, VTOL, quantum, doors), then Salvage; Operator Modes first |
 | **Left MFD** / **Right MFD** | One tablet per cockpit screen. Left: that MFD in five pages (Power with the shield ring, Weapons, Targets, Comms, Scan / Config); paging takes the game's screen to the same page. Right: Flight and Landing with flight instruments, Combat, Shields with the ship's hologram, Ship, Industry, On Foot/Comms and Emotes |
 | **Pilot screen** | One tablet held sideways, for flying, on one screen: the ship's hologram on its compass with speed, altitude and shields, the reactor's power units on the left, Flight Ready, gear and the rest on the right. Tap a shield wall to strengthen that side, the ship to even them out; drag to turn it |
-| **Fight screen** | The Pilot screen's partner for a second tablet: the ship from above in its shields with the side you're hit from, a target wheel and the pinned targets, who hit you last and from where, countermeasures with what's left, missiles, and every gun with its size and whether it's ready. The tabs at the bottom of these screens switch between them, so one tablet is enough too |
+| **Fight screen** | The Pilot screen's partner for a second tablet: the ship from above in its shields with the side you're hit from, a target wheel and the pinned targets, who hit you last and from where, countermeasures with what's left, missiles, and every gun with its size and whether it's armed. The tabs at the bottom of these screens switch between them, so one tablet is enough too |
 | **Industry screen** | Another one for the second tablet. Mining: a lever that changes the laser's power while you pull it, the laser, fracture or extract, the three modules, scan and ping. Salvage: both heads with their aim and modifiers, beam spacing, break up and disintegrate |
 | **On foot screen** | For when you're out of the ship: your health, blood oxygen, pulse, food, water and the air outside, with your weapons, supplies, helmet and items around them |
 | **Talk screen** | Push to talk, invites and calls beside the emote board, with the contract you track and where you are |
@@ -505,7 +505,8 @@ Coolers, radar and life support have no keys in the game, so those columns only 
 toward the reactor.
 
 On the **Fight screen** the game doesn't tell your pins or how many missiles are armed, so those
-are what you tapped here, and the decoy burst is how many decoys your last launch took. The
+are what you tapped here, and the decoy burst is how many decoys your last launch took. A gun's
+lamp says whether it's armed; the game doesn't send how much charge or ammo it has left. The
 **Closest** button in the target wheel needs the SC-Dashboard keybind profile.
 
 The game sends nothing about mining or salvage but the mode you're in, so the **Industry
