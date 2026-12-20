@@ -615,12 +615,20 @@ stages separately, for signing services.
 The hologram and the top-down pictures of every ship are made from the game's own files, so
 they belong to Cloud Imperium Games and are never committed. The installer carries them anyway,
 from a separate download: a release named `ships-pack` with one asset, `ships-pack.zip`, that
-holds `<entity class>/top.png`, `holo.glb` and `meta.json` for each ship. The Release workflow
-downloads it into `ships-pack/` (the `SHIPS_PACK` environment variable points the build at
-another folder), `scripts/build.js` copies it to `build/app/ships`, and the installer puts it
-in `ships/` next to the app. A ship in the player's own data folder (`%APPDATA%\SC-Dashboard\ships`)
-replaces the bundled one. Without the `ships-pack` release the installer builds, just without
-models; deleting that release is how the models are taken down, with no change to the history.
+holds `<entity class>/top.png`, `holo.glb` and `meta.json` for each ship. The main installer
+carries none of it, so everything in it can be code-signed. The Release workflow downloads the
+pack into `ships-pack/` (the `SHIPS_PACK` environment variable points the build at another
+folder), and `npm run build -- --ships` builds a separate, unsigned installer from it
+(`installer/SC-Dashboard-Ships.iss`, `SC-Dashboard-Ships-Setup-<version>.exe`, attached to the
+release). It needs no administrator rights and installs into `%APPDATA%\SC-Dashboard\ships`,
+the player's own data folder, which the app looks in first. Releases up to 2.2.1-hu.30 put the
+models in `ships/` next to the app; those stay after an update. Without the `ships-pack`
+release no models installer is built; deleting that release is how the models are taken down,
+with no change to the history.
+
+For your own use, one full installer with the models inside: `SHIPS_IN_INSTALLER=1` (PowerShell:
+`$env:SHIPS_IN_INSTALLER = "1"`) before `npm run build`, with the pack in `ships-pack/`. It stops
+if signing is on, and the release workflow never sets it. Don't publish that installer.
 
 ## Releasing
 
@@ -644,10 +652,11 @@ already released.
 
 ## Code signing
 
-Published releases are always signed: a run with **Publish** (or a version tag)
-stops before building when no signing is set up. Test builds stay unsigned, so
-Windows SmartScreen warns about an "unknown publisher" there, and antivirus tools
-are warier of the key sender, which types keys into other programs. The workflow
+No signing is set up for this project yet, so its releases are unsigned: the
+workflow prints a warning, and Windows SmartScreen shows an "unknown publisher"
+warning. Antivirus tools are also warier of the key sender, which types keys into
+other programs. When signing is set up, only releases are signed (a run with
+**Publish**, or a version tag); test builds stay unsigned. The workflow
 signs `SC-Dashboard.exe`, `SC-DashboardServer.exe`, the native helpers, the installer
 and its uninstaller, in one of three ways:
 

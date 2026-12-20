@@ -43,7 +43,7 @@ különben a gombok csak azt mutatják, amit megnyomtál. A telepítő 230 hajó
 > [!NOTE]
 > SC-Dashboard eredetileg a [SpoolUp](https://github.com/xattribution/SpoolUp) forkja volt (MIT licenc), de azóta saját projekt: saját képernyők, a játék telemetriájának használata, magyar felület, és a frissítések ebből a tárolóból jönnek. Az alábbi dokumentáció egy része a SpoolUpból származik; a változásokat a [CHANGELOG](CHANGELOG.md) sorolja.
 >
-> Fan project. Not affiliated with or endorsed by Cloud Imperium Games. Star Citizen and the manufacturer names belong to their owners; the emblems here are original designs, not the companies' logos. The ship models in the installer are made from the game's own files and belong to Cloud Imperium Games.
+> Fan project. Not affiliated with or endorsed by Cloud Imperium Games. Star Citizen and the manufacturer names belong to their owners; the emblems here are original designs, not the companies' logos. The ship models are made from the game's own files and belong to Cloud Imperium Games; they come in a separate installer, `SC-Dashboard-Ships-Setup-<version>.exe`, next to the main one in each release.
 
 
 **Contents:** [Features](#features) · [Get started](#get-started) ·

@@ -39,7 +39,7 @@ jobs:
       # Option B, SignPath Foundation (free for open source; see CODE_SIGNING.md):
       #   secret   SIGNPATH_API_TOKEN         the CI user's API token from SignPath
       #   variable SIGNPATH_ORGANIZATION_ID   your SignPath organization ID
-      #   variable SIGNPATH_PROJECT_SLUG      optional, default "tablet-deck"
+      #   variable SIGNPATH_PROJECT_SLUG      optional, default "sc-dashboard"
       #   variable SIGNPATH_POLICY_SLUG       optional, default "release-signing"
       SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
       #
@@ -170,11 +170,11 @@ jobs:
 
       - name: Sign the app files (SignPath)
         if: env.SIGNPATH_API_TOKEN != '' && env.RELEASE_TAG != ''
-        uses: signpath/github-action-submit-signing-request@v2
+        uses: signpath/github-action-submit-signing-request@v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'tablet-deck' }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'sc-dashboard' }}
           signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
           artifact-configuration-slug: app
           github-artifact-id: ${{ steps.unsigned-app.outputs.artifact-id }}
@@ -188,8 +188,9 @@ jobs:
         run: Copy-Item build/app-signed/* build/app -Recurse -Force
 
       # The ship models (Cloud Imperium Games' property) aren't in the repository: they sit in
-      # the release "ships-pack" as ships-pack.zip. Without that release the installer simply
-      # carries none; deleting it is how the models are taken down.
+      # the release "ships-pack" as ships-pack.zip. They never go into the main installer (the
+      # one that gets signed); they become a separate, unsigned installer further down. Without
+      # that release there is none; deleting it is how the models are taken down.
       - name: Fetch the ship models
         shell: pwsh
         env:
@@ -217,11 +218,11 @@ jobs:
 
       - name: Sign the installer (SignPath)
         if: env.SIGNPATH_API_TOKEN != '' && env.RELEASE_TAG != ''
-        uses: signpath/github-action-submit-signing-request@v2
+        uses: signpath/github-action-submit-signing-request@v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'tablet-deck' }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'sc-dashboard' }}
           signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
           artifact-configuration-slug: installer
           github-artifact-id: ${{ steps.unsigned-setup.outputs.artifact-id }}
@@ -236,6 +237,12 @@ jobs:
         run: |
           Copy-Item dist-signed/*.exe dist -Force
           npm run build -- --checksum
+
+      # The ship models installer is built after signing, so it is never part of a signing
+      # request. Unsigned, with program code of none: only pictures and 3D files.
+      - name: Build the ship models installer
+        shell: pwsh
+        run: npm run build -- --ships
 
       - uses: actions/upload-artifact@v7
         with:
@@ -252,6 +259,7 @@ jobs:
         run: |
           $version = $env:RELEASE_TAG.TrimStart("v")
           $setup = "dist/SC-Dashboard-Setup-$version.exe"
+          $ships = @(Get-ChildItem "dist/SC-Dashboard-Ships-Setup-$version.exe*" -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
           $hash = (Get-Content "$setup.sha256").Split(" ")[0]
           $changes = (node scripts/release-notes.js $version) -join "`n"
           $notes = @"
@@ -267,10 +275,12 @@ jobs:
 
           SHA-256: ``$hash``
 
+          **Hajómodellek:** a hologramok és a hajók képei a Cloud Imperium Games tulajdonában vannak, ezért külön telepítőben jönnek (**SC-Dashboard-Ships-Setup-$version.exe**, ha a kiadáshoz csatolva van). Az SC-Dashboard telepítése után futtasd; a modellek a ``%APPDATA%\SC-Dashboard\ships`` mappába kerülnek.
+
           > Fan project. Not affiliated with or endorsed by Cloud Imperium Games.
           "@
           # --target tags this commit when the tag doesn't exist yet (a run by hand).
-          gh release create $env:RELEASE_TAG $setup "$setup.sha256" --target "${{ github.sha }}" --title "SC-Dashboard $version" --notes $notes
+          gh release create $env:RELEASE_TAG $setup "$setup.sha256" @ships --target "${{ github.sha }}" --title "SC-Dashboard $version" --notes $notes
 
   # ---- The Android app (android/, docs/ANDROID.md) ----
   # Builds a signed APK, SC-Dashboard-<version>.apk, and attaches it to the release the build job

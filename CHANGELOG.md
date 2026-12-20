@@ -5,6 +5,15 @@ section becomes the notes of its
 [GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
 before tagging a release.
 
+## Kiadatlan
+
+- **A hajómodellek külön telepítőben jönnek.** A fő telepítő már nem tartalmaz semmit, ami a
+  Cloud Imperium Games tulajdona, így később kódaláírható. A modelleket a kiadás
+  `SC-Dashboard-Ships-Setup-<verzió>.exe` fájlja teszi fel (az SC-Dashboard után futtasd): a
+  `%APPDATA%\SC-Dashboard\ships` mappába kerülnek, ahol az app elsőként keresi őket. A már
+  telepített modellek a frissítéskor megmaradnak.
+- **A weboldal letöltőgombja** ennek a projektnek a kiadásait nézi.
+
 ## 2.2.1-hu.30 (2026-12-20)
 
 - **Új leírás és képernyőképek** a GitHub-oldalon: saját kinézettel, a mostani képernyőkkel.

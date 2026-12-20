@@ -6,10 +6,10 @@
   }
 
   // Without this (offline, or GitHub's rate limit) the buttons still open the releases page.
-  fetch("https://api.github.com/repos/xattribution/SpoolUp/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+  fetch("https://api.github.com/repos/Aur1n/SC-Dashboard/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((release) => {
-      const setup = (release.assets || []).find((a) => /^SpoolUp-Setup-.*\.exe$/.test(a.name));
+      const setup = (release.assets || []).find((a) => /^SC-Dashboard-Setup-.*\.exe$/.test(a.name));
       if (!setup) return;
       const mb = (setup.size / 1048576).toFixed(0);
       for (const a of document.querySelectorAll(".js-download")) a.href = setup.browser_download_url;

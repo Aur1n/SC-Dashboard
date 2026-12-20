@@ -20,6 +20,7 @@
 //   npm run build -- --app         steps 1-5: build/app
 //   npm run build -- --installer   step 6, from the build/app already there
 //   npm run build -- --checksum    only rewrite the checksum, after the installer was signed
+//   npm run build -- --ships       the separate, unsigned ship models installer (see addShips)
 //
 // Needs Windows, the C# compiler that ships with the .NET Framework, and Inno Setup 6
 // (ISCC.exe on PATH or in its usual folders, or set ISCC to its path).
@@ -236,13 +237,13 @@ async function buildApp() {
 
 // The ship models are Cloud Imperium Games' property, so they aren't in the repository: the
 // release workflow downloads them as the "ships-pack" release asset into ships-pack/ (or set
-// SHIPS_PACK to a folder of <class>/top.png, holo.glb, meta.json). Without them the installer
-// is built without models, and the player can make their own (tools/ship-models).
-function addShips() {
+// SHIPS_PACK to a folder of <class>/top.png, holo.glb, meta.json). The main installer, which
+// gets code-signed, never carries them: they go into a separate, unsigned installer
+// (--ships) that installs into the app's data folder. Without the pack that one isn't built.
+function addShips(out) {
   const src = process.env.SHIPS_PACK || path.join(ROOT, "ships-pack");
-  const out = path.join(APP, "ships");
   fs.rmSync(out, { recursive: true, force: true });
-  if (!fs.existsSync(src)) { console.log("No ships pack: the installer carries no ship models."); return; }
+  if (!fs.existsSync(src)) { console.log("No ships pack: no ship models."); return false; }
   let n = 0;
   for (const d of fs.readdirSync(src, { withFileTypes: true })) {
     if (!d.isDirectory() || !/^[A-Za-z0-9_]{1,80}$/.test(d.name)) continue;
@@ -252,22 +253,48 @@ function addShips() {
     for (const f of files) fs.copyFileSync(path.join(src, d.name, f), path.join(out, d.name, f));
     n++;
   }
-  console.log(`Ship models in the installer: ${n}`);
+  console.log(`Ship models: ${n}`);
+  return n > 0;
+}
+
+function findIscc() {
+  return firstExisting([
+    process.env.ISCC,
+    path.join(process.env.LOCALAPPDATA || "", "Programs", "Inno Setup 6", "ISCC.exe"),
+    path.join(process.env["ProgramFiles(x86)"] || "", "Inno Setup 6", "ISCC.exe"),
+    path.join(process.env.ProgramFiles || "", "Inno Setup 6", "ISCC.exe"),
+  ]) || "ISCC.exe";
+}
+
+// The separate ship models installer, dist/SC-Dashboard-Ships-Setup-<version>.exe. Never signed:
+// it is not part of what the signing service signs, and it holds no program code.
+function buildShipsInstaller() {
+  fs.mkdirSync(DIST, { recursive: true });
+  step("Building the ship models installer");
+  if (!addShips(path.join(BUILD, "ships-setup"))) return;
+  run(findIscc(), ["/Q", `/DAppVersion=${VERSION}`, `/DFileVersion=${FILE_VERSION}`, `/DBuildDir=${BUILD}`, `/O${DIST}`,
+    path.join(ROOT, "installer", "SC-Dashboard-Ships.iss")]);
+  const name = `SC-Dashboard-Ships-Setup-${VERSION}.exe`;
+  const hash = crypto.createHash("sha256").update(fs.readFileSync(path.join(DIST, name))).digest("hex");
+  fs.writeFileSync(path.join(DIST, `${name}.sha256`), `${hash}  ${name}\n`);
+  console.log(`\ndist/${name}\nSHA-256 ${hash}`);
 }
 
 // Step 6: the installer, from build/app.
 function buildInstaller() {
   if (!fs.existsSync(path.join(APP, "SC-Dashboard.exe"))) throw new Error("build/app is missing; run the --app stage first.");
   fs.mkdirSync(DIST, { recursive: true });
-  step("Adding the ship models");
-  addShips();
+  // Nothing proprietary in the (signed) installer, also not from an older build/app. Only for
+  // your own use, SHIPS_IN_INSTALLER=1 builds one full installer with the models inside; it
+  // refuses to when signing is on, and the release workflow never sets it.
+  fs.rmSync(path.join(APP, "ships"), { recursive: true, force: true });
+  if (process.env.SHIPS_IN_INSTALLER === "1") {
+    if (SIGN_CMD) throw new Error("SHIPS_IN_INSTALLER=1 is for personal builds: the ship models must not go into a signed installer.");
+    step("Adding the ship models (personal full build)");
+    addShips(path.join(APP, "ships"));
+  }
   step("Building the installer");
-  const iscc = firstExisting([
-    process.env.ISCC,
-    path.join(process.env.LOCALAPPDATA || "", "Programs", "Inno Setup 6", "ISCC.exe"),
-    path.join(process.env["ProgramFiles(x86)"] || "", "Inno Setup 6", "ISCC.exe"),
-    path.join(process.env.ProgramFiles || "", "Inno Setup 6", "ISCC.exe"),
-  ]) || "ISCC.exe";
+  const iscc = findIscc();
   // Inno Setup signs the installer and uninstaller through a sign tool named "signtool"
   // whose command comes from build/sign.iss, so the command never passes through a
   // command line (where its quotes could get mangled).
@@ -287,9 +314,10 @@ function writeChecksum() {
 
 (async () => {
   if (process.platform !== "win32") throw new Error("The installer can only be built on Windows.");
-  const stage = ["--app", "--installer", "--checksum"].find((s) => process.argv.includes(s)) || "all";
+  const stage = ["--app", "--installer", "--checksum", "--ships"].find((s) => process.argv.includes(s)) || "all";
   console.log(`Building SC-Dashboard ${VERSION}${SIGN_CMD ? "" : " (unsigned)"}${stage === "all" ? "" : ` (${stage.slice(2)} stage)`}`);
   if (stage === "all" || stage === "--app") await buildApp();
   if (stage === "all" || stage === "--installer") buildInstaller();
+  if (stage === "--ships") { buildShipsInstaller(); return; }
   if (stage !== "--app") writeChecksum();
 })().catch((err) => { console.error(err); process.exit(1); });

@@ -72,7 +72,9 @@ Source: "{#BuildDir}\app\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#BuildDir}\app\{#ServerExe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#BuildDir}\app\native\*.exe"; DestDir: "{app}\native"; Flags: ignoreversion
 Source: "{#BuildDir}\app\keybinds\SC-Dashboard-StarCitizen.xml"; DestDir: "{app}\keybinds"; Flags: ignoreversion
-; The ship models (build/app/ships, from the "ships-pack" download; absent in a build without it).
+; No ship models here: they belong to Cloud Imperium Games and come in a separate installer
+; (installer/SC-Dashboard-Ships.iss), so everything in this one can be code-signed. Only a
+; personal build with SHIPS_IN_INSTALLER=1 (scripts/build.js) puts them in build\app\ships.
 Source: "{#BuildDir}\app\ships\*"; DestDir: "{app}\ships"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist
 Source: "LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 Source: "{#BuildDir}\app\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
