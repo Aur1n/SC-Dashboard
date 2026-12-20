@@ -744,6 +744,25 @@ Most settings are in the window's **Settings** dialog. They're stored in
 `%APPDATA%\SC-Dashboard\config.json` (the **Settings folder** button opens it).
 Uninstalling keeps them unless you choose to delete them.
 
+### Game telemetry
+
+For the lights, the ship's name, the shields and the other screens that show what the game itself
+says, SC-Dashboard needs the game's telemetry passphrase. Set it up once (more in
+[The game's own state](#the-games-own-state-telemetry)):
+
+1. In Star Citizen, open **Options > Comms, FOIP, VR & Head Tracking**, scroll to the end and set
+   **Game Telemetry** to **Yes**.
+2. Click **Game Telemetry Passphrase** to copy it.
+3. In the SC-Dashboard window, click **Settings**, open the **Star Citizen** page, paste it under
+   **Game telemetry passphrase** and click **Save**.
+
+<p align="center">
+  <img src="docs/screens/settings-telemetry.png" alt="The SC-Dashboard settings window on the Star Citizen page: the game folder found automatically, and the Game telemetry passphrase field with a pasted passphrase and the note 'Click Save to use it.'" width="560">
+</p>
+
+After Save the line under the field reads **Live: reading** your ship's name once the game runs. The
+passphrase is kept encrypted for your Windows account and never shown. **Remove** deletes it.
+
 <details>
 <summary>All settings in <code>config.json</code></summary>
 
