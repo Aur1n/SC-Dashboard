@@ -25,13 +25,13 @@
 
 ## Képernyők / Screens
 
-Hat képernyő, mindegyik egy tabletre szabva, alul egy sávval váltasz köztük. Mindegyik a játék élő
-telemetriájából dolgozik: a hajó hologramja, a pajzsok, az energia, a célpontok és a rakéták a játék állapotát mutatják.
-Az összes hajó 3D modellje benne van a telepítőben.
+Hat képernyő, mindegyik egy tabletre szabva, alul egy sávval váltasz köztük. A lámpák, a pajzsok, az energia és a
+hajó neve a játék élő telemetriájából jönnek, ha beállítod a játékban (lásd [The game's own state](#the-games-own-state-telemetry)),
+különben a gombok csak azt mutatják, amit megnyomtál. A telepítő 230 hajó és jármű 3D modelljét tartalmazza.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screens/fight.jpg" alt="Fight screen: the ship from above with the side you're hit from, target wheel, pinned targets, guns and missiles with type and range"><br><b>Harc / Fight</b>: honnan lőnek, célpontok, fegyverek, rakéták típussal és hatótávval</td>
+<td width="50%"><img src="docs/screens/fight.jpg" alt="Fight screen: the ship from above with the side you're hit from, target wheel, pinned targets, guns and missiles with type and range"><br><b>Harc / Fight</b>: honnan lőnek, célpontok, fegyverek, a rakéta típusa és hatótávja (a felszerelést te jelölöd be)</td>
 <td width="50%"><img src="docs/screens/industry.jpg" alt="Industry screen: mining and salvage controls with the laser power slider"><br><b>Ipar / Industry</b>: bányászat és mentés, lézer ereje, modulok</td>
 </tr>
 <tr>
@@ -47,7 +47,7 @@ Az összes hajó 3D modellje benne van a telepítőben.
 
 
 **Contents:** [Features](#features) · [Get started](#get-started) ·
-[Troubleshooting](#troubleshooting) · [Using SC-Dashboard](#using-spoolup) ·
+[Troubleshooting](#troubleshooting) · [Using SC-Dashboard](#using-sc-dashboard) ·
 [Settings](#settings) · [How it works](#how-it-works) ·
 [Pairing and network](#pairing-and-network) · [Developers](#developers)
 
@@ -64,7 +64,7 @@ screen: one panel at a time on a phone, two halves on a tablet, and wide
 dashboards. **New in 2.2:** battle alerts from the game's log (hits, who
 fired, your ship's state and your kills), 25 more buttons on the game's
 default keys, no more stuck keys, and an Android app that finds your PC by
-itself. In English, Español, Français or Deutsch.
+itself. In Magyar, English, Español, Français or Deutsch.
 
 </td>
 <td width="50%" valign="top">
@@ -121,18 +121,15 @@ start with Windows, and updates with one click.
 <td colspan="2" valign="top">
 
 ### 🎛️ Stream Deck
-SC-Dashboard for Stream Deck, sold on the Elgato Marketplace, brings profiles for
-every Stream Deck in all 12 themes, icon packs and a plugin that presses
-through SC-Dashboard and keeps your tablet and Stream Deck on the same scene.
+The SpoolUp project's Stream Deck plugin, a separate paid product on the Elgato
+Marketplace, also works with SC-Dashboard: profiles for every Stream Deck in all
+12 themes, icon packs and a plugin that presses through SC-Dashboard and keeps
+your tablet and Stream Deck on the same scene.
 [More](#stream-deck)
 
 </td>
 </tr>
 </table>
-
-<p align="center">
-  <img src="docs/hero.jpg" alt="The deck on an iPad and an iPhone: landing, power management, ship systems and quantum controls" width="100%">
-</p>
 
 ## Get started
 
@@ -150,8 +147,8 @@ same Wi-Fi**.
    address like `http://192.168.1.20:8765` and a pairing code.
 4. **Pair your tablet:** scan the QR code with its camera, or open the address
    and type the code. Use "Add to Home Screen" for a full-screen app. On
-   Android you can use the **SpoolUp app** instead (the APK on the release
-   page, when attached): it lists the SC-Dashboard PCs on your network by itself,
+   Android you can use the **SpoolUp app** instead (built from `android/`; it
+   isn't part of this project's releases): it lists the SC-Dashboard PCs on your network by itself,
    takes the QR code or the address, and opens the deck full screen with the
    screen kept on and a haptic tick on every press. See
    [docs/ANDROID.md](docs/ANDROID.md).
@@ -167,13 +164,11 @@ In Star Citizen, load the **SC-Dashboard Keyboard** profile once (see
 <details>
 <summary><b>Windows says "Windows protected your PC" or "unknown publisher"</b></summary>
 
-Releases are code-signed from 1.8.0: the installer's **Properties → Digital
-Signatures** shows the publisher. Windows can still warn about a new release
-until enough people have downloaded it, and earlier or test builds aren't
-signed: click **More info**, then **Run anyway**. Your browser may also say the
-file isn't commonly downloaded; choose **Keep**. Each release lists the
-installer's SHA-256 checksum if you want to check your download, and all the
-source code is here.
+This project's releases aren't code-signed, so Windows shows "unknown
+publisher": click **More info**, then **Run anyway**. Your browser may also say
+the file isn't commonly downloaded; choose **Keep**. Each release has the
+installer's SHA-256 checksum (the `.sha256` file next to it) if you want to
+check your download, and all the source code is here.
 </details>
 
 <details>
@@ -232,7 +227,7 @@ Another program (or another copy of SC-Dashboard) uses that port. Open
 <summary><b>SC-Dashboard closes with "ran into a problem"</b></summary>
 
 The details are saved in `crash.log` in the Settings folder
-(`%APPDATA%\TabletDeck`). Please
+(`%APPDATA%\SC-Dashboard`). Please
 [open an issue](https://github.com/Aur1n/SC-Dashboard/issues) and attach
 that file. Meanwhile, the previous version's installer on the
 [releases page](https://github.com/Aur1n/SC-Dashboard/releases) gets you
@@ -243,7 +238,6 @@ going again; your settings are kept.
 
 ### The app window
 
-<img src="docs/app-window.png" alt="The SC-Dashboard window: HUD panels with the QR code, address and pairing code, telemetry of tablets, where keys go and presses, voice status, settings and a log" width="460" align="right">
 
 The window shows the QR code, address and pairing code, and live telemetry: how
 many tablets are connected, where keys go, and the presses of the last minute,
@@ -266,8 +260,6 @@ stands still if Windows' "Show animations" is off).
   day, and shows **What's new** and **Update now**, which installs it and keeps
   your settings. [CHANGELOG.md](CHANGELOG.md) lists every
   version's changes.
-
-<br clear="right">
 
 ### Keybinds
 
@@ -403,16 +395,8 @@ panel you choose.
 
 ### Cockpit controls
 
-<p align="center">
-  <img src="docs/controls.jpg" alt="The gear lever, power sliders and operator-mode dial in the Drake, Origin, Anvil and Esperia themes" width="100%">
-</p>
-
 Some controls are drawn like hardware, in each maker's own style. Each one
 still presses one key at a time, through the same focus check as a button.
-
-<p align="center">
-  <img src="docs/clusters.jpg" alt="The Combat dashboard with the shields, targeting and countermeasures clusters, power sliders and mode dial in the RSI, Drake, Origin and Esperia themes" width="100%">
-</p>
 
 **Cockpit clusters** (new in 2.1) put related controls into one instrument you
 can place on any panel or dashboard:
@@ -577,7 +561,7 @@ browser comes to the front, so this suits a second monitor best.
 ### Layout editor
 
 <p align="center">
-  <img src="docs/editor.jpg" alt="The layout editor: the deck on the left with Engage Quantum selected, its keys, mode, color, icon, animation and voice phrases on the right" width="100%">
+  <img src="docs/screens/editor.jpg" alt="The layout editor: the layout with its panels in the middle, the list of buttons and panels on the left, the selected panel's settings on the right" width="100%">
 </p>
 
 Click **Edit layout** in the window. It opens in your PC's browser and shows the
@@ -700,7 +684,7 @@ Under **Display**:
   telemetry is on (see [The game's own state](#the-games-own-state-telemetry)). **Reset button lights** clears them while they're on.
 
 <p align="center">
-  <img src="docs/themes.jpg" alt="The deck in all 12 manufacturer themes" width="100%">
+  <img src="docs/themes.jpg" alt="The 2.x deck in all 12 manufacturer themes (the older HUD look)" width="100%">
 </p>
 
 ### Sounds
@@ -728,7 +712,7 @@ the tablet.
 
 ### Languages
 
-The deck and the app window come in **English, Español, Français and Deutsch**.
+The deck and the app window come in **Magyar, English, Español, Français and Deutsch**.
 
 - **On the tablet:** pick it at the top of **Deck settings**, on the **General** page. Each
   tablet and phone starts in its own language (if it's one of these) and
@@ -745,11 +729,10 @@ language, please say so on [GitHub](https://github.com/Aur1n/SC-Dashboard/issues
 
 ### Stream Deck
 
-<!-- Owner: replace https://marketplace.elgato.com below (and in site/index.html) with the SC-Dashboard for Stream Deck product page once it's live. -->
-SC-Dashboard works with **SC-Dashboard for Stream Deck**: the plugin, an icon pack and
-profiles for every Stream Deck from the Mini to the + XL, in all 12
-manufacturer themes. It's a separate paid product, available on the
-[Elgato Marketplace](https://marketplace.elgato.com).
+SC-Dashboard works with the **SpoolUp for Stream Deck** plugin from the original project: the
+plugin, an icon pack and profiles for every Stream Deck from the Mini to the + XL,
+in all 12 manufacturer themes. It's a separate paid product (not made or sold by this
+project), available on the [Elgato Marketplace](https://marketplace.elgato.com).
 With the plugin, presses go through SC-Dashboard like a tablet's, with the same
 focus check, and a tablet with **Follow Stream Deck scenes** on (on
 the **PC** page of Deck settings) flips to the scene picked on the Stream Deck.
@@ -758,7 +741,7 @@ The Stream Deck downloads from SC-Dashboard 2.0 and earlier releases keep workin
 ## Settings
 
 Most settings are in the window's **Settings** dialog. They're stored in
-`%APPDATA%\TabletDeck\config.json` (the **Settings folder** button opens it).
+`%APPDATA%\SC-Dashboard\config.json` (the **Settings folder** button opens it).
 Uninstalling keeps them unless you choose to delete them.
 
 <details>
@@ -857,7 +840,6 @@ install it.
   [issue forms](https://github.com/Aur1n/SC-Dashboard/issues/new/choose).
 - Found a security problem? Please report it privately; see
   [SECURITY.md](SECURITY.md).
-- [Code signing policy](CODE_SIGNING.md): who builds and signs releases, and how.
 
 ## Developers
 
