@@ -5,7 +5,7 @@ section becomes the notes of its
 [GitHub release](https://github.com/Aur1n/SC-Dashboard/releases), so add one
 before tagging a release.
 
-## Következő kiadás
+## 2.2.1-hu.33 (2026-12-20)
 
 - **A Szkennelés gomb a játék üzemmódja szerint világít** az Ipar képernyőn: akkor is, ha nem a pultról, hanem a játékban kapcsoltad be. A radarról, a kövekről és a lézerről a játék nem küld adatot.
 - **Saját energia-határok hajónként.** Ha cseréltél modulokat a hajón, az Összehangolás módban a −/+ gombokkal beállíthatod, hány blokkja van az egyes oszlopoknak és mennyi a reaktor egysége. A pult megjegyzi ezt a hajóra, és megosztja a többi tableteddel. A Gyári határok gomb visszaállítja az eladott felszerelés szerintit.
