@@ -42,7 +42,7 @@ body.editor {
 .ed-side .parts { display: flex; flex-direction: column; gap: 6px; }
 .ed-side .parts button { text-align: left; }
 .ed-side .blocks { display: flex; flex-direction: column; gap: 6px; } .ed-side .block { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, .04); } .ed-side .block.off { opacity: .55; }
-.ed-side .block .bname { flex: 1 1 100%; font-weight: 600; } .ed-side .block button { padding: 3px 9px; } .ed-side .block label { margin-left: auto; font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
+.ed-side .block .bname { flex: 1 1 100%; font-weight: 600; } .ed-side .block.page { gap: 6px; } .ed-side .block.page input { flex: 1 1 100%; } .ed-side .block .bname { display: flex; align-items: center; gap: 6px; } .ed-side .block .bname span { flex: 1; } .ed-side .block select { max-width: 130px; } .ed-side .block button { padding: 3px 9px; } .ed-side .block label { margin-left: auto; font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
 .ed-side .check { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
 .ed-side .help p { color: #b8c6d6; margin: 0 0 10px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }

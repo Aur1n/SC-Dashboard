@@ -1827,6 +1827,7 @@
     if (isControl(e) && !def) { renderControlProps(side, e); side.append(labelsField(e, "item")); gridProps(side, at); return; }
     if (def && def.hint) side.append(make("div", { className: "hint", textContent: def.hint }));
     if (def && def.arrangement) renderBlocks(side, e, def);
+    if (def && def.pages) renderPages(side, e);
     if ("label" in e || "title" in e || "text" in e) {
       const k = "label" in e ? "label" : "title" in e ? "title" : "text";
       side.append(field(k === "text" ? "Text" : "Label", textInput(e[k], (v) => { e[k] = v; side.querySelector("h2").textContent = v || typeName(e); })));
@@ -1843,6 +1844,74 @@
     }
     side.append(labelsField(e, "item"));
     gridProps(side, at);
+  }
+
+  // The pages of a widget with tabs (Pilot: controls): their names, order and buttons. A page's rows
+  // are key names, `{ gear: [names] }` (the lever with keys beside it) or a control by name
+  // ("eject"); the names are the widget's `keys`.
+  function renderPages(side, e) {
+    if (!Array.isArray(e.pages)) e.pages = [];
+    const run = (fn) => () => { snapshot(); fn(); redraw(); renderProps(); renderLibrary(); };
+    const labelOf = (name) => (e.keys && e.keys[name] && e.keys[name].label) || name;
+    // Every thing a page shows, as { name, special, take(), put(page) } so it can leave and arrive.
+    const entries = (page) => {
+      const out = [];
+      page.rows.forEach((r) => {
+        if (typeof r === "string") out.push({ name: r, special: true, label: r === "eject" ? "Eject slider" : r, take: () => { page.rows = page.rows.filter((x) => x !== r); }, row: r });
+        else if (Array.isArray(r)) r.forEach((k) => out.push({ name: k, label: labelOf(k), take: () => { r.splice(r.indexOf(k), 1); page.rows = page.rows.filter((x) => !Array.isArray(x) || x.length); } }));
+        else if (r && Array.isArray(r.gear)) {
+          out.push({ name: "gear", special: true, label: "Gear lever", take: () => { page.rows = page.rows.filter((x) => x !== r); }, row: r });
+          r.gear.forEach((k) => out.push({ name: k, label: `${labelOf(k)} (beside the lever)`, take: () => { r.gear.splice(r.gear.indexOf(k), 1); } }));
+        }
+      });
+      return out;
+    };
+    const give = (page, it) => {
+      if (it.special) { page.rows.push(it.row); return; }
+      const last = page.rows[page.rows.length - 1];
+      if (Array.isArray(last) && last.length < 2) last.push(it.name); else page.rows.push([it.name]);
+    };
+    const box = make("div", { className: "blocks" });
+    e.pages.forEach((page, i) => {
+      if (!Array.isArray(page.rows)) page.rows = [];
+      const card = make("div", { className: "block page" });
+      const title = textInput(page.title || "", (v) => { page.title = v; });
+      card.append(title);
+      const tools = make("div", { className: "bname" });
+      const btn = (text, tip, fn, off) => { const b = make("button", { type: "button", textContent: text, title: tip, disabled: Boolean(off) }); b.addEventListener("click", run(fn)); return b; };
+      tools.append(btn("◀", "Earlier", () => { [e.pages[i - 1], e.pages[i]] = [e.pages[i], e.pages[i - 1]]; }, i === 0), btn("▶", "Later", () => { [e.pages[i + 1], e.pages[i]] = [e.pages[i], e.pages[i + 1]]; }, i === e.pages.length - 1),
+        btn("Delete page", "Removes the page; its buttons stay available to add", () => { e.pages.splice(i, 1); }));
+      card.append(tools);
+      for (const it of entries(page)) {
+        const line = make("div", { className: "bname" });
+        line.append(make("span", { textContent: it.label }));
+        const to = make("select");
+        to.append(make("option", { value: "", textContent: "Move to…" }));
+        e.pages.forEach((p, j) => { if (j !== i) to.append(make("option", { value: String(j), textContent: p.title || `Page ${j + 1}` })); });
+        to.addEventListener("change", run(() => { if (to.value === "") return; it.take(); give(e.pages[Number(to.value)], it); }));
+        const rm = btn("✕", "Take it off this page", () => { it.take(); });
+        line.append(to, rm);
+        card.append(line);
+      }
+      // Any button the widget has that this page doesn't show yet.
+      const shown = new Set(entries(page).map((x) => x.name));
+      const add = make("select");
+      add.append(make("option", { value: "", textContent: "Add a button…" }));
+      for (const k of Object.keys(e.keys || {})) if (!shown.has(k)) add.append(make("option", { value: k, textContent: labelOf(k) }));
+      for (const sp of [["eject", "Eject slider", e.eject], ["gear", "Gear lever", e.gear]]) if (sp[2] && !shown.has(sp[0])) add.append(make("option", { value: sp[0], textContent: sp[1] }));
+      add.addEventListener("change", run(() => {
+        const v = add.value;
+        if (!v) return;
+        if (v === "eject") page.rows.push("eject");
+        else if (v === "gear") page.rows.push({ gear: [] });
+        else give(page, { name: v });
+      }));
+      card.append(add);
+      box.append(card);
+    });
+    const addPage = make("button", { type: "button", textContent: "Add a page" });
+    addPage.addEventListener("click", run(() => { e.pages.push({ title: `Page ${e.pages.length + 1}`, rows: [] }); }));
+    side.append(field("Pages", box, "The tabs of this part. Rename a page, move buttons between pages, or delete a page."), addPage);
   }
 
   // The parts of a screen (Pilot screen): each one to the other side, up or down, or hidden.

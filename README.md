@@ -611,11 +611,12 @@ deck exactly as the tablet does, but clicking selects instead of pressing:
   keys or phrases. A cluster lists its buttons; open one to change it.
 - Buttons tied to a Star Citizen keybind follow your in-game binds; untick
   **Follow game keybind** to set your own key.
-- **Move the parts of the Pilot screen.** Click an empty spot of the screen: its **Parts** list
-  shows Power units, Power columns, Flight assists, Flight Ready, Controls and Engage Quantum. Move
-  a part to the other side (◀ ▶), up or down (▲ ▼), or hide it (**Shown**); **Back to the default**
-  puts them back. Save it as your own layout; the built-in ones never change. The other screens
-  can't be rearranged yet.
+- **The Pilot screen is made of parts you move like anything else:** the power columns, the flight
+  assists, the compass, Flight Ready, Engage Quantum and the controls. Set **Drop** to **Pin**,
+  drag a part to a cell, and drag its corner to resize it (it keeps its proportions, and the
+  rest closes up around it). Select **Controls** to rename its pages, delete one (the Landing
+  page, say), and move buttons between pages. Save it as your own layout; the built-in ones never
+  change. The other screens can't be rearranged yet.
 - **Duplicate**, **Delete**, **Undo** and **Redo** are in the toolbar.
 
 Layouts made with SC-Dashboard 2.0 keep their free placement and open as before;

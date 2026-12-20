@@ -214,8 +214,20 @@ function own(prefix, screen) {
   ids.forEach((id) => taken.add(id));
   return out;
 }
+// The Pilot screen is items of its own, so the layout editor can drag and resize them (and the
+// pages on the right can be edited): the power columns and the flight assists on the left, the
+// compass in the middle, Flight Ready, Engage Quantum and the pages on the right.
+const pages = pilot.pages.map((p) => ({ ...p, rows: p.rows.filter((r) => r !== "engage") }));
+const pilotParts = [
+  { type: "pilot-power", id: "pt-power", label: "Power", at: [0, 0], span: [3, 6], power: pilot.power, reset: pilot.reset },
+  { type: "pilot-assists", id: "pt-assists", label: "Flight assists", at: [0, 6], span: [3, 2], assists: pilot.assists },
+  { type: "pilot-compass", id: "pt-compass", label: "Compass", at: [3, 0], span: [6, 8], modes: pilot.modes, shields: pilot.shields },
+  { type: "pilot-ready", id: "pt-ready", label: "Flight Ready", at: [9, 0], span: [3, 1], ready: pilot.ready },
+  { type: "pilot-engage", id: "pt-engage", label: "Engage Quantum", at: [9, 1], span: [3, 1], engage: pilot.engage },
+  { type: "pilot-controls", id: "pt-controls", label: "Controls", at: [9, 2], span: [3, 6], keys: pilot.keys, gear: pilot.gear, eject: pilot.eject, pages },
+];
 const panels = {
-  pilot: { title: "Pilot screen", tab: "Pilot", cols: 12, wide: true, elements: [own("pt", pilot)] },
+  pilot: { title: "Pilot screen", tab: "Pilot", cols: 12, wide: true, elements: pilotParts.map((p) => own("pt", p)) },
   fight: { title: "Fight screen", tab: "Fight", cols: 12, wide: true, elements: [own("fg", fight)] },
   industry: { title: "Industry screen", tab: "Industry", cols: 12, wide: true, elements: [own("in", industry)] },
   onfoot: { title: "On foot screen", tab: "On foot", cols: 12, wide: true, elements: [own("of", onfoot)] },

@@ -129,6 +129,19 @@
     for (const [id, list] of Object.entries(els)) for (const el of list) el.style.display = arr.hidden.has(id) ? "none" : "";
   }
 
+  // The deck's button without the theme's animations: the light bar and the word tell enough.
+  // Timed and armed buttons keep theirs, which show how long the key is held.
+  const makeKey = (ctx) => (def, cls = "") => {
+    const s = def.state && def.state.display !== "label" && def.state.set === undefined ? { state: { ...def.state, on: def.state.on || "On", off: def.state.off || "Off" } } : {};
+    const anim = def.mode === "timed" || def.mode === "hold" ? {} : { anim: "flash" };
+    const b = ctx.hudButton({ ...def, ...anim, ...s }, "std");
+    b.classList.add("pl-key", ...cls.split(" ").filter(Boolean));
+    return b;
+  };
+  // The power columns and the shields' + and - in the middle are different layout items now:
+  // the columns say how to step the shields, and the middle asks.
+  const powerApi = { el: null, step: null };
+
   function pilot(e, ctx) {
     const { tr, D } = ctx;
     const { w: W, h: H } = ctx.size;
@@ -143,15 +156,7 @@
     const [left, mid, right] = stage.children;
     const mem = ctx.mem(e);
 
-    // The deck's button without the theme's animations: the light bar and the word tell enough.
-    // Timed and armed buttons keep theirs, which show how long the key is held.
-    const key = (def, cls = "") => {
-      const s = def.state && def.state.display !== "label" && def.state.set === undefined ? { state: { ...def.state, on: def.state.on || "On", off: def.state.off || "Off" } } : {};
-      const anim = def.mode === "timed" || def.mode === "hold" ? {} : { anim: "flash" };
-      const b = ctx.hudButton({ ...def, ...anim, ...s }, "std"); 
-      b.classList.add("pl-key", ...cls.split(" ").filter(Boolean));
-      return b;
-    };
+    const key = makeKey(ctx);
 
     const arr = arrangement(e), apart = arr.engage || arr.hidden.has("engage");
     let engage = null;
@@ -166,7 +171,7 @@
 
   // ---------- power ----------
 
-  function powerPart(e, ctx, box, mem, key) {
+  function powerPart(e, ctx, box, mem, key, opts = {}) {
     const { tr, D } = ctx;
     box.innerHTML = `<div class="pl-budget"><b></b><span></span></div><div class="pl-cells"></div><div class="pl-cols"></div><div class="pl-tools"></div><div class="pl-grid2"></div>`;
     const [budget, cells, cols, tools, assists] = box.children;
@@ -181,7 +186,7 @@
       a.addEventListener("click", fewer); b.addEventListener("click", more);
       return g;
     };
-    assists.append(...e.assists.map((d) => key(d)));
+    if (opts.assists === false) assists.remove(); else assists.append(...(e.assists || []).map((d) => key(d)));
     const match = ctx.make("button", "pl-tool");
     match.type = "button";
     tools.append(match, key({ ...e.reset, label: "Default" }, "pl-tool"));
@@ -236,8 +241,6 @@
       box.classList.toggle("matching", matching);
       match.textContent = tr(matching ? "Done" : "Match the game");
       match.classList.toggle("asks", !p.set && !matching);
-      const pill = box.parentElement && box.parentElement.querySelector(".pl-shp b");
-      if (pill) { const i = defs.findIndex((d) => d.key === "shields"); put(pill, `${p.lv[i]} / ${(lim.shields || [0, 0])[1]}`); }
     };
     const shake = (c) => { c.stack.classList.remove("no"); void c.stack.offsetWidth; c.stack.classList.add("no"); budget.classList.add("no"); setTimeout(() => budget.classList.remove("no"), 600); };
 
@@ -319,7 +322,7 @@
       lim = limits(cls);
       paint();
     };
-    box._step = (dir) => step(defs.findIndex((d) => d.key === "shields"), dir);
+    powerApi.el = box; powerApi.step = (dir) => step(defs.findIndex((d) => d.key === "shields"), dir);
     shipOn(box, "deck-units", paint);
     shipOn(box, "deck-ship", ship);
     shipOn(box, "deck-telemetry", ship);
@@ -353,9 +356,14 @@
     modes.lastChild.classList.add("nav");
     D.bindControl(modes, { group: "nav-mode", show: (on) => [...modes.children].forEach((b, i) => b.classList.toggle("sel", on === (i === 1))) });
     const [less, more] = box.querySelectorAll(".pl-shp button");
-    const power = () => box.parentElement.querySelector(".pl-left");
-    less.addEventListener("click", () => power()._step(-1));
-    more.addEventListener("click", () => power()._step(1));
+    const stepShield = (dir) => { if (powerApi.step && powerApi.el && powerApi.el.isConnected) powerApi.step(dir); else D.toast("Add the power columns to this screen to use this"); };
+    less.addEventListener("click", () => stepShield(-1));
+    more.addEventListener("click", () => stepShield(1));
+    // The pill: the shields' units, as this deck counts them.
+    const pillB = box.querySelector(".pl-shp b");
+    const pillPaint = () => { const cls = shipClass(), p = units.get(cls), lim = limits(cls), i = ORDER.indexOf("shields"); put(pillB, `${p.lv[i]} / ${(lim.shields || [0, 0])[1]}`); };
+    for (const ev of ["deck-units", "deck-ship", "deck-telemetry"]) shipOn(box, ev, pillPaint);
+    loadTable().then(pillPaint); pillPaint();
     const out = Object.fromEntries([...box.querySelectorAll("[data-o]")].map((n) => [n.dataset.o, n]));
     const tanks = [...box.querySelectorAll("[data-t]")], jump = box.querySelector(".pl-jump");
     const flight = { heading: null, speed: null, top: 300, nav: false };
@@ -619,11 +627,11 @@
 
   // ---------- the right side ----------
 
-  function rightPart(e, ctx, box, mem, key, apart) {
+  function rightPart(e, ctx, box, mem, key, apart, opts = {}) {
     const { tr } = ctx;
     box.innerHTML = `<div class="pl-ready"></div><div class="pl-tabs" role="tablist"></div><div class="pl-page"></div>`;
     const [ready, tabs, page] = box.children;
-    ready.appendChild(key(e.ready));
+    if (opts.ready === false) ready.remove(); else ready.appendChild(key(e.ready));
     // A child the deck draws itself (the gear lever, the eject slider), in a box of its size.
     const child = (def, w, h) => {
       const hold = ctx.make("div", "pl-child");
@@ -636,7 +644,7 @@
     const unit = [1, 1];
     const keyOf = (name) => { if (!e.keys[name]) throw new Error(`pilot: no key "${name}"`); return key(e.keys[name], name === "destruct" || name === "emergency" ? "pl-red" : ""); };
     const row = (r) => {
-      if (r === "engage") { const b = ctx.hudButton({ ...e.engage, anim: "charge" }, "std"); b.classList.add("pl-engage"); return b; }
+      if (r === "engage") { if (!e.engage) return ctx.make("div"); const b = ctx.hudButton({ ...e.engage, anim: "charge" }, "std"); b.classList.add("pl-engage"); return b; }
       if (r === "eject") return child(e.eject, 262, 62);
       const el = ctx.make("div", "pl-row");
       if (r.gear) {
@@ -659,7 +667,7 @@
       b.addEventListener("click", () => { if (window.DeckSound) window.DeckSound.play("page"); show(i); });
       tabs.appendChild(b);
     });
-    show(clamp(Number(mem.page) || 0, 0, e.pages.length - 1));
+    if (e.pages.length) show(clamp(Number(mem.page) || 0, 0, e.pages.length - 1));
   }
 
   // For the screens built from the same parts (fight.js).
@@ -675,4 +683,79 @@
     },
     render: pilot,
   });
+  // ---------- the screen as layout items ----------
+  // The Pilot screen's parts as items of their own (layouts/pilot.json): each is drawn for
+  // `design` px wide and scaled to the width of its cell, so dragging or resizing one in the
+  // layout editor keeps its proportions while the height fills.
+
+  function partOf(e, ctx, design, cls, label) {
+    const { w: W, h: H } = ctx.size, k = W / design || 1;
+    const root = ctx.make("div", "pl-root");
+    root.setAttribute("role", "group");
+    root.setAttribute("aria-label", ctx.tr(e.label || label));
+    const stage = ctx.make("div", `pl-stage pl-part ${cls}`);
+    Object.assign(stage.style, { width: `${design}px`, height: `${H / k}px`, transform: `scale(${k})` });
+    root.appendChild(stage);
+    return { root, stage };
+  }
+  const finish = (root, e, ctx) => { if (ctx.editing) ctx.place(root, e); return root; };
+  const SECTIONS = { left: 326, right: 262, mid: DESIGN.w - 326 - 262 - 36 };
+
+  function partPower(e, ctx) {
+    const { root, stage } = partOf(e, ctx, SECTIONS.left, "pp-power", "Power");
+    const box = ctx.make("section", "pl-left");
+    stage.appendChild(box);
+    powerPart(e, ctx, box, ctx.mem(e), makeKey(ctx), { assists: false });
+    return finish(root, e, ctx);
+  }
+  function partAssists(e, ctx) {
+    const { root, stage } = partOf(e, ctx, SECTIONS.left, "pp-assists", "Flight assists");
+    const key = makeKey(ctx), grid = ctx.make("div", "pl-grid2 pp-fill");
+    grid.append(...(e.assists || []).map((d) => key(d)));
+    stage.appendChild(grid);
+    return finish(root, e, ctx);
+  }
+  function partCompass(e, ctx) {
+    const { root, stage } = partOf(e, ctx, SECTIONS.mid, "pp-compass", "Compass");
+    const box = ctx.make("section", "pl-mid");
+    stage.appendChild(box);
+    middlePart(e, ctx, box, makeKey(ctx));
+    return finish(root, e, ctx);
+  }
+  function partReady(e, ctx) {
+    const { root, stage } = partOf(e, ctx, SECTIONS.right, "pp-fill", "Flight Ready");
+    const ready = ctx.make("div", "pl-ready pp-fill");
+    ready.appendChild(makeKey(ctx)(e.ready));
+    stage.appendChild(ready);
+    return finish(root, e, ctx);
+  }
+  function partEngage(e, ctx) {
+    const { root, stage } = partOf(e, ctx, SECTIONS.right, "pp-fill", "Engage Quantum");
+    const b = ctx.hudButton({ ...e.engage, anim: "charge" }, "std");
+    b.classList.add("pl-engage", "pp-fill");
+    stage.appendChild(b);
+    return finish(root, e, ctx);
+  }
+  function partControls(e, ctx) {
+    const { root, stage } = partOf(e, ctx, SECTIONS.right, "pp-controls", "Controls");
+    const box = ctx.make("section", "pl-right");
+    stage.appendChild(box);
+    rightPart(e, ctx, box, ctx.mem(e), makeKey(ctx), false, { ready: false });
+    return finish(root, e, ctx);
+  }
+
+  const buttonsOf = (e) => {
+    const out = [];
+    (function walk(n) { if (!n || typeof n !== "object") return; if (typeof n.id === "string" && typeof n.keys === "string") { out.push([n.label, n]); return; } Object.values(n).forEach(walk); })(e);
+    return out;
+  };
+  const regPart = (type, label, icon, span, min, max, render, more = {}) => DW.register(type, {
+    label, category: "flight", icon, spans: { small: span, large: span }, min, max, drag: "", buttons: buttonsOf, render, ...more,
+  });
+  regPart("pilot-power", "Pilot: power", "power", [3, 6], [2, 4], [6, 8], partPower);
+  regPart("pilot-assists", "Pilot: flight assists", "speed", [3, 2], [2, 1], [6, 3], partAssists);
+  regPart("pilot-compass", "Pilot: compass", "speed", [6, 8], [4, 5], [12, 8], partCompass);
+  regPart("pilot-ready", "Pilot: Flight Ready", "speed", [3, 1], [2, 1], [6, 2], partReady);
+  regPart("pilot-engage", "Pilot: Engage Quantum", "speed", [3, 1], [2, 1], [6, 2], partEngage);
+  regPart("pilot-controls", "Pilot: controls", "speed", [3, 6], [2, 3], [6, 8], partControls, { pages: true });
 })();
