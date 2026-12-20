@@ -1,5 +1,9 @@
 # Publishing on the Elgato Marketplace and in winget / the Microsoft Store
 
+> **From the original project.** This page comes from SpoolUp, the project SC-Dashboard grew out of.
+> This project doesn't build, sign or release anything on the Elgato Marketplace, winget or the Microsoft Store, so what's below isn't a
+> step of this project's own releases. It is kept as the original's reference.
+
 Checked against the vendors' own pages on 2026-11-06. Legal, trademark and Cloud Imperium questions are left out, since you're reviewing those yourself.
 
 ## TL;DR

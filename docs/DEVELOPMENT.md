@@ -220,7 +220,7 @@ layout from `layouts/`, and presses only play their animations. The website's
 ## Editing layouts by hand
 
 The layout editor covers most changes (see the README). For anything else, edit
-the JSON. With the installed app, put your layout in `%APPDATA%\TabletDeck\layouts`:
+the JSON. With the installed app, put your layout in `%APPDATA%\SC-Dashboard\layouts`:
 a file there with the same name as a built-in one (e.g. `hud.json`) replaces it,
 and one with a new name needs `layout` set in `config.json`.
 
@@ -554,8 +554,9 @@ held press hasn't been tried in the game.
 
 ## The Stream Deck connection
 
-SC-Dashboard for Stream Deck (the plugin, icon pack and profiles) is a separate paid
-product on the Elgato Marketplace, built in a private repository. SC-Dashboard's side
+SpoolUp for Stream Deck (the plugin, icon pack and profiles) is the original project's
+separate paid product on the Elgato Marketplace, built in a private repository; this
+project doesn't make or sell it. SC-Dashboard's side
 of it is the server's WebSocket: the plugin connects with `device=streamdeck`,
 presses buttons by their id in `layouts/hud.json`, and relays scenes to and from
 tablets. [STREAMDECK-API.md](STREAMDECK-API.md) describes the messages, the
@@ -682,10 +683,10 @@ and its uninstaller, in one of three ways:
 
 ## The website
 
-`site/` is the website at <https://xattribution.github.io/SpoolUp/>. The
-**Website** workflow (`.github/workflows/pages.yml`) publishes it to GitHub Pages
-on every push to `main` that touches the site, the deck, the layouts or the
-images. `scripts/build-site.js` puts it together in `_site/`: the page, the
+`site/` is the website's source, from the original project (its pictures and text still
+describe SpoolUp). This project has no GitHub Pages, so nothing publishes it: the
+**Website** workflow (`.github/workflows/pages.yml`) runs only when started by hand.
+It would publish the site `scripts/build-site.js` puts it together in `_site/`: the page, the
 images from `docs/`, and the deck (`public/`) with the layouts as `try/`, set to
 demo mode, so the "Try it" page always runs the current deck.
 

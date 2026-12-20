@@ -1,6 +1,6 @@
 # Design
 
-How SpoolUp looks, and the rules that keep the deck, the layout editor, the
+How SC-Dashboard looks, and the rules that keep the deck, the layout editor, the
 website and the Windows app looking like one product. For running and building
 the code, see [DEVELOPMENT.md](DEVELOPMENT.md).
 
@@ -170,7 +170,7 @@ words on a button with no icon.
   fuel and hull that turn amber under 25% and red under 10%. No face, and no glow or
   transitions: they redraw five times a second.
 
-Like the buttons, the art shows the steps SpoolUp sent, and its timers
+Like the buttons, the art shows the steps SC-Dashboard sent, and its timers
 animate the picture. The emote board's tiles are
 the deck's own `s-tile` buttons, so each maker draws them; its tabs, sheet and
 Arrange look use theme tokens only.
@@ -314,8 +314,8 @@ inside a drawn frame that gets the accent focus ring while it has focus.
 
 ## Stream Deck keys
 
-SpoolUp for Stream Deck, a separate paid product, draws its keys in its own
-private repository (`xattribution/SpoolUp-StreamDeck`) as the deck's buttons
+SpoolUp for Stream Deck, the original project's separate paid product (not made by this
+project), draws its keys in its own private repository as the deck's buttons
 redrawn as 144×144 pictures. It reads every theme's tokens from
 `public/themes.css` and the icons from `public/icons.js`, so a key looks like
 the same button on the tablet: `--face-hi`, `--face-lo`, `--material` and

@@ -1,5 +1,9 @@
 # SpoolUp for iPhone and iPad
 
+> **From the original project.** This page comes from SpoolUp, the project SC-Dashboard grew out of.
+> This project doesn't build, sign or release the iPhone and iPad app, so what's below isn't a
+> step of this project's own releases. It is kept as the original's reference.
+
 The iOS app is a small native shell around the deck. The deck itself is the same web
 page Safari gets from the PC; the app adds what a browser tab can't: it finds the PC by
 itself, pairs with a QR code, plays real haptics, keeps the screen on, runs full screen,

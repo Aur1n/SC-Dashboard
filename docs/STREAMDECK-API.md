@@ -1,9 +1,10 @@
 # The Stream Deck connection
 
-SpoolUp for Stream Deck (the plugin, icon pack and profiles) is a separate paid
-product, sold on the [Elgato Marketplace](https://marketplace.elgato.com). Its
-code lives in a private repository, `xattribution/SpoolUp-StreamDeck`. This page
-describes SpoolUp's side of the connection: what `server.js` offers the plugin and
+SpoolUp for Stream Deck (the plugin, icon pack and profiles) is the original project's
+separate paid product, sold on the [Elgato Marketplace](https://marketplace.elgato.com);
+this project doesn't make or sell it. Its code lives in a private repository of the original
+project (`xattribution/SpoolUp-StreamDeck`). This page describes SC-Dashboard's side of the
+connection, which stays as the plugin expects it: what `server.js` offers the plugin and
 what the plugin's build reads from this repository. Keep it working, and keep the
 two repositories in step when it changes.
 
@@ -20,7 +21,7 @@ ws://127.0.0.1:<port>/ws?t=<pairing code>&device=streamdeck&layout=layouts/hud.j
 ```
 
 - **Port and pairing code:** the plugin reads `port` and `token` from
-  `%APPDATA%\TabletDeck\config.json` (the installed app's settings) when it can,
+  `%APPDATA%\SC-Dashboard\config.json` (the installed app's settings) when it can,
   and otherwise uses the port and code the player set in its settings (host
   127.0.0.1, port 8765). Keep those two keys and that folder name.
 - **Pairing:** `checkPairing()` treats the plugin like any other device: a wrong
@@ -89,12 +90,12 @@ in the plugin too.
 
 ## What the plugin's build reads
 
-The private repository's build links in a SpoolUp checkout and reads:
+The private repository's build links in a checkout of this repository and reads:
 
 - `public/themes.css` (the 12 themes' tokens, in the order of `THEMES` in
   `public/app.js`) and `public/icons.js` (`DECK_ICONS`) for the key art;
 - `layouts/hud.json` for the buttons, their ids, keys, modes and `scAction`s;
-- `keybinds/TabletDeck-StarCitizen.xml`, which the profiles ship beside them;
+- `keybinds/SC-Dashboard-StarCitizen.xml`, which the profiles ship beside them;
 - `server.js`, which its tests start with `--dry-run`.
 
 Changing the theme tokens, an icon's name or a button's id or mode reaches the

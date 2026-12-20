@@ -1,5 +1,9 @@
 # SpoolUp for Android
 
+> **From the original project.** This page comes from SpoolUp, the project SC-Dashboard grew out of.
+> This project doesn't build, sign or release the Android app, so what's below isn't a
+> step of this project's own releases. It is kept as the original's reference.
+
 The Android app (`android/`) is a full-screen window onto the deck your PC serves: the same
 deck a browser gets, with the PC found by itself, the screen kept on, and real haptics on
 every press. Every tap goes to SpoolUp on the PC, with the same pairing code and the same
