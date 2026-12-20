@@ -593,6 +593,10 @@ deck exactly as the tablet does, but clicking selects instead of pressing:
   on every phone and tablet. **Drag** something to reorder it (the rest moves
   out of the way), or hold **Shift** (or pick **Pin**) to pin it to a cell.
   Drag its yellow corner to resize it by whole cells. Arrow keys move it.
+- **The six screens are made of parts.** On the Pilot, Fight, Industry, On foot,
+  Talk and Systems screens every button, counter, bar, heading and card is an item
+  of its own, on a fine grid of 24 columns: drag, resize or delete any of them, and
+  set the keys of the buttons you select.
 - **Check every screen** at the top: **Small** or **Large** screen (or **Fit
   window**), **Two halves** or **One panel**, the button size, and labels
   **Shown** or **Icons only** (as a tablet set to icons only sees it).

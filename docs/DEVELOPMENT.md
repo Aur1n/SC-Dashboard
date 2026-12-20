@@ -452,6 +452,22 @@ of the HUD (plates, button materials, widgets, lit looks) is in
 `THEMES` in `public/app.js`; [DESIGN.md](DESIGN.md#adding-a-theme) has the
 steps. Theme fonts come from Google Fonts.
 
+## The screens as parts
+
+Fight, Industry, On foot, Talk, Systems and the left and middle of Pilot are layouts of
+**parts**: every button, counter, heading, bar and card is an item of its own (type
+`<screen>-part`) that the layout editor can drag, resize and delete, on a panel of 24
+columns and up to ~38 rows (`fine: true` in the panel). One item (the `master`) holds the
+screen's data and builds the whole screen, kept invisible; each item adopts one piece of it by
+`section` and `path` (child numbers), scaled to its cell (`splitScreen` in `pilot.js`).
+`use` lists the buttons a part shows, so the editor lists their keys with it. Industry's
+Mining and Salvage sides are items with `when: ["industry-pane", ...]`.
+
+The parts are in `tools/leaves/<screen>.json`; `tools/make-pilot-layout.js` writes the
+layouts from them. When a screen's build changes (a card added, buttons reordered), the
+paths shift: find them again with `tools/leaves/leafkit.js`, update the json, rerun the
+generator.
+
 ## Translations
 
 Text is written in English and translated where it's shown, so layouts, keys

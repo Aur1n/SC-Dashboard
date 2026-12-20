@@ -218,36 +218,43 @@ function own(prefix, screen) {
 // pages on the right can be edited): the power columns and the flight assists on the left, the
 // compass in the middle, Flight Ready, Engage Quantum and the pages on the right.
 const pages = pilot.pages.map((p) => ({ ...p, rows: p.rows.filter((r) => r !== "engage") }));
+// The left and middle are every part on its own (tools/leaves/pilot.json); the right side keeps
+// Flight Ready, Engage Quantum and the pages together, as the pages are edited as one.
+const pilotBase = { type: "pilot-part", id: "pt-base", label: "Pilot", power: pilot.power, reset: pilot.reset, assists: pilot.assists, modes: pilot.modes, shields: pilot.shields };
 const pilotParts = [
-  { type: "pilot-power", id: "pt-power", label: "Power", at: [0, 0], span: [3, 6], power: pilot.power, reset: pilot.reset },
-  { type: "pilot-assists", id: "pt-assists", label: "Flight assists", at: [0, 6], span: [3, 2], assists: pilot.assists },
-  { type: "pilot-compass", id: "pt-compass", label: "Compass", at: [3, 0], span: [6, 8], modes: pilot.modes, shields: pilot.shields },
-  { type: "pilot-ready", id: "pt-ready", label: "Flight Ready", at: [9, 0], span: [3, 1], ready: pilot.ready },
-  { type: "pilot-engage", id: "pt-engage", label: "Engage Quantum", at: [9, 1], span: [3, 1], engage: pilot.engage },
-  { type: "pilot-controls", id: "pt-controls", label: "Controls", at: [9, 2], span: [3, 6], keys: pilot.keys, gear: pilot.gear, eject: pilot.eject, pages },
+  { type: "pilot-ready", id: "pt-ready", label: "Flight Ready", at: [18, 0], span: [6, 4], ready: pilot.ready },
+  { type: "pilot-engage", id: "pt-engage", label: "Engage Quantum", at: [18, 4], span: [6, 5], engage: pilot.engage },
+  { type: "pilot-controls", id: "pt-controls", label: "Controls", at: [18, 9], span: [6, 27], keys: pilot.keys, gear: pilot.gear, eject: pilot.eject, pages },
 ];
-// The other screens the same way: the first item holds the screen's buttons and builds it, the
-// others (`of`) show other parts of it. [id, label, column, row, columns, rows] in the panel's
-// 12 columns by 8 rows; public/*.js (splitScreen) says which of the screen's parts each one shows.
-function split(screen, data, blocks) {
-  return blocks.map(([id, label, c, r, w, h], i) => (i === 0
-    ? { ...data, type: `${screen}-${id}`, label, at: [c, r], span: [w, h] }
-    : { type: `${screen}-${id}`, id: `${data.id}-${id}`, of: data.id, label, at: [c, r], span: [w, h] }));
+// A screen as every part on its own (tools/leaves/<screen>.json: the parts' paths in the screen
+// as the page builds it, found by running the page, and where each one goes on 24 columns by
+// 24 to 38 rows). The `master` part holds the screen's data and builds it for the others.
+function leaves(screen, data) {
+  const spec = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "leaves", `${screen}.json`), "utf8"));
+  // The buttons a part shows (`labels`, found by running the page) as the ids of the screen's
+  // own buttons, so the editor lists a part's keys with it.
+  const buttons = [];
+  (function walk(n) { if (!n || typeof n !== "object") return; if (typeof n.id === "string" && typeof n.keys === "string") { buttons.push(n); return; } Object.values(n).forEach(walk); })(data);
+  const used = new Set();
+  const take = (label) => { const b = buttons.find((x) => x.label === label && !used.has(x.id)); if (b) used.add(b.id); return b && b.id; };
+  // A part may also claim buttons no part shows (`also`: id prefixes); the master keeps the rest.
+  const uses = new Map(spec.leaves.map((l) => [l.id, (l.labels || []).map(take).filter(Boolean)]));
+  for (const l of spec.leaves) for (const b of buttons) if (!used.has(b.id) && (l.also || []).some((p) => b.id.startsWith(p))) { used.add(b.id); uses.get(l.id).push(b.id); }
+  for (const b of buttons) if (!used.has(b.id)) { used.add(b.id); uses.get(spec.master).push(b.id); }
+  const out = spec.leaves.map((l) => {
+    const head = l.id === spec.master ? data : { id: `${data.id}-${l.id}`, of: data.id };
+    const use = uses.get(l.id);
+    return { ...head, ...(l.id === spec.master ? spec.extra : {}), ...(l.when ? { when: l.when } : {}), ...(l.fit ? { fit: true } : {}), type: `${screen}-part`, label: l.label, section: l.section, ...(l.paths ? { paths: l.paths } : { path: l.path }), design: l.design, at: l.at, span: l.span, ...(use.length ? { use } : {}) };
+  });
+  return out;
 }
-const parts = {
-  fight: [["target", "Target", 0, 0, 3, 4], ["pinned", "Pinned targets", 0, 4, 3, 3], ["hits", "Last hits", 0, 7, 3, 1], ["ship", "Ship", 3, 0, 6, 8], ["defense", "Defense", 9, 0, 3, 3], ["missiles", "Missiles", 9, 3, 3, 3], ["aids", "Aids", 9, 6, 3, 2]],
-  industry: [["left", "Laser and left head", 0, 0, 3, 8], ["ship", "Ship", 3, 0, 6, 8], ["right", "Modules and right head", 9, 0, 3, 8]],
-  onfoot: [["weapons", "Weapons", 0, 0, 3, 5], ["supplies", "Supplies", 0, 5, 3, 3], ["figure", "You", 3, 0, 6, 8], ["helmet", "Helmet and light", 9, 0, 3, 2], ["items", "Items", 9, 2, 3, 4], ["rescue", "Rescue", 9, 6, 3, 2]],
-  talk: [["voice", "Voice", 0, 0, 3, 4], ["invites", "Invites", 0, 4, 3, 2], ["calls", "Calls", 0, 6, 3, 2], ["emotes", "Emotes", 3, 0, 6, 8], ["contract", "Tracked contract", 9, 0, 3, 3], ["place", "Where you are", 9, 3, 3, 3], ["more", "More", 9, 6, 3, 2]],
-  systems: [["warning", "Warning panel", 0, 0, 3, 3], ["power", "Has power", 0, 3, 3, 2], ["gauges", "Gauges", 0, 5, 3, 1], ["moving", "Moving parts", 0, 6, 3, 2], ["flight", "Flight computer", 3, 0, 6, 5], ["sight", "Gunsight", 3, 5, 6, 3], ["you", "You", 9, 0, 3, 3], ["pc", "Your PC", 9, 3, 3, 3], ["server", "Server", 9, 6, 3, 2]],
-};
 const panels = {
-  pilot: { title: "Pilot screen", tab: "Pilot", cols: 12, wide: true, elements: pilotParts.map((p) => own("pt", p)) },
-  fight: { title: "Fight screen", tab: "Fight", cols: 12, wide: true, elements: split("fight", own("fg", fight), parts.fight) },
-  industry: { title: "Industry screen", tab: "Industry", cols: 12, wide: true, elements: split("industry", own("in", industry), parts.industry) },
-  onfoot: { title: "On foot screen", tab: "On foot", cols: 12, wide: true, elements: split("onfoot", own("of", onfoot), parts.onfoot) },
-  talk: { title: "Talk screen", tab: "Talk", cols: 12, wide: true, elements: split("talk", own("tk", talk), parts.talk) },
-  systems: { title: "Systems screen", tab: "Systems", cols: 12, wide: true, elements: split("systems", own("sy", systems), parts.systems) },
+  pilot: { title: "Pilot screen", tab: "Pilot", cols: 24, wide: true, fine: true, elements: [...leaves("pilot", own("pt", pilotBase)), ...pilotParts.map((p) => own("pt", p))] },
+  fight: { title: "Fight screen", tab: "Fight", cols: 24, wide: true, fine: true, elements: leaves("fight", own("fg", fight)) },
+  industry: { title: "Industry screen", tab: "Industry", cols: 24, wide: true, fine: true, elements: leaves("industry", own("in", industry)) },
+  onfoot: { title: "On foot screen", tab: "On foot", cols: 24, wide: true, fine: true, elements: leaves("onfoot", own("of", onfoot)) },
+  talk: { title: "Talk screen", tab: "Talk", cols: 24, wide: true, fine: true, elements: leaves("talk", own("tk", talk)) },
+  systems: { title: "Systems screen", tab: "Systems", cols: 24, wide: true, fine: true, elements: leaves("systems", own("sy", systems)) },
 };
 
 const eol = hudText.includes("\r\n") ? "\r\n" : "\n";

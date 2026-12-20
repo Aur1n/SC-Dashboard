@@ -133,6 +133,8 @@
       if (Array.isArray(node)) { node.forEach(scan); return; }
       if (!node || typeof node !== "object") return;
       if (node.type === "switch" && !(node.group in groupDefaults)) groupDefaults[node.group] = node.values[0];
+      // A screen's own switch (Industry's Mining / Salvage) names its group and values.
+      if (node.paneGroup && Array.isArray(node.values) && !(node.paneGroup in groupDefaults)) groupDefaults[node.paneGroup] = node.values[0];
       for (const v of Object.values(node)) if (v && typeof v === "object") scan(v);
     })(layout);
     const groupValue = (g, values) => state.groups[g] || groupDefaults[g] || (values && values[0]);
@@ -537,6 +539,13 @@
           return state.widgets[id];
         },
         save,
+        // A switch inside a widget (a screen's own modes) sets a group the layout's items can
+        // show themselves by (`when`); the panel is drawn again once, after the widget is built.
+        setGroup(group, value) {
+          if (groupValue(group) === value) return;
+          state.groups[group] = value; save();
+          Promise.resolve().then(() => render());
+        },
         follow(id, fn) { if (!followers.has(id)) followers.set(id, []); followers.get(id).push(fn); },
         onRecenter(fn) { recentered.push(fn); },
         swiping: swipingNow,
@@ -1011,7 +1020,10 @@
       if (slide && slide.region === region.id) body.classList.add(slide.dir > 0 ? "enter-next" : "enter-prev");
       const bodyW = region.w, bodyH = region.h - region.pager - (region.pager ? 8 : 0);
       body.style.height = `${bodyH}px`;
-      const m = DG.metrics({ width: bodyW, sizeClass: cls, density: f.density });
+      const m0 = DG.metrics({ width: bodyW, sizeClass: cls, density: f.density });
+      // A panel of fine cells (a screen split into its parts): as many columns as it was made on
+      // (up to 24), and rows and columns sit closer.
+      const m = panel.fine === true ? { ...m0, gap: Math.min(m0.gap, 4), cols: Math.min(Math.max(m0.cols, Math.round(panel.cols) || 12), 24) } : m0;
       const authored = Math.max(1, Math.round(panel.cols) || (panel.wide ? 12 : 6));
       const items = visible(panel.elements);
       const placed = DG.place(items.map((item) => ({ item, span: spanFor(item), min: DG.minWidth(item.type === "ref" ? index.get(item.ref) : item) })), { cols: m.cols, authoredCols: authored, sizeClass: cls });
@@ -1024,7 +1036,8 @@
       const clustersOnly = placed.cells.length > 0 && placed.cells.every(isCluster);
       // One widget that is the whole screen (the Pilot screen) scales its drawing to its box, so
       // on a low screen it shrinks rather than scroll its bottom row out of sight.
-      const screen = placed.cells.length === 1 && Boolean(DW && (DW.get(typeOf(placed.cells[0].item)) || {}).screen);
+      // A panel of fine rows (`fine`: the screens split into their parts) may use rows as low as 8px.
+      const screen = panel.fine === true || (placed.cells.length === 1 && Boolean(DW && (DW.get(typeOf(placed.cells[0].item)) || {}).screen));
       const cs = DG.cellSize({ bodyW, bodyH, cols: m.cols, rows: placed.rows, gap: m.gap, minH: screen ? 8 : m.minH, maxH: clustersOnly ? Infinity : m.maxH });
       const used = placed.cells.reduce((n, c) => Math.max(n, c.col + c.w), 0);
       const shift = Math.max(0, Math.floor((m.cols - used) / 2));

@@ -169,6 +169,22 @@
     return root;
   }
 
+  // The Pilot screen's left and middle as one build for splitScreen (the right is its own
+  // items: Flight Ready, Engage Quantum and the pages): the power columns, assists and
+  // tools, and the compass with its numbers.
+  function pilotBase(e, ctx) {
+    const root = ctx.make("div", "pl-root");
+    const stage = ctx.make("div", "pl-stage");
+    Object.assign(stage.style, { width: `${ctx.size.w}px`, height: `${ctx.size.h}px` });
+    root.appendChild(stage);
+    stage.innerHTML = `<section class="pl-left"></section><section class="pl-mid"></section><section class="pl-right"></section>`;
+    const [left, mid] = stage.children;
+    const key = makeKey(ctx);
+    powerPart(e, ctx, left, ctx.mem(e), key);
+    middlePart(e, ctx, mid, key);
+    return root;
+  }
+
   // ---------- power ----------
 
   function powerPart(e, ctx, box, mem, key, opts = {}) {
@@ -688,13 +704,18 @@
   // `design` px wide and scaled to the width of its cell, so dragging or resizing one in the
   // layout editor keeps its proportions while the height fills.
 
-  function partOf(e, ctx, design, cls, label) {
-    const { w: W, h: H } = ctx.size, k = W / design || 1;
+  // A part is drawn at `design` px wide and scaled to its cell's width; with `designH` (a part
+  // of a screen on its own) it is scaled to whichever of width and height is tighter, and
+  // stretched the other way, so nothing is cut off.
+  function partOf(e, ctx, design, cls, label, designH, keepShape) {
+    const { w: W, h: H } = ctx.size, k = (designH ? Math.min(W / design, H / designH) : W / design) || 1;
     const root = ctx.make("div", "pl-root");
     root.setAttribute("role", "group");
     root.setAttribute("aria-label", ctx.tr(e.label || label));
     const stage = ctx.make("div", `pl-stage pl-part ${cls}`);
-    Object.assign(stage.style, { width: `${design}px`, height: `${H / k}px`, transform: `scale(${k})` });
+    Object.assign(stage.style, { width: `${W / k}px`, height: `${H / k}px`, transform: `scale(${k})` });
+    // A round part (a pad of arrows) keeps its shape, in the middle of its cell.
+    if (keepShape && designH) Object.assign(stage.style, { width: `${design}px`, height: `${designH}px`, left: `${(W - design * k) / 2}px`, top: `${(H - designH * k) / 2}px` });
     root.appendChild(stage);
     return { root, stage };
   }
@@ -767,39 +788,76 @@
     };
     go(8);
   }
+  // A screen's parts one by one: the first item's build is kept as a tree (taken before anything
+  // moves, as moving a part shifts its siblings), and an item of a layout names its part by
+  // the section and the path of child numbers. The boxes a part sat in are copied around it
+  // (empty, with their classes) so the screen's own styles still reach it.
+  const snap = (el, depth) => ({ el, kids: depth > 0 ? [...el.children].map((c) => snap(c, depth - 1)) : [] });
+  function leafOf(host, section, path) {
+    let node = (host.tree[section] || [])[path[0]];
+    const chain = [];
+    for (const i of path.slice(1)) { if (!node) break; chain.push(node.el); node = node.kids[i]; }
+    return node ? { el: node.el, chain } : null;
+  }
+  function placeLeaf(host, p) {
+    const { spec, sec } = p;
+    for (const path of spec.paths || [spec.path]) {
+      const leaf = leafOf(host, spec.section, path);
+      if (!leaf) continue;
+      let into = sec;
+      for (const box of leaf.chain) {
+        const copy = document.createElement(box.tagName.toLowerCase());
+        copy.className = `${box.className} pl-wrapclone`;
+        for (const a of box.attributes) if (a.name.startsWith("data-")) copy.setAttribute(a.name, a.value);
+        into.appendChild(copy);
+        into = copy;
+      }
+      into.appendChild(leaf.el);
+    }
+  }
   function flushHost(master) {
     queued.delete(master);
     const host = hosts.get(master), list = pending.get(master) || [];
-    if (!host) return;
+    if (!host || window.__keepHost) return;
     pending.set(master, []);
     for (const p of list) {
       const { spec, stage, sec } = p;
       for (const c of host.stage.classList) if (c !== "pl-stage") stage.classList.add(c);
       if (host.stage.dataset.pane) stage.dataset.pane = host.stage.dataset.pane;
-      sec.append(...sliceOf(host.kids[spec.section], spec.from, spec.to));
+      if (spec.path || spec.paths) placeLeaf(host, p);
+      else { sec.append(...sliceOf(host.kids[spec.section], spec.from, spec.to)); fitBlock(p); }
       host.stages.push(stage);
-      fitBlock(p);
     }
   }
   function splitScreen({ screen, build, category, icon, blocks }) {
-    blocks.forEach((b, i) => {
-      const render = (e, ctx) => {
+    // One part of the screen as an item of its own: its section and path say which, and
+    // `design` is the size it has on the screen as designed (see flushHost).
+    const drawPart = (e, ctx, b, design, cls) => {
         const master = e.of || e.id;
-        const { root, stage } = partOf(e, ctx, SECTIONS[b.section], "", e.label || b.label);
-        const sec = ctx.make("section", `pl-${b.section}`);
+        const { root, stage } = partOf(e, ctx, design, cls, e.label || b.label, b.path || b.paths ? (e.design && e.design[1]) : 0, Boolean(e.fit));
+        const sec = ctx.make("section", `pl-${b.section}${b.path || b.paths ? " pl-leafsec" : ""}`);
         stage.appendChild(sec);
         if (!e.of) {
           const c2 = Object.create(ctx, { size: { value: { w: DESIGN.w, h: DESIGN.h } }, place: { value: () => {} } });
           const built = build(e, c2), hs = built.querySelector(".pl-stage"), secs = [...hs.children];
           Object.assign(hs.style, { position: "absolute", left: "0", top: "0", width: `${DESIGN.w}px`, height: "1px", transform: "none", opacity: "0", overflow: "hidden", pointerEvents: "none" });
-          hosts.set(master, { stage: hs, kids: { left: [...secs[0].children], mid: [...secs[1].children], right: [...secs[2].children] }, stages: [] });
+          const kids = { left: [...secs[0].children], mid: [...secs[1].children], right: [...secs[2].children] };
+          const tree = Object.fromEntries(Object.entries(kids).map(([k, list]) => [k, list.map((c) => snap(c, 4))]));
+          hosts.set(master, { stage: hs, kids, tree, stages: [] });
           root.appendChild(hs);
         }
         if (!pending.has(master)) pending.set(master, []);
-        pending.get(master).push({ spec: b, stage, sec, size: ctx.size, design: SECTIONS[b.section] });
+        pending.get(master).push({ spec: b, stage, sec, size: ctx.size, design });
         if (!queued.has(master)) { queued.add(master); queueMicrotask(() => flushHost(master)); }
         return finish(root, e, ctx);
-      };
+    };
+    DW.register(`${screen}-part`, {
+      label: `${screen}: part`, category, icon, spans: { small: [3, 2], large: [3, 2] }, min: [1, 1], max: [24, 48], drag: "",
+      buttons: (e) => (e.of ? [] : buttonsOf(e)),
+      render: (e, ctx) => drawPart(e, ctx, e, (e.design && e.design[0]) || 120, "pl-leaf"),
+    });
+    blocks.forEach((b, i) => {
+      const render = (e, ctx) => drawPart(e, ctx, b, SECTIONS[b.section], "");
       DW.register(`${screen}-${b.id}`, {
         label: b.label, category, icon, spans: { small: b.span, large: b.span }, min: b.min || (b.section === "mid" ? [4, 3] : [2, 1]), max: b.max || (b.section === "mid" ? [12, 8] : [6, 8]), drag: "",
         buttons: (e) => (e.of ? [] : buttonsOf(e)), render,
@@ -809,6 +867,7 @@
   // The stages that show parts of a screen, for what a screen sets on its stage (industry's pane).
   const hostStages = (id) => (hosts.get(id) || { stages: [] }).stages;
   DW.pilot.splitScreen = splitScreen; DW.pilot.hostStages = hostStages;
+  splitScreen({ screen: "pilot", build: pilotBase, category: "flight", icon: "speed", blocks: [] });
 
   const buttonsOf = (e) => {
     const out = [];

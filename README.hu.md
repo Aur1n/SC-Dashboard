@@ -623,19 +623,22 @@ mutatja a deck-et, ahogy a tableten látod, de a kattintás itt kijelöl, nem ny
   minden. **Húzással** átrendezheted őket (a többi félreáll), vagy tartsd lenyomva a **Shift**
   billentyűt (esetleg válaszd a **Pin** lehetőséget), hogy egy adott cellához rögzítsd.
   A sárga sarkánál fogva húzva egész cellányit méretezheted át. A nyílbillentyűk mozgatják.
-- **Minden képernyőméretet ellenőrizhetsz** a tetején: **Small** vagy **Large** képernyő (vagy **Fit
-  window**), **Two halves** vagy **One panel**, a gombméret, és a feliratok
-  **Shown** vagy **Icons only** (ahogy egy csak ikonokra állított tablet látja).
-- Az **Add** (balra) kategóriák szerint listázza az új gombokat, csoportokat és fejléceket, valamint az elrendezésben már meglévő
+- **A hat képernyő részekből áll.** A Pilóta, Harc, Ipar, Gyalog, Beszéd és Rendszer képernyőn minden gomb,
+  számláló, sáv, felirat és kártya külön elem egy finom, 24 oszlopos rácson: bármelyiket húzhatod,
+  átméretezheted vagy törölheted, és a kijelölt gombok billentyűit is beállíthatod.
+- **Minden képernyőméretet ellenőrizhetsz** a tetején: **Kicsi** vagy **Nagy** képernyő (vagy **Ablakhoz
+  igazít**), **Két fél** vagy **Egy panel**, a gombméret, és a feliratok
+  **Látszik** vagy **Csak ikonok** (ahogy egy csak ikonokra állított tablet látja).
+- A **Hozzáadás** (balra) kategóriák szerint listázza az új gombokat, csoportokat és fejléceket, valamint az elrendezésben már meglévő
   összes klasztert és gombot. Kattints egyre, és hozzáadódik
   az éppen megnyitott panelhez, vagy húzd egy cellára. A másodszor hozzáadott klaszter
   másolat: ugyanazok a gombok, két helyen megjelenítve.
-- A **Panels** (balra) panelt ad hozzá, nevez át, rendez át és töröl, beállítja,
+- A **Panelek** (balra) panelt ad hozzá, nevez át, rendez át és töröl, beállítja,
   melyik felében jelenjenek meg, és melyik az az **elsődleges panel**, amelyre egy elhúzás ugorhat,
   továbbá előbeállításokból épít dashboardokat (Pilot, Gunner, Miner, Salvager, Hauler).
 - Jobb oldalon a kijelölt gomb **feliratát** (és egy opcionális
   **rövid feliratot** a gomb felületére), **billentyűit, a nyomás módját, színét, ikonját, nyomásanimációját
-  és hangparancs-kifejezéseit** módosíthatod. Egy panelen, klaszteren vagy gombon a **Labels: Inherit / Show / Hide**
+  és hangparancs-kifejezéseit** módosíthatod. Egy panelen, klaszteren vagy gombon a **Feliratok: Örökli / Mutat / Elrejt**
   felülírja az egyes tabletek Gombfeliratok beállítását. A billentyűket listából
   választod, így mindig érvényesek, és figyelmeztet, ha egy másik gomb ugyanazokat
   a billentyűket vagy kifejezéseket használja. A klaszter felsorolja a gombjait; nyiss meg egyet a módosításhoz.
@@ -735,7 +738,7 @@ A **Megjelenés** alatt:
   deck-hez. Az ikon nélküli gombok megtartják a feliratukat, és az elrejtett felirat továbbra is
   a gomb neve a képernyőolvasóknak és a hangparancs-kifejezése. Az elrendezés-szerkesztőben
   bármelyik panelt, klasztert vagy gombot be lehet állítani úgy, hogy mutassa vagy elrejtse a feliratait
-  attól függetlenül (**Labels: Inherit / Show / Hide**); a legkonkrétabb beállítás nyer.
+  attól függetlenül (**Feliratok: Örökli / Mutat / Elrejt**); a legkonkrétabb beállítás nyer.
 - A **Billentyűfeliratok** a gombok sarkában megmutatják, melyik billentyűt nyomják meg, a te
   billentyűkiosztásodból (így a játékbeli átállítás itt is látszik). Jól jön a
   kiosztás tanulásához, vagy ha egy gomb nem azt csinálja, amit várnál, és ellenőrizni akarod.

@@ -63,6 +63,12 @@
   // new mode dial) list their own.
   const partsOf = (c) => {
     const def = Widgets && Widgets.get(c.type);
+    // A part of a screen split into items: the buttons it shows (`use`) live in the item that
+    // builds the screen (`of`, or itself).
+    if (Array.isArray(c.use) && def && typeof def.buttons === "function") {
+      const master = c.of ? Grid.index(layout).get(c.of) : c;
+      try { return master ? def.buttons(master).filter((p) => Array.isArray(p) && isButton(p[1]) && c.use.includes(p[1].id)) : []; } catch { return []; }
+    }
     if (def && typeof def.buttons === "function") {
       try { return def.buttons(c).filter((p) => Array.isArray(p) && isButton(p[1])); } catch { /* fall back below */ }
     }
@@ -2032,7 +2038,7 @@
       order.append(up, down);
       side.append(field("Order in its list", order));
       const cols = make("select");
-      for (const n of [6, 12]) cols.append(make("option", { value: n, textContent: n === 6 ? "6 (a half)" : "12 (wide)", selected: (p.cols || 6) === n }));
+      for (const n of [6, 12, ...(p.fine ? [24] : [])]) cols.append(make("option", { value: n, textContent: n === 6 ? "6 (a half)" : n === 12 ? "12 (wide)" : "24 (fine)", selected: (p.cols || 6) === n }));
       cols.addEventListener("change", change(() => { p.cols = Number(cols.value); }));
       side.append(field("Columns it's made on", cols, "Spans count in these columns. On a screen with fewer, everything shrinks to match; with more, more fits on a row."));
       const wideBox = make("label", { className: "check" });

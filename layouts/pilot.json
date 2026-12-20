@@ -124,21 +124,346 @@
     "pilot": {
       "title": "Pilot screen",
       "tab": "Pilot",
-      "cols": 12,
+      "cols": 24,
       "wide": true,
+      "fine": true,
       "elements": [
         {
-          "type": "pilot-power",
-          "id": "pt-power",
-          "label": "Power",
+          "id": "pt-base-power-budget",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Power budget",
+          "section": "left",
+          "path": [
+            0
+          ],
+          "design": [
+            326,
+            25
+          ],
           "at": [
             0,
             0
           ],
           "span": [
-            3,
-            6
+            6,
+            2
+          ]
+        },
+        {
+          "id": "pt-base-power-units",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Power units",
+          "section": "left",
+          "path": [
+            1
           ],
+          "design": [
+            326,
+            12
+          ],
+          "at": [
+            0,
+            2
+          ],
+          "span": [
+            6,
+            2
+          ]
+        },
+        {
+          "id": "pt-base-weapons-column",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Weapons column",
+          "section": "left",
+          "path": [
+            2,
+            0
+          ],
+          "design": [
+            49,
+            181
+          ],
+          "at": [
+            0,
+            17
+          ],
+          "span": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "pt-base-thrusters-column",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Thrusters column",
+          "section": "left",
+          "path": [
+            2,
+            1
+          ],
+          "design": [
+            49,
+            239
+          ],
+          "at": [
+            1,
+            14
+          ],
+          "span": [
+            1,
+            12
+          ]
+        },
+        {
+          "id": "pt-base-shields-column",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Shields column",
+          "section": "left",
+          "path": [
+            2,
+            2
+          ],
+          "design": [
+            49,
+            239
+          ],
+          "at": [
+            2,
+            14
+          ],
+          "span": [
+            1,
+            12
+          ]
+        },
+        {
+          "id": "pt-base-coolers-column",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Coolers column",
+          "section": "left",
+          "path": [
+            2,
+            3
+          ],
+          "design": [
+            49,
+            239
+          ],
+          "at": [
+            3,
+            14
+          ],
+          "span": [
+            1,
+            12
+          ]
+        },
+        {
+          "id": "pt-base-radar-column",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Radar column",
+          "section": "left",
+          "path": [
+            2,
+            4
+          ],
+          "design": [
+            49,
+            181
+          ],
+          "at": [
+            4,
+            17
+          ],
+          "span": [
+            1,
+            9
+          ]
+        },
+        {
+          "id": "pt-base-life-support-column",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Life support column",
+          "section": "left",
+          "path": [
+            2,
+            5
+          ],
+          "design": [
+            49,
+            123
+          ],
+          "at": [
+            5,
+            19
+          ],
+          "span": [
+            1,
+            7
+          ]
+        },
+        {
+          "id": "pt-base-match-the-game",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Match the game",
+          "section": "left",
+          "path": [
+            3,
+            0
+          ],
+          "design": [
+            159,
+            38
+          ],
+          "at": [
+            0,
+            26
+          ],
+          "span": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "pt-base-default-power",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Default power",
+          "section": "left",
+          "path": [
+            3,
+            1
+          ],
+          "design": [
+            159,
+            38
+          ],
+          "at": [
+            3,
+            26
+          ],
+          "span": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "pt-base-decoupled",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Decoupled",
+          "section": "left",
+          "path": [
+            4,
+            0
+          ],
+          "design": [
+            159,
+            64
+          ],
+          "at": [
+            0,
+            29
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "fa-decoupled"
+          ]
+        },
+        {
+          "id": "pt-base-toggle-esp",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Toggle ESP",
+          "section": "left",
+          "path": [
+            4,
+            1
+          ],
+          "design": [
+            159,
+            64
+          ],
+          "at": [
+            3,
+            29
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "fa-esp"
+          ]
+        },
+        {
+          "id": "pt-base-g-safety",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "G-Safety",
+          "section": "left",
+          "path": [
+            4,
+            2
+          ],
+          "design": [
+            159,
+            64
+          ],
+          "at": [
+            0,
+            32
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "fa-gsafe"
+          ]
+        },
+        {
+          "id": "pt-base-speed-limiter",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Speed limiter",
+          "section": "left",
+          "path": [
+            4,
+            3
+          ],
+          "design": [
+            159,
+            64
+          ],
+          "at": [
+            3,
+            32
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "fa-limiter"
+          ]
+        },
+        {
+          "type": "pilot-part",
+          "id": "pt-base",
+          "label": "Ship",
           "power": [
             {
               "key": "weapons",
@@ -324,20 +649,7 @@
             "keys": "f8",
             "scAction": "v_engineering_assignment_reset",
             "mode": "tap"
-          }
-        },
-        {
-          "type": "pilot-assists",
-          "id": "pt-assists",
-          "label": "Flight assists",
-          "at": [
-            0,
-            6
-          ],
-          "span": [
-            3,
-            2
-          ],
+          },
           "assists": [
             {
               "id": "fa-decoupled",
@@ -402,19 +714,6 @@
               "scAction": "v_ifcs_speed_limiter_toggle",
               "mode": "tap"
             }
-          ]
-        },
-        {
-          "type": "pilot-compass",
-          "id": "pt-compass",
-          "label": "Compass",
-          "at": [
-            3,
-            0
-          ],
-          "span": [
-            6,
-            8
           ],
           "modes": [
             {
@@ -531,19 +830,313 @@
               "scAction": "v_shield_reset_level",
               "mode": "tap"
             }
-          }
+          },
+          "section": "mid",
+          "paths": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "design": [
+            688,
+            706
+          ],
+          "at": [
+            6,
+            5
+          ],
+          "span": [
+            12,
+            22
+          ],
+          "use": [
+            "pw-wep-up",
+            "pw-wep-down",
+            "qt-wep",
+            "pw-thr-up",
+            "pw-thr-down",
+            "qt-thr",
+            "qt-shld",
+            "pw-reset",
+            "sh-front",
+            "sh-back",
+            "sh-left",
+            "sh-right",
+            "sh-reset"
+          ]
         },
         {
-          "type": "pilot-ready",
-          "id": "pt-ready",
-          "label": "Flight Ready",
+          "id": "pt-base-scm-mode",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "SCM mode",
+          "section": "mid",
+          "path": [
+            2,
+            0
+          ],
+          "design": [
+            106,
+            46
+          ],
           "at": [
             9,
             0
           ],
           "span": [
             3,
+            3
+          ],
+          "use": [
+            "fa-scm"
+          ]
+        },
+        {
+          "id": "pt-base-nav-mode",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "NAV mode",
+          "section": "mid",
+          "path": [
+            2,
             1
+          ],
+          "design": [
+            106,
+            46
+          ],
+          "at": [
+            12,
+            0
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "fa-nav"
+          ]
+        },
+        {
+          "id": "pt-base-speed",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Speed",
+          "section": "mid",
+          "path": [
+            3
+          ],
+          "design": [
+            47,
+            73
+          ],
+          "at": [
+            6,
+            0
+          ],
+          "span": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "pt-base-height",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Height",
+          "section": "mid",
+          "path": [
+            4
+          ],
+          "design": [
+            85,
+            73
+          ],
+          "at": [
+            15,
+            0
+          ],
+          "span": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "pt-base-g-load",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "G-load",
+          "section": "mid",
+          "path": [
+            5
+          ],
+          "design": [
+            35,
+            49
+          ],
+          "at": [
+            6,
+            28
+          ],
+          "span": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "pt-base-vertical-speed",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Vertical speed",
+          "section": "mid",
+          "path": [
+            6
+          ],
+          "design": [
+            74,
+            49
+          ],
+          "at": [
+            15,
+            28
+          ],
+          "span": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "pt-base-shield-pick",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Shield pick",
+          "section": "mid",
+          "path": [
+            8
+          ],
+          "design": [
+            184,
+            48
+          ],
+          "at": [
+            9,
+            28
+          ],
+          "span": [
+            6,
+            3
+          ],
+          "use": [
+            "pw-shd-down",
+            "pw-shd-up"
+          ]
+        },
+        {
+          "id": "pt-base-hydrogen-bar",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Hydrogen bar",
+          "section": "mid",
+          "path": [
+            9,
+            0
+          ],
+          "design": [
+            162,
+            31
+          ],
+          "at": [
+            6,
+            32
+          ],
+          "span": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "pt-base-quantum-fuel-bar",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Quantum fuel bar",
+          "section": "mid",
+          "path": [
+            9,
+            1
+          ],
+          "design": [
+            162,
+            31
+          ],
+          "at": [
+            9,
+            32
+          ],
+          "span": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "pt-base-boost-bar",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Boost bar",
+          "section": "mid",
+          "path": [
+            9,
+            2
+          ],
+          "design": [
+            162,
+            31
+          ],
+          "at": [
+            12,
+            32
+          ],
+          "span": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "pt-base-hull-bar",
+          "of": "pt-base",
+          "type": "pilot-part",
+          "label": "Hull bar",
+          "section": "mid",
+          "path": [
+            9,
+            3
+          ],
+          "design": [
+            162,
+            31
+          ],
+          "at": [
+            15,
+            32
+          ],
+          "span": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "pilot-ready",
+          "id": "pt-ready",
+          "label": "Flight Ready",
+          "at": [
+            18,
+            0
+          ],
+          "span": [
+            6,
+            4
           ],
           "ready": {
             "id": "qt-flight-ready",
@@ -589,12 +1182,12 @@
           "id": "pt-engage",
           "label": "Engage Quantum",
           "at": [
-            9,
-            1
+            18,
+            4
           ],
           "span": [
-            3,
-            1
+            6,
+            5
           ],
           "engage": {
             "id": "qt-engage",
@@ -618,12 +1211,12 @@
           "id": "pt-controls",
           "label": "Controls",
           "at": [
-            9,
-            2
+            18,
+            9
           ],
           "span": [
-            3,
-            6
+            6,
+            27
           ],
           "keys": {
             "lights": {
@@ -976,20 +1569,448 @@
     "fight": {
       "title": "Fight screen",
       "tab": "Fight",
-      "cols": 12,
+      "cols": 24,
       "wide": true,
+      "fine": true,
       "elements": [
         {
-          "type": "fight-target",
-          "id": "fg-screen",
-          "label": "Target",
+          "id": "fg-screen-target-title",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Target heading",
+          "section": "left",
+          "path": [
+            0
+          ],
+          "design": [
+            326,
+            18
+          ],
           "at": [
             0,
             0
           ],
           "span": [
-            3,
+            6,
+            1
+          ]
+        },
+        {
+          "id": "fg-screen-cat-hostile",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Hostile",
+          "section": "left",
+          "path": [
+            1,
+            0
+          ],
+          "design": [
+            105,
+            40
+          ],
+          "at": [
+            0,
+            1
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fg-screen-cat-attacker",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Attacker",
+          "section": "left",
+          "path": [
+            1,
+            1
+          ],
+          "design": [
+            105,
+            40
+          ],
+          "at": [
+            2,
+            1
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fg-screen-cat-view",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "In view",
+          "section": "left",
+          "path": [
+            1,
+            2
+          ],
+          "design": [
+            105,
+            40
+          ],
+          "at": [
+            4,
+            1
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fg-screen-cat-friendly",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Friendly",
+          "section": "left",
+          "path": [
+            1,
+            3
+          ],
+          "design": [
+            105,
+            40
+          ],
+          "at": [
+            0,
             4
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fg-screen-cat-any",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Any",
+          "section": "left",
+          "path": [
+            1,
+            4
+          ],
+          "design": [
+            105,
+            40
+          ],
+          "at": [
+            2,
+            4
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fg-screen-cat-subsystem",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Subsystem",
+          "section": "left",
+          "path": [
+            1,
+            5
+          ],
+          "design": [
+            105,
+            40
+          ],
+          "at": [
+            4,
+            4
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fg-screen-wheel",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Target wheel",
+          "section": "left",
+          "path": [
+            2
+          ],
+          "design": [
+            326,
+            172
+          ],
+          "at": [
+            0,
+            7
+          ],
+          "span": [
+            6,
+            9
+          ],
+          "use": [
+            "tg-hostile",
+            "fg-closest-hostile",
+            "tg-next-hostile",
+            "tg-attacker",
+            "tg-next-attacker",
+            "fg-closest-attacker",
+            "tg-view",
+            "tg-next-view",
+            "fg-closest-in-view",
+            "tg-friendly",
+            "tg-next-friendly",
+            "fg-closest-friendly",
+            "tg-all",
+            "tg-next-all",
+            "fg-closest-all",
+            "tg-sub",
+            "tg-next-sub",
+            "fg-sub-reset"
+          ]
+        },
+        {
+          "id": "fg-screen-pins-title",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Pinned targets heading",
+          "section": "left",
+          "path": [
+            3
+          ],
+          "design": [
+            326,
+            18
+          ],
+          "at": [
+            0,
+            16
+          ],
+          "span": [
+            6,
+            2
+          ]
+        },
+        {
+          "id": "fg-screen-pin-1",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Pin 1",
+          "section": "left",
+          "path": [
+            4,
+            0
+          ],
+          "design": [
+            103,
+            109
+          ],
+          "at": [
+            0,
+            18
+          ],
+          "span": [
+            2,
+            6
+          ],
+          "use": [
+            "fg-lock-1",
+            "tg-pin-1"
+          ]
+        },
+        {
+          "id": "fg-screen-pin-2",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Pin 2",
+          "section": "left",
+          "path": [
+            4,
+            1
+          ],
+          "design": [
+            103,
+            109
+          ],
+          "at": [
+            2,
+            18
+          ],
+          "span": [
+            2,
+            6
+          ],
+          "use": [
+            "fg-lock-2",
+            "tg-pin-2"
+          ]
+        },
+        {
+          "id": "fg-screen-pin-3",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Pin 3",
+          "section": "left",
+          "path": [
+            4,
+            2
+          ],
+          "design": [
+            103,
+            109
+          ],
+          "at": [
+            4,
+            18
+          ],
+          "span": [
+            2,
+            6
+          ],
+          "use": [
+            "fg-lock-3",
+            "tg-pin-3"
+          ]
+        },
+        {
+          "id": "fg-screen-unlock",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Unlock the target",
+          "section": "left",
+          "path": [
+            5,
+            0
+          ],
+          "design": [
+            103,
+            54
+          ],
+          "at": [
+            0,
+            24
+          ],
+          "span": [
+            2,
+            4
+          ],
+          "use": [
+            "tg-unlock"
+          ]
+        },
+        {
+          "id": "fg-screen-hail",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Hail the target",
+          "section": "left",
+          "path": [
+            5,
+            1
+          ],
+          "design": [
+            103,
+            54
+          ],
+          "at": [
+            2,
+            24
+          ],
+          "span": [
+            2,
+            4
+          ],
+          "use": [
+            "cm-hail"
+          ]
+        },
+        {
+          "id": "fg-screen-scan",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Scan mode",
+          "section": "left",
+          "path": [
+            5,
+            2
+          ],
+          "design": [
+            103,
+            54
+          ],
+          "at": [
+            4,
+            24
+          ],
+          "span": [
+            2,
+            4
+          ],
+          "use": [
+            "fg-scan"
+          ]
+        },
+        {
+          "id": "fg-screen-hits-title",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Last hits heading",
+          "section": "left",
+          "path": [
+            6
+          ],
+          "design": [
+            326,
+            18
+          ],
+          "at": [
+            0,
+            28
+          ],
+          "span": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "fg-screen-hits",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Last hits",
+          "section": "left",
+          "path": [
+            7
+          ],
+          "design": [
+            326,
+            30
+          ],
+          "at": [
+            0,
+            29
+          ],
+          "span": [
+            6,
+            2
+          ]
+        },
+        {
+          "type": "fight-part",
+          "id": "fg-screen",
+          "label": "Ship",
+          "at": [
+            6,
+            3
+          ],
+          "span": [
+            12,
+            24
           ],
           "modes": [
             {
@@ -1553,90 +2574,542 @@
               "scAction": "v_shield_reset_level",
               "mode": "tap"
             }
-          }
+          },
+          "section": "mid",
+          "paths": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "design": [
+            680,
+            706
+          ],
+          "use": [
+            "fg-sh-front",
+            "fg-sh-back",
+            "fg-sh-left",
+            "fg-sh-right",
+            "fg-sh-reset"
+          ]
         },
         {
-          "type": "fight-pinned",
-          "id": "fg-screen-pinned",
+          "id": "fg-screen-mode-guns",
           "of": "fg-screen",
-          "label": "Pinned targets",
+          "type": "fight-part",
+          "label": "Guns",
+          "section": "mid",
+          "path": [
+            2,
+            0
+          ],
+          "design": [
+            106,
+            46
+          ],
           "at": [
-            0,
-            4
+            10,
+            0
           ],
           "span": [
-            3,
+            2,
+            3
+          ],
+          "use": [
+            "op-guns"
+          ]
+        },
+        {
+          "id": "fg-screen-mode-missiles",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Missiles",
+          "section": "mid",
+          "path": [
+            2,
+            1
+          ],
+          "design": [
+            106,
+            46
+          ],
+          "at": [
+            12,
+            0
+          ],
+          "span": [
+            2,
+            3
+          ],
+          "use": [
+            "op-missile"
+          ]
+        },
+        {
+          "id": "fg-screen-shield-count",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Shields",
+          "section": "mid",
+          "path": [
+            3
+          ],
+          "design": [
+            39,
+            64
+          ],
+          "at": [
+            6,
+            0
+          ],
+          "span": [
+            2,
             3
           ]
         },
         {
-          "type": "fight-hits",
-          "id": "fg-screen-hits",
+          "id": "fg-screen-hull-count",
           "of": "fg-screen",
-          "label": "Last hits",
+          "type": "fight-part",
+          "label": "Hull",
+          "section": "mid",
+          "path": [
+            4
+          ],
+          "design": [
+            39,
+            64
+          ],
           "at": [
-            0,
-            7
+            16,
+            0
           ],
           "span": [
-            3,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fg-screen-alarm",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Hit alarm",
+          "section": "mid",
+          "path": [
+            5
+          ],
+          "design": [
+            40,
+            16
+          ],
+          "at": [
+            8,
+            0
+          ],
+          "span": [
+            1,
             1
           ]
         },
         {
-          "type": "fight-ship",
-          "id": "fg-screen-ship",
+          "id": "fg-screen-shield-step",
           "of": "fg-screen",
-          "label": "Ship",
+          "type": "fight-part",
+          "label": "Shield pick",
+          "section": "mid",
+          "path": [
+            6
+          ],
+          "design": [
+            184,
+            48
+          ],
           "at": [
-            3,
+            10,
+            27
+          ],
+          "span": [
+            4,
+            3
+          ],
+          "use": [
+            "fg-pw-shd-down",
+            "fg-pw-shd-up"
+          ]
+        },
+        {
+          "id": "fg-screen-guns",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Guns",
+          "section": "mid",
+          "path": [
+            7
+          ],
+          "design": [
+            680,
+            125
+          ],
+          "at": [
+            6,
+            30
+          ],
+          "span": [
+            12,
+            6
+          ],
+          "use": [
+            "fg-pw-wep-down",
+            "fg-pw-wep-up"
+          ]
+        },
+        {
+          "id": "fg-screen-defense-title",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Defense heading",
+          "section": "right",
+          "path": [
+            0
+          ],
+          "design": [
+            270,
+            18
+          ],
+          "at": [
+            18,
             0
           ],
           "span": [
             6,
-            8
+            1
           ]
         },
         {
-          "type": "fight-defense",
-          "id": "fg-screen-defense",
+          "id": "fg-screen-count-decoy",
           "of": "fg-screen",
-          "label": "Defense",
+          "type": "fight-part",
+          "label": "Decoys",
+          "section": "right",
+          "path": [
+            1,
+            0
+          ],
+          "design": [
+            131,
+            118
+          ],
           "at": [
+            18,
+            1
+          ],
+          "span": [
+            3,
+            7
+          ],
+          "use": [
+            "cb-decoy"
+          ]
+        },
+        {
+          "id": "fg-screen-count-chaff",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Chaff",
+          "section": "right",
+          "path": [
+            1,
+            1
+          ],
+          "design": [
+            131,
+            118
+          ],
+          "at": [
+            21,
+            1
+          ],
+          "span": [
+            3,
+            7
+          ],
+          "use": [
+            "cb-noise"
+          ]
+        },
+        {
+          "id": "fg-screen-decoy-burst",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Decoy burst",
+          "section": "right",
+          "path": [
+            2
+          ],
+          "design": [
+            270,
+            52
+          ],
+          "at": [
+            18,
+            8
+          ],
+          "span": [
+            6,
+            4
+          ],
+          "use": [
+            "cb-burst-down",
+            "cb-burst-up"
+          ]
+        },
+        {
+          "id": "fg-screen-panic",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Panic",
+          "section": "right",
+          "path": [
+            3
+          ],
+          "design": [
+            270,
+            53
+          ],
+          "at": [
+            18,
+            12
+          ],
+          "span": [
+            6,
+            3
+          ],
+          "use": [
+            "cb-panic"
+          ]
+        },
+        {
+          "id": "fg-screen-missiles-title",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Missiles heading",
+          "section": "right",
+          "path": [
+            4
+          ],
+          "design": [
+            270,
+            18
+          ],
+          "at": [
+            18,
+            15
+          ],
+          "span": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "fg-screen-rack",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Missile rack",
+          "section": "right",
+          "path": [
+            5
+          ],
+          "design": [
+            270,
+            62
+          ],
+          "at": [
+            18,
+            16
+          ],
+          "span": [
+            6,
+            4
+          ]
+        },
+        {
+          "id": "fg-screen-rockets",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Missiles armed",
+          "section": "right",
+          "path": [
+            6
+          ],
+          "design": [
+            270,
+            35
+          ],
+          "at": [
+            18,
+            20
+          ],
+          "span": [
+            6,
+            2
+          ]
+        },
+        {
+          "id": "fg-screen-salvo",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Missiles at once",
+          "section": "right",
+          "path": [
+            7
+          ],
+          "design": [
+            270,
+            52
+          ],
+          "at": [
+            18,
+            22
+          ],
+          "span": [
+            6,
+            3
+          ],
+          "use": [
+            "cb-fewer",
+            "cb-more"
+          ]
+        },
+        {
+          "id": "fg-screen-launch",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Fire missiles",
+          "section": "right",
+          "path": [
+            8
+          ],
+          "design": [
+            270,
+            92
+          ],
+          "at": [
+            18,
+            25
+          ],
+          "span": [
+            6,
+            6
+          ],
+          "use": [
+            "cb-missile"
+          ]
+        },
+        {
+          "id": "fg-screen-gimbal",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Gimbal",
+          "section": "right",
+          "path": [
             9,
             0
           ],
-          "span": [
-            3,
-            3
-          ]
-        },
-        {
-          "type": "fight-missiles",
-          "id": "fg-screen-missiles",
-          "of": "fg-screen",
-          "label": "Missiles",
+          "design": [
+            131,
+            58
+          ],
           "at": [
-            9,
-            3
+            18,
+            31
           ],
           "span": [
             3,
-            3
+            4
+          ],
+          "use": [
+            "fg-gimbal"
           ]
         },
         {
-          "type": "fight-aids",
-          "id": "fg-screen-aids",
+          "id": "fg-screen-aim-mode",
           "of": "fg-screen",
-          "label": "Aids",
-          "at": [
+          "type": "fight-part",
+          "label": "Aim mode",
+          "section": "right",
+          "path": [
             9,
-            6
+            1
+          ],
+          "design": [
+            131,
+            58
+          ],
+          "at": [
+            21,
+            31
           ],
           "span": [
             3,
+            4
+          ],
+          "use": [
+            "fg-aim"
+          ]
+        },
+        {
+          "id": "fg-screen-staggered",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Staggered fire",
+          "section": "right",
+          "path": [
+            9,
             2
+          ],
+          "design": [
+            131,
+            58
+          ],
+          "at": [
+            18,
+            35
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "fg-stagger"
+          ]
+        },
+        {
+          "id": "fg-screen-look-behind",
+          "of": "fg-screen",
+          "type": "fight-part",
+          "label": "Look behind",
+          "section": "right",
+          "path": [
+            9,
+            3
+          ],
+          "design": [
+            131,
+            58
+          ],
+          "at": [
+            21,
+            35
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "fa-look-behind"
           ]
         }
       ]
@@ -1644,20 +3117,75 @@
     "industry": {
       "title": "Industry screen",
       "tab": "Industry",
-      "cols": 12,
+      "cols": 24,
       "wide": true,
+      "fine": true,
       "elements": [
         {
-          "type": "industry-left",
-          "id": "in-screen",
-          "label": "Laser and left head",
+          "id": "in-screen-laser-power-heading",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "mining"
+          ],
+          "type": "industry-part",
+          "label": "Laser power heading",
+          "section": "left",
+          "path": [
+            0,
+            0
+          ],
+          "design": [
+            326,
+            18
+          ],
           "at": [
             0,
             0
           ],
           "span": [
-            3,
-            8
+            6,
+            1
+          ]
+        },
+        {
+          "id": "in-screen-laser-power-lever",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "mining"
+          ],
+          "type": "industry-part",
+          "label": "Laser power lever",
+          "section": "left",
+          "path": [
+            0,
+            1
+          ],
+          "design": [
+            326,
+            682
+          ],
+          "at": [
+            0,
+            1
+          ],
+          "span": [
+            6,
+            35
+          ]
+        },
+        {
+          "type": "industry-part",
+          "id": "in-screen",
+          "label": "Ship",
+          "at": [
+            6,
+            10
+          ],
+          "span": [
+            12,
+            16
           ],
           "modes": [
             {
@@ -2050,34 +3578,1094 @@
               "scAction": "v_shield_reset_level",
               "mode": "tap"
             }
-          }
+          },
+          "paneGroup": "industry-pane",
+          "values": [
+            "mining",
+            "salvage"
+          ],
+          "section": "mid",
+          "paths": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "design": [
+            680,
+            706
+          ],
+          "use": [
+            "mn-power-up",
+            "mn-power-down",
+            "mn-type",
+            "in-sh-front",
+            "in-sh-back",
+            "in-sh-left",
+            "in-sh-right",
+            "in-sh-reset"
+          ]
         },
         {
-          "type": "industry-ship",
-          "id": "in-screen-ship",
+          "id": "in-screen-mining-pane",
           "of": "in-screen",
-          "label": "Ship",
+          "type": "industry-part",
+          "label": "Mining pane",
+          "section": "mid",
+          "path": [
+            2,
+            0
+          ],
+          "design": [
+            132,
+            46
+          ],
           "at": [
-            3,
+            7,
+            0
+          ],
+          "span": [
+            5,
+            3
+          ],
+          "use": [
+            "op-mining"
+          ]
+        },
+        {
+          "id": "in-screen-salvage-pane",
+          "of": "in-screen",
+          "type": "industry-part",
+          "label": "Salvage pane",
+          "section": "mid",
+          "path": [
+            2,
+            1
+          ],
+          "design": [
+            132,
+            46
+          ],
+          "at": [
+            12,
+            0
+          ],
+          "span": [
+            5,
+            3
+          ],
+          "use": [
+            "op-salvage"
+          ]
+        },
+        {
+          "id": "in-screen-shield-count",
+          "of": "in-screen",
+          "type": "industry-part",
+          "label": "Shield count",
+          "section": "mid",
+          "path": [
+            3
+          ],
+          "design": [
+            39,
+            64
+          ],
+          "at": [
+            6,
+            0
+          ],
+          "span": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "in-screen-hull-count",
+          "of": "in-screen",
+          "type": "industry-part",
+          "label": "Hull count",
+          "section": "mid",
+          "path": [
+            4
+          ],
+          "design": [
+            39,
+            64
+          ],
+          "at": [
+            17,
+            0
+          ],
+          "span": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "in-screen-speed-bar",
+          "of": "in-screen",
+          "type": "industry-part",
+          "label": "Speed bar",
+          "section": "mid",
+          "path": [
+            6,
+            0
+          ],
+          "design": [
+            215,
+            31
+          ],
+          "at": [
+            6,
+            33
+          ],
+          "span": [
+            4,
+            3
+          ]
+        },
+        {
+          "id": "in-screen-height-bar",
+          "of": "in-screen",
+          "type": "industry-part",
+          "label": "Height bar",
+          "section": "mid",
+          "path": [
+            6,
+            1
+          ],
+          "design": [
+            215,
+            31
+          ],
+          "at": [
+            10,
+            33
+          ],
+          "span": [
+            4,
+            3
+          ]
+        },
+        {
+          "id": "in-screen-hydrogen-bar",
+          "of": "in-screen",
+          "type": "industry-part",
+          "label": "Hydrogen bar",
+          "section": "mid",
+          "path": [
+            6,
+            2
+          ],
+          "design": [
+            215,
+            31
+          ],
+          "at": [
+            14,
+            33
+          ],
+          "span": [
+            4,
+            3
+          ]
+        },
+        {
+          "id": "in-screen-mining-laser",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "mining"
+          ],
+          "type": "industry-part",
+          "label": "Mining laser",
+          "section": "right",
+          "path": [
+            0,
+            0
+          ],
+          "design": [
+            270,
+            132
+          ],
+          "at": [
+            18,
             0
           ],
           "span": [
             6,
-            8
+            7
+          ],
+          "use": [
+            "mn-fire"
           ]
         },
         {
-          "type": "industry-right",
-          "id": "in-screen-right",
+          "id": "in-screen-fracturing",
           "of": "in-screen",
-          "label": "Modules and right head",
-          "at": [
-            9,
+          "when": [
+            "industry-pane",
+            "mining"
+          ],
+          "type": "industry-part",
+          "label": "Fracturing",
+          "section": "right",
+          "path": [
+            0,
+            1,
             0
+          ],
+          "design": [
+            128,
+            74
+          ],
+          "at": [
+            18,
+            7
           ],
           "span": [
             3,
+            5
+          ]
+        },
+        {
+          "id": "in-screen-extracting",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "mining"
+          ],
+          "type": "industry-part",
+          "label": "Extracting",
+          "section": "right",
+          "path": [
+            0,
+            1,
+            1
+          ],
+          "design": [
+            128,
+            74
+          ],
+          "at": [
+            21,
+            7
+          ],
+          "span": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "in-screen-modules-heading",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "mining"
+          ],
+          "type": "industry-part",
+          "label": "Modules heading",
+          "section": "right",
+          "path": [
+            0,
+            2
+          ],
+          "design": [
+            270,
+            18
+          ],
+          "at": [
+            18,
+            12
+          ],
+          "span": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "in-screen-module-1",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "mining"
+          ],
+          "type": "industry-part",
+          "label": "Module 1",
+          "section": "right",
+          "path": [
+            0,
+            3,
+            0
+          ],
+          "design": [
+            85,
+            104
+          ],
+          "at": [
+            18,
+            13
+          ],
+          "span": [
+            2,
+            6
+          ],
+          "use": [
+            "mn-module-1"
+          ]
+        },
+        {
+          "id": "in-screen-module-2",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "mining"
+          ],
+          "type": "industry-part",
+          "label": "Module 2",
+          "section": "right",
+          "path": [
+            0,
+            3,
+            1
+          ],
+          "design": [
+            85,
+            104
+          ],
+          "at": [
+            20,
+            13
+          ],
+          "span": [
+            2,
+            6
+          ],
+          "use": [
+            "mn-module-2"
+          ]
+        },
+        {
+          "id": "in-screen-module-3",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "mining"
+          ],
+          "type": "industry-part",
+          "label": "Module 3",
+          "section": "right",
+          "path": [
+            0,
+            3,
+            2
+          ],
+          "design": [
+            85,
+            104
+          ],
+          "at": [
+            22,
+            13
+          ],
+          "span": [
+            2,
+            6
+          ],
+          "use": [
+            "mn-module-3"
+          ]
+        },
+        {
+          "id": "in-screen-search-heading",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "mining"
+          ],
+          "type": "industry-part",
+          "label": "Search heading",
+          "section": "right",
+          "path": [
+            0,
+            4
+          ],
+          "design": [
+            270,
+            18
+          ],
+          "at": [
+            18,
+            19
+          ],
+          "span": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "in-screen-scanning",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "mining"
+          ],
+          "type": "industry-part",
+          "label": "Scanning",
+          "section": "right",
+          "path": [
+            0,
+            5,
+            0
+          ],
+          "design": [
+            131,
+            64
+          ],
+          "at": [
+            18,
+            20
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "op-scan"
+          ]
+        },
+        {
+          "id": "in-screen-send-ping",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "mining"
+          ],
+          "type": "industry-part",
+          "label": "Send ping",
+          "section": "right",
+          "path": [
+            0,
+            5,
+            1
+          ],
+          "design": [
+            131,
+            64
+          ],
+          "at": [
+            21,
+            20
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "md-ping"
+          ]
+        },
+        {
+          "id": "in-screen-jettison-cargo",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "mining"
+          ],
+          "type": "industry-part",
+          "label": "Jettison cargo",
+          "section": "right",
+          "path": [
+            0,
+            7
+          ],
+          "design": [
+            270,
+            64
+          ],
+          "at": [
+            18,
+            32
+          ],
+          "span": [
+            6,
+            4
+          ],
+          "use": [
+            "mn-jettison"
+          ]
+        },
+        {
+          "id": "in-screen-left-head-heading",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Left head heading",
+          "section": "left",
+          "path": [
+            1,
+            0
+          ],
+          "design": [
+            326,
+            18
+          ],
+          "at": [
+            0,
+            0
+          ],
+          "span": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "in-screen-left-head-fire",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Left head fire",
+          "section": "left",
+          "path": [
+            1,
+            1
+          ],
+          "design": [
+            326,
+            118
+          ],
+          "at": [
+            0,
+            1
+          ],
+          "span": [
+            6,
+            7
+          ],
+          "use": [
+            "sv-fire-left"
+          ]
+        },
+        {
+          "id": "in-screen-left-head-pad",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "fit": true,
+          "type": "industry-part",
+          "label": "Left head pad",
+          "section": "left",
+          "path": [
+            1,
+            2
+          ],
+          "design": [
+            176,
+            176
+          ],
+          "at": [
+            1,
             8
+          ],
+          "span": [
+            4,
+            8
+          ],
+          "use": [
+            "in-aim-left-up",
+            "in-aim-left-left",
+            "in-aim-left-right",
+            "in-aim-left-down"
+          ]
+        },
+        {
+          "id": "in-screen-left-modifier",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Left modifier",
+          "section": "left",
+          "path": [
+            1,
+            3
+          ],
+          "design": [
+            326,
+            64
+          ],
+          "at": [
+            0,
+            18
+          ],
+          "span": [
+            6,
+            4
+          ],
+          "use": [
+            "sv-mod-left"
+          ]
+        },
+        {
+          "id": "in-screen-structure-heading",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Structure heading",
+          "section": "left",
+          "path": [
+            1,
+            5
+          ],
+          "design": [
+            326,
+            18
+          ],
+          "at": [
+            0,
+            31
+          ],
+          "span": [
+            6,
+            2
+          ]
+        },
+        {
+          "id": "in-screen-break-up",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Break up",
+          "section": "left",
+          "path": [
+            1,
+            6,
+            0
+          ],
+          "design": [
+            159,
+            64
+          ],
+          "at": [
+            0,
+            33
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "in-fracture"
+          ]
+        },
+        {
+          "id": "in-screen-disintegrate",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Disintegrate",
+          "section": "left",
+          "path": [
+            1,
+            6,
+            1
+          ],
+          "design": [
+            159,
+            64
+          ],
+          "at": [
+            3,
+            33
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "in-disintegrate"
+          ]
+        },
+        {
+          "id": "in-screen-beam-spacing",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Beam spacing",
+          "section": "mid",
+          "path": [
+            5,
+            0
+          ],
+          "design": [
+            292,
+            52
+          ],
+          "at": [
+            6,
+            26
+          ],
+          "span": [
+            12,
+            3
+          ],
+          "use": [
+            "sv-spacing-down",
+            "sv-spacing-up"
+          ]
+        },
+        {
+          "id": "in-screen-focus-left-head",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Focus left head",
+          "section": "mid",
+          "path": [
+            5,
+            1,
+            0
+          ],
+          "design": [
+            56,
+            44
+          ],
+          "at": [
+            6,
+            29
+          ],
+          "span": [
+            4,
+            4
+          ],
+          "use": [
+            "sv-focus-left"
+          ]
+        },
+        {
+          "id": "in-screen-focus-all-heads",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Focus all heads",
+          "section": "mid",
+          "path": [
+            5,
+            1,
+            1
+          ],
+          "design": [
+            61,
+            44
+          ],
+          "at": [
+            10,
+            29
+          ],
+          "span": [
+            4,
+            4
+          ],
+          "use": [
+            "sv-focus-all"
+          ]
+        },
+        {
+          "id": "in-screen-focus-right-head",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Focus right head",
+          "section": "mid",
+          "path": [
+            5,
+            1,
+            2
+          ],
+          "design": [
+            64,
+            44
+          ],
+          "at": [
+            14,
+            29
+          ],
+          "span": [
+            4,
+            4
+          ],
+          "use": [
+            "sv-focus-right"
+          ]
+        },
+        {
+          "id": "in-screen-salvage-contract",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Salvage contract",
+          "section": "mid",
+          "path": [
+            7
+          ],
+          "design": [
+            430,
+            86
+          ],
+          "at": [
+            8,
+            3
+          ],
+          "span": [
+            8,
+            7
+          ]
+        },
+        {
+          "id": "in-screen-right-head-heading",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Right head heading",
+          "section": "right",
+          "path": [
+            1,
+            0
+          ],
+          "design": [
+            270,
+            18
+          ],
+          "at": [
+            18,
+            0
+          ],
+          "span": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "in-screen-right-head-fire",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Right head fire",
+          "section": "right",
+          "path": [
+            1,
+            1
+          ],
+          "design": [
+            270,
+            118
+          ],
+          "at": [
+            18,
+            1
+          ],
+          "span": [
+            6,
+            7
+          ],
+          "use": [
+            "sv-fire-right"
+          ]
+        },
+        {
+          "id": "in-screen-right-head-pad",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "fit": true,
+          "type": "industry-part",
+          "label": "Right head pad",
+          "section": "right",
+          "path": [
+            1,
+            2
+          ],
+          "design": [
+            176,
+            176
+          ],
+          "at": [
+            19,
+            8
+          ],
+          "span": [
+            4,
+            8
+          ],
+          "use": [
+            "in-aim-right-up",
+            "in-aim-right-left",
+            "in-aim-right-right",
+            "in-aim-right-down"
+          ]
+        },
+        {
+          "id": "in-screen-right-modifier",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Right modifier",
+          "section": "right",
+          "path": [
+            1,
+            3
+          ],
+          "design": [
+            270,
+            64
+          ],
+          "at": [
+            18,
+            18
+          ],
+          "span": [
+            6,
+            4
+          ],
+          "use": [
+            "sv-mod-right"
+          ]
+        },
+        {
+          "id": "in-screen-beam-heading",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Beam heading",
+          "section": "right",
+          "path": [
+            1,
+            5
+          ],
+          "design": [
+            270,
+            18
+          ],
+          "at": [
+            18,
+            31
+          ],
+          "span": [
+            6,
+            2
+          ]
+        },
+        {
+          "id": "in-screen-beam-direction",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Beam direction",
+          "section": "right",
+          "path": [
+            1,
+            6,
+            0
+          ],
+          "design": [
+            131,
+            64
+          ],
+          "at": [
+            18,
+            33
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "in-axis"
+          ]
+        },
+        {
+          "id": "in-screen-gimbal",
+          "of": "in-screen",
+          "when": [
+            "industry-pane",
+            "salvage"
+          ],
+          "type": "industry-part",
+          "label": "Gimbal",
+          "section": "right",
+          "path": [
+            1,
+            6,
+            1
+          ],
+          "design": [
+            131,
+            64
+          ],
+          "at": [
+            21,
+            33
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "in-gimbal"
           ]
         }
       ]
@@ -2085,20 +4673,424 @@
     "onfoot": {
       "title": "On foot screen",
       "tab": "On foot",
-      "cols": 12,
+      "cols": 24,
       "wide": true,
+      "fine": true,
       "elements": [
         {
-          "type": "onfoot-weapons",
-          "id": "ft-screen",
-          "label": "Weapons",
+          "id": "ft-screen-weapons-heading",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Weapons heading",
+          "section": "left",
+          "path": [
+            0
+          ],
+          "design": [
+            326,
+            18
+          ],
           "at": [
             0,
             0
           ],
           "span": [
-            3,
+            6,
+            1
+          ]
+        },
+        {
+          "id": "ft-screen-primary-weapon",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Primary weapon",
+          "section": "left",
+          "path": [
+            1,
+            0
+          ],
+          "design": [
+            103,
+            104
+          ],
+          "at": [
+            0,
+            1
+          ],
+          "span": [
+            2,
+            6
+          ],
+          "use": [
+            "ft-primary"
+          ]
+        },
+        {
+          "id": "ft-screen-secondary-weapon",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Secondary weapon",
+          "section": "left",
+          "path": [
+            1,
+            1
+          ],
+          "design": [
+            103,
+            104
+          ],
+          "at": [
+            2,
+            1
+          ],
+          "span": [
+            2,
+            6
+          ],
+          "use": [
+            "ft-secondary"
+          ]
+        },
+        {
+          "id": "ft-screen-sidearm",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Sidearm",
+          "section": "left",
+          "path": [
+            1,
+            2
+          ],
+          "design": [
+            103,
+            104
+          ],
+          "at": [
+            4,
+            1
+          ],
+          "span": [
+            2,
+            6
+          ],
+          "use": [
+            "ft-sidearm"
+          ]
+        },
+        {
+          "id": "ft-screen-melee",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Melee",
+          "section": "left",
+          "path": [
+            2,
+            0
+          ],
+          "design": [
+            103,
+            54
+          ],
+          "at": [
+            0,
+            7
+          ],
+          "span": [
+            2,
+            3
+          ],
+          "use": [
+            "ft-melee"
+          ]
+        },
+        {
+          "id": "ft-screen-gadget",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Gadget",
+          "section": "left",
+          "path": [
+            2,
+            1
+          ],
+          "design": [
+            103,
+            54
+          ],
+          "at": [
+            2,
+            7
+          ],
+          "span": [
+            2,
+            3
+          ],
+          "use": [
+            "ft-gadget"
+          ]
+        },
+        {
+          "id": "ft-screen-fists",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Fists",
+          "section": "left",
+          "path": [
+            2,
+            2
+          ],
+          "design": [
+            103,
+            54
+          ],
+          "at": [
+            4,
+            7
+          ],
+          "span": [
+            2,
+            3
+          ],
+          "use": [
+            "ft-fists"
+          ]
+        },
+        {
+          "id": "ft-screen-reload",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Reload",
+          "section": "left",
+          "path": [
+            3
+          ],
+          "design": [
+            326,
+            92
+          ],
+          "at": [
+            0,
+            10
+          ],
+          "span": [
+            6,
             5
+          ],
+          "use": [
+            "ft-reload"
+          ]
+        },
+        {
+          "id": "ft-screen-fire-mode",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Fire mode",
+          "section": "left",
+          "path": [
+            4,
+            0
+          ],
+          "design": [
+            159,
+            58
+          ],
+          "at": [
+            0,
+            15
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "ft-firemode"
+          ]
+        },
+        {
+          "id": "ft-screen-holster",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Holster",
+          "section": "left",
+          "path": [
+            4,
+            1
+          ],
+          "design": [
+            159,
+            58
+          ],
+          "at": [
+            3,
+            15
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "ft-holster"
+          ]
+        },
+        {
+          "id": "ft-screen-lower-weapon",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Lower weapon",
+          "section": "left",
+          "path": [
+            4,
+            2
+          ],
+          "design": [
+            159,
+            58
+          ],
+          "at": [
+            0,
+            19
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "ft-lower"
+          ]
+        },
+        {
+          "id": "ft-screen-repack-ammo",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Repack ammo",
+          "section": "left",
+          "path": [
+            4,
+            3
+          ],
+          "design": [
+            159,
+            58
+          ],
+          "at": [
+            3,
+            19
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "ft-repool"
+          ]
+        },
+        {
+          "id": "ft-screen-supplies-heading",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Supplies heading",
+          "section": "left",
+          "path": [
+            6
+          ],
+          "design": [
+            326,
+            18
+          ],
+          "at": [
+            0,
+            31
+          ],
+          "span": [
+            6,
+            2
+          ]
+        },
+        {
+          "id": "ft-screen-throwable",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Throwable",
+          "section": "left",
+          "path": [
+            7,
+            0
+          ],
+          "design": [
+            159,
+            58
+          ],
+          "at": [
+            0,
+            33
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "ft-grenade"
+          ]
+        },
+        {
+          "id": "ft-screen-consumable",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Consumable",
+          "section": "left",
+          "path": [
+            7,
+            1
+          ],
+          "design": [
+            159,
+            58
+          ],
+          "at": [
+            3,
+            33
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "ft-consumable"
+          ]
+        },
+        {
+          "id": "ft-screen-where-you-are",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Where you are",
+          "section": "mid",
+          "path": [
+            0
+          ],
+          "design": [
+            680,
+            47
+          ],
+          "at": [
+            6,
+            4
+          ],
+          "span": [
+            12,
+            3
+          ]
+        },
+        {
+          "type": "onfoot-part",
+          "id": "ft-screen",
+          "label": "Your body",
+          "at": [
+            8,
+            7
+          ],
+          "span": [
+            8,
+            27
           ],
           "guns": [
             {
@@ -2292,58 +5284,241 @@
             "keys": "m",
             "scAction": "downedRevivalRequest",
             "mode": "hold"
-          }
+          },
+          "section": "mid",
+          "path": [
+            1
+          ],
+          "design": [
+            500,
+            500
+          ],
+          "use": [
+            "ft-helmet"
+          ]
         },
         {
-          "type": "onfoot-supplies",
-          "id": "ft-screen-supplies",
+          "id": "ft-screen-health",
           "of": "ft-screen",
-          "label": "Supplies",
+          "type": "onfoot-part",
+          "label": "Health",
+          "section": "mid",
+          "path": [
+            2
+          ],
+          "design": [
+            39,
+            64
+          ],
           "at": [
-            0,
-            5
+            6,
+            0
           ],
           "span": [
-            3,
+            1,
+            4
+          ]
+        },
+        {
+          "id": "ft-screen-oxygen",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Oxygen",
+          "section": "mid",
+          "path": [
+            3
+          ],
+          "design": [
+            39,
+            64
+          ],
+          "at": [
+            17,
+            0
+          ],
+          "span": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "ft-screen-heartbeat",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Heartbeat",
+          "section": "mid",
+          "path": [
+            4
+          ],
+          "design": [
+            107,
+            52
+          ],
+          "at": [
+            6,
+            30
+          ],
+          "span": [
+            2,
             3
           ]
         },
         {
-          "type": "onfoot-figure",
-          "id": "ft-screen-figure",
+          "id": "ft-screen-outside-air",
           "of": "ft-screen",
-          "label": "You",
+          "type": "onfoot-part",
+          "label": "Outside air",
+          "section": "mid",
+          "path": [
+            5
+          ],
+          "design": [
+            39,
+            52
+          ],
           "at": [
-            3,
+            17,
+            30
+          ],
+          "span": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "ft-screen-food",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Food—",
+          "section": "mid",
+          "path": [
+            8,
+            0
+          ],
+          "design": [
+            215,
+            31
+          ],
+          "at": [
+            6,
+            34
+          ],
+          "span": [
+            4,
+            2
+          ]
+        },
+        {
+          "id": "ft-screen-water",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Water—",
+          "section": "mid",
+          "path": [
+            8,
+            1
+          ],
+          "design": [
+            215,
+            31
+          ],
+          "at": [
+            10,
+            34
+          ],
+          "span": [
+            4,
+            2
+          ]
+        },
+        {
+          "id": "ft-screen-body-temperature",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Body temperature—",
+          "section": "mid",
+          "path": [
+            8,
+            2
+          ],
+          "design": [
+            215,
+            31
+          ],
+          "at": [
+            14,
+            34
+          ],
+          "span": [
+            4,
+            2
+          ]
+        },
+        {
+          "id": "ft-screen-helmet-and-light-heading",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Helmet and light heading",
+          "section": "right",
+          "path": [
+            0
+          ],
+          "design": [
+            270,
+            18
+          ],
+          "at": [
+            18,
             0
           ],
           "span": [
             6,
-            8
+            1
           ]
         },
         {
-          "type": "onfoot-helmet",
-          "id": "ft-screen-helmet",
+          "id": "ft-screen-flashlight",
           "of": "ft-screen",
-          "label": "Helmet and light",
-          "at": [
-            9,
+          "type": "onfoot-part",
+          "label": "Flashlight",
+          "section": "right",
+          "path": [
+            1,
             0
+          ],
+          "design": [
+            131,
+            58
+          ],
+          "at": [
+            18,
+            1
           ],
           "span": [
             3,
-            2
+            4
+          ],
+          "use": [
+            "ft-flashlight"
           ]
         },
         {
-          "type": "onfoot-items",
-          "id": "ft-screen-items",
+          "id": "ft-screen-helmet-on-or-off",
           "of": "ft-screen",
-          "label": "Items",
+          "type": "onfoot-part",
+          "label": "Helmet on or off",
+          "section": "right",
+          "path": [
+            1,
+            1
+          ],
+          "design": [
+            131,
+            58
+          ],
           "at": [
-            9,
-            2
+            21,
+            1
           ],
           "span": [
             3,
@@ -2351,17 +5526,231 @@
           ]
         },
         {
-          "type": "onfoot-rescue",
-          "id": "ft-screen-rescue",
+          "id": "ft-screen-wipe-visor",
           "of": "ft-screen",
-          "label": "Rescue",
+          "type": "onfoot-part",
+          "label": "Wipe Visor",
+          "section": "right",
+          "path": [
+            1,
+            2
+          ],
+          "design": [
+            131,
+            58
+          ],
           "at": [
-            9,
-            6
+            18,
+            5
           ],
           "span": [
             3,
+            4
+          ],
+          "use": [
+            "cm-visor"
+          ]
+        },
+        {
+          "id": "ft-screen-3rd-person",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "3rd Person",
+          "section": "right",
+          "path": [
+            1,
+            3
+          ],
+          "design": [
+            131,
+            58
+          ],
+          "at": [
+            21,
+            5
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "ft-camera"
+          ]
+        },
+        {
+          "id": "ft-screen-items-heading",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Items heading",
+          "section": "right",
+          "path": [
             2
+          ],
+          "design": [
+            270,
+            18
+          ],
+          "at": [
+            18,
+            9
+          ],
+          "span": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "ft-screen-inventory",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Inventory",
+          "section": "right",
+          "path": [
+            3
+          ],
+          "design": [
+            270,
+            92
+          ],
+          "at": [
+            18,
+            10
+          ],
+          "span": [
+            6,
+            5
+          ],
+          "use": [
+            "ft-inventory"
+          ]
+        },
+        {
+          "id": "ft-screen-loot",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Loot",
+          "section": "right",
+          "path": [
+            4,
+            0
+          ],
+          "design": [
+            131,
+            58
+          ],
+          "at": [
+            18,
+            15
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "ft-loot"
+          ]
+        },
+        {
+          "id": "ft-screen-inspect",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Inspect",
+          "section": "right",
+          "path": [
+            4,
+            1
+          ],
+          "design": [
+            131,
+            58
+          ],
+          "at": [
+            21,
+            15
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "ft-inspect"
+          ]
+        },
+        {
+          "id": "ft-screen-drop",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Drop",
+          "section": "right",
+          "path": [
+            4,
+            2
+          ],
+          "design": [
+            131,
+            58
+          ],
+          "at": [
+            18,
+            19
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "ft-drop"
+          ]
+        },
+        {
+          "id": "ft-screen-walk-or-run",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Walk or run",
+          "section": "right",
+          "path": [
+            4,
+            3
+          ],
+          "design": [
+            131,
+            58
+          ],
+          "at": [
+            21,
+            19
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "ft-walk"
+          ]
+        },
+        {
+          "id": "ft-screen-call-for-rescue",
+          "of": "ft-screen",
+          "type": "onfoot-part",
+          "label": "Call for rescue",
+          "section": "right",
+          "path": [
+            6
+          ],
+          "design": [
+            270,
+            64
+          ],
+          "at": [
+            18,
+            32
+          ],
+          "span": [
+            6,
+            4
+          ],
+          "use": [
+            "ft-rescue"
           ]
         }
       ]
@@ -2369,20 +5758,346 @@
     "talk": {
       "title": "Talk screen",
       "tab": "Talk",
-      "cols": 12,
+      "cols": 24,
       "wide": true,
+      "fine": true,
       "elements": [
         {
-          "type": "talk-voice",
-          "id": "tk-screen",
-          "label": "Voice",
+          "id": "tk-screen-voice-heading",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Voice heading",
+          "section": "left",
+          "path": [
+            0
+          ],
+          "design": [
+            326,
+            18
+          ],
           "at": [
             0,
             0
           ],
           "span": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "tk-screen-push-to-talk",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Push to talk",
+          "section": "left",
+          "path": [
+            1
+          ],
+          "design": [
+            326,
+            214
+          ],
+          "at": [
+            0,
+            1
+          ],
+          "span": [
+            6,
+            11
+          ],
+          "use": [
+            "cm-ptt"
+          ]
+        },
+        {
+          "id": "tk-screen-talk-nearby",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Talk nearby",
+          "section": "left",
+          "path": [
+            2,
+            0
+          ],
+          "design": [
+            159,
+            76
+          ],
+          "at": [
+            0,
+            12
+          ],
+          "span": [
             3,
-            4
+            5
+          ],
+          "use": [
+            "cm-ptt-prox"
+          ]
+        },
+        {
+          "id": "tk-screen-voice-channel",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Voice Channel",
+          "section": "left",
+          "path": [
+            2,
+            1
+          ],
+          "design": [
+            159,
+            76
+          ],
+          "at": [
+            3,
+            12
+          ],
+          "span": [
+            3,
+            5
+          ],
+          "use": [
+            "cm-channel"
+          ]
+        },
+        {
+          "id": "tk-screen-own-camera",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Own camera",
+          "section": "left",
+          "path": [
+            3,
+            0
+          ],
+          "design": [
+            159,
+            58
+          ],
+          "at": [
+            0,
+            17
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "tk-selfie"
+          ]
+        },
+        {
+          "id": "tk-screen-face-tracking",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Face tracking",
+          "section": "left",
+          "path": [
+            3,
+            1
+          ],
+          "design": [
+            159,
+            58
+          ],
+          "at": [
+            3,
+            17
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "tk-recalibrate"
+          ]
+        },
+        {
+          "id": "tk-screen-invites-heading",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Invites heading",
+          "section": "left",
+          "path": [
+            5
+          ],
+          "design": [
+            326,
+            18
+          ],
+          "at": [
+            0,
+            26
+          ],
+          "span": [
+            6,
+            2
+          ]
+        },
+        {
+          "id": "tk-screen-accept",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Accept",
+          "section": "left",
+          "path": [
+            6,
+            0
+          ],
+          "design": [
+            159,
+            76
+          ],
+          "at": [
+            0,
+            28
+          ],
+          "span": [
+            3,
+            5
+          ],
+          "use": [
+            "cm-accept"
+          ]
+        },
+        {
+          "id": "tk-screen-decline",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Decline",
+          "section": "left",
+          "path": [
+            6,
+            1
+          ],
+          "design": [
+            159,
+            76
+          ],
+          "at": [
+            3,
+            28
+          ],
+          "span": [
+            3,
+            5
+          ],
+          "use": [
+            "cm-decline"
+          ]
+        },
+        {
+          "id": "tk-screen-calls-heading",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Calls heading",
+          "section": "left",
+          "path": [
+            7
+          ],
+          "design": [
+            326,
+            18
+          ],
+          "at": [
+            0,
+            33
+          ],
+          "span": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "tk-screen-hail",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Hail",
+          "section": "left",
+          "path": [
+            8,
+            0
+          ],
+          "design": [
+            103,
+            54
+          ],
+          "at": [
+            0,
+            34
+          ],
+          "span": [
+            2,
+            3
+          ],
+          "use": [
+            "tk-cm-hail"
+          ]
+        },
+        {
+          "id": "tk-screen-chat",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Chat",
+          "section": "left",
+          "path": [
+            8,
+            1
+          ],
+          "design": [
+            103,
+            54
+          ],
+          "at": [
+            2,
+            34
+          ],
+          "span": [
+            2,
+            3
+          ],
+          "use": [
+            "cm-chat"
+          ]
+        },
+        {
+          "id": "tk-screen-contacts",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Contacts",
+          "section": "left",
+          "path": [
+            8,
+            2
+          ],
+          "design": [
+            103,
+            54
+          ],
+          "at": [
+            4,
+            34
+          ],
+          "span": [
+            2,
+            3
+          ],
+          "use": [
+            "cm-contacts"
+          ]
+        },
+        {
+          "type": "talk-part",
+          "id": "tk-screen",
+          "label": "Emote board",
+          "at": [
+            6,
+            0
+          ],
+          "span": [
+            12,
+            36
           ],
           "ptt": {
             "id": "cm-ptt",
@@ -2757,90 +6472,190 @@
               "mode": "tap",
               "color": "red"
             }
-          ]
-        },
-        {
-          "type": "talk-invites",
-          "id": "tk-screen-invites",
-          "of": "tk-screen",
-          "label": "Invites",
-          "at": [
-            0,
-            4
           ],
-          "span": [
-            3,
-            2
-          ]
-        },
-        {
-          "type": "talk-calls",
-          "id": "tk-screen-calls",
-          "of": "tk-screen",
-          "label": "Calls",
-          "at": [
-            0,
-            6
+          "section": "mid",
+          "path": [
+            0
           ],
-          "span": [
-            3,
-            2
+          "design": [
+            680,
+            706
+          ],
+          "use": [
+            "em-agree",
+            "em-angry",
+            "em-atease",
+            "em-attention",
+            "em-blah",
+            "em-bored",
+            "em-bow",
+            "em-burp",
+            "em-cheer",
+            "em-chicken",
+            "em-clap",
+            "em-come",
+            "em-cry",
+            "em-dance",
+            "em-disagree",
+            "em-failure",
+            "em-flex",
+            "em-flirt",
+            "em-gasp",
+            "em-gloat",
+            "em-greet",
+            "em-laugh",
+            "em-launch",
+            "em-point",
+            "em-rude",
+            "em-salute",
+            "em-sit",
+            "em-sleep",
+            "em-smell",
+            "em-taunt",
+            "em-threaten",
+            "em-wait",
+            "em-wave",
+            "em-whistle"
           ]
         },
         {
-          "type": "talk-emotes",
-          "id": "tk-screen-emotes",
+          "id": "tk-screen-tracked-contract-heading",
           "of": "tk-screen",
-          "label": "Emotes",
+          "type": "talk-part",
+          "label": "Tracked contract heading",
+          "section": "right",
+          "path": [
+            0
+          ],
+          "design": [
+            270,
+            18
+          ],
           "at": [
-            3,
+            18,
             0
           ],
           "span": [
             6,
-            8
+            1
           ]
         },
         {
-          "type": "talk-contract",
-          "id": "tk-screen-contract",
+          "id": "tk-screen-tracked-contract",
           "of": "tk-screen",
+          "type": "talk-part",
           "label": "Tracked contract",
+          "section": "right",
+          "path": [
+            1
+          ],
+          "design": [
+            270,
+            50
+          ],
           "at": [
-            9,
-            0
+            18,
+            1
           ],
           "span": [
-            3,
+            6,
             3
           ]
         },
         {
-          "type": "talk-place",
-          "id": "tk-screen-place",
+          "id": "tk-screen-where-you-are-heading",
           "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Where you are heading",
+          "section": "right",
+          "path": [
+            2
+          ],
+          "design": [
+            270,
+            18
+          ],
+          "at": [
+            18,
+            4
+          ],
+          "span": [
+            6,
+            2
+          ]
+        },
+        {
+          "id": "tk-screen-where-you-are",
+          "of": "tk-screen",
+          "type": "talk-part",
           "label": "Where you are",
-          "at": [
-            9,
+          "section": "right",
+          "path": [
             3
           ],
-          "span": [
-            3,
-            3
-          ]
-        },
-        {
-          "type": "talk-more",
-          "id": "tk-screen-more",
-          "of": "tk-screen",
-          "label": "More",
+          "design": [
+            270,
+            50
+          ],
           "at": [
-            9,
+            18,
             6
           ],
           "span": [
+            6,
+            3
+          ]
+        },
+        {
+          "id": "tk-screen-inner-thought",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Inner Thought",
+          "section": "right",
+          "path": [
+            5,
+            0
+          ],
+          "design": [
+            131,
+            58
+          ],
+          "at": [
+            18,
+            33
+          ],
+          "span": [
             3,
-            2
+            3
+          ],
+          "use": [
+            "cm-pit"
+          ]
+        },
+        {
+          "id": "tk-screen-leave",
+          "of": "tk-screen",
+          "type": "talk-part",
+          "label": "Leave",
+          "section": "right",
+          "path": [
+            5,
+            1
+          ],
+          "design": [
+            131,
+            58
+          ],
+          "at": [
+            21,
+            33
+          ],
+          "span": [
+            3,
+            3
+          ],
+          "use": [
+            "ft-escape"
           ]
         }
       ]
@@ -2848,20 +6663,638 @@
     "systems": {
       "title": "Systems screen",
       "tab": "Systems",
-      "cols": 12,
+      "cols": 24,
       "wide": true,
+      "fine": true,
       "elements": [
         {
-          "type": "systems-warning",
-          "id": "sy-screen",
-          "label": "Warning panel",
+          "id": "sy-screen-warning-panel-heading",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Warning panel heading",
+          "section": "left",
+          "path": [
+            0
+          ],
+          "design": [
+            326,
+            18
+          ],
           "at": [
             0,
             0
           ],
           "span": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "sy-screen-pwr",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "PWR",
+          "section": "left",
+          "path": [
+            1,
+            0
+          ],
+          "design": [
+            60,
+            44
+          ],
+          "at": [
+            0,
+            1
+          ],
+          "span": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-wpn",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "WPN",
+          "section": "left",
+          "path": [
+            1,
+            1
+          ],
+          "design": [
+            60,
+            44
+          ],
+          "at": [
+            1,
+            1
+          ],
+          "span": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-thr",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "THR",
+          "section": "left",
+          "path": [
+            1,
+            2
+          ],
+          "design": [
+            60,
+            44
+          ],
+          "at": [
+            2,
+            1
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-shld",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "SHLD",
+          "section": "left",
+          "path": [
+            1,
+            3
+          ],
+          "design": [
+            60,
+            44
+          ],
+          "at": [
+            4,
+            1
+          ],
+          "span": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-cool",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "COOL",
+          "section": "left",
+          "path": [
+            1,
+            4
+          ],
+          "design": [
+            60,
+            44
+          ],
+          "at": [
+            5,
+            1
+          ],
+          "span": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-qdrv",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "QDRV",
+          "section": "left",
+          "path": [
+            1,
+            5
+          ],
+          "design": [
+            60,
+            44
+          ],
+          "at": [
+            0,
+            4
+          ],
+          "span": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-radr",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "RADR",
+          "section": "left",
+          "path": [
+            1,
+            6
+          ],
+          "design": [
+            60,
+            44
+          ],
+          "at": [
+            1,
+            4
+          ],
+          "span": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-prox",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "PROX",
+          "section": "left",
+          "path": [
+            1,
+            7
+          ],
+          "design": [
+            60,
+            44
+          ],
+          "at": [
+            2,
+            4
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-hit",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "HIT",
+          "section": "left",
+          "path": [
+            1,
+            8
+          ],
+          "design": [
+            60,
+            44
+          ],
+          "at": [
+            4,
+            4
+          ],
+          "span": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-misl",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "MISL",
+          "section": "left",
+          "path": [
+            1,
+            9
+          ],
+          "design": [
+            60,
+            44
+          ],
+          "at": [
+            5,
+            4
+          ],
+          "span": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-has-power-heading",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Has power heading",
+          "section": "left",
+          "path": [
+            2
+          ],
+          "design": [
+            326,
+            18
+          ],
+          "at": [
+            0,
+            7
+          ],
+          "span": [
+            6,
+            2
+          ]
+        },
+        {
+          "id": "sy-screen-reactor",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Reactor",
+          "section": "left",
+          "path": [
+            3,
+            0
+          ],
+          "design": [
+            105,
+            38
+          ],
+          "at": [
+            0,
+            9
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-engines",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Engines",
+          "section": "left",
+          "path": [
+            3,
+            1
+          ],
+          "design": [
+            105,
+            38
+          ],
+          "at": [
+            2,
+            9
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-guns",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Guns",
+          "section": "left",
+          "path": [
+            3,
+            2
+          ],
+          "design": [
+            105,
+            38
+          ],
+          "at": [
+            4,
+            9
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-coolers",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Coolers",
+          "section": "left",
+          "path": [
             3,
             3
+          ],
+          "design": [
+            105,
+            38
+          ],
+          "at": [
+            0,
+            12
+          ],
+          "span": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "sy-screen-life-support",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Life support",
+          "section": "left",
+          "path": [
+            3,
+            4
+          ],
+          "design": [
+            105,
+            38
+          ],
+          "at": [
+            2,
+            12
+          ],
+          "span": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "sy-screen-gravity",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Gravity",
+          "section": "left",
+          "path": [
+            3,
+            5
+          ],
+          "design": [
+            105,
+            38
+          ],
+          "at": [
+            4,
+            12
+          ],
+          "span": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "sy-screen-sensors",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Sensors",
+          "section": "left",
+          "path": [
+            3,
+            6
+          ],
+          "design": [
+            105,
+            38
+          ],
+          "at": [
+            0,
+            14
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-shields",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Shields",
+          "section": "left",
+          "path": [
+            3,
+            7
+          ],
+          "design": [
+            105,
+            38
+          ],
+          "at": [
+            2,
+            14
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-shield-emitters",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Shield emitters",
+          "section": "left",
+          "path": [
+            3,
+            8
+          ],
+          "design": [
+            105,
+            38
+          ],
+          "at": [
+            4,
+            14
+          ],
+          "span": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "sy-screen-boost-bar",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Boost bar",
+          "section": "left",
+          "path": [
+            4,
+            0
+          ],
+          "design": [
+            155,
+            31
+          ],
+          "at": [
+            0,
+            17
+          ],
+          "span": [
+            3,
+            2
+          ]
+        },
+        {
+          "id": "sy-screen-quantum-spool-bar",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Quantum spool bar",
+          "section": "left",
+          "path": [
+            4,
+            1
+          ],
+          "design": [
+            155,
+            31
+          ],
+          "at": [
+            3,
+            17
+          ],
+          "span": [
+            3,
+            2
+          ]
+        },
+        {
+          "id": "sy-screen-quantum-aim-bar",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Quantum aim bar",
+          "section": "left",
+          "path": [
+            4,
+            2
+          ],
+          "design": [
+            155,
+            31
+          ],
+          "at": [
+            0,
+            19
+          ],
+          "span": [
+            3,
+            2
+          ]
+        },
+        {
+          "id": "sy-screen-stall-warning-bar",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Stall warning bar",
+          "section": "left",
+          "path": [
+            4,
+            3
+          ],
+          "design": [
+            155,
+            31
+          ],
+          "at": [
+            3,
+            19
+          ],
+          "span": [
+            3,
+            2
+          ]
+        },
+        {
+          "id": "sy-screen-moving-parts-heading",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Moving parts heading",
+          "section": "left",
+          "path": [
+            5
+          ],
+          "design": [
+            326,
+            18
+          ],
+          "at": [
+            0,
+            21
+          ],
+          "span": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "sy-screen-moving-parts-list",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Moving parts list",
+          "section": "left",
+          "path": [
+            6
+          ],
+          "design": [
+            326,
+            126
+          ],
+          "at": [
+            0,
+            22
+          ],
+          "span": [
+            6,
+            7
+          ]
+        },
+        {
+          "type": "systems-part",
+          "id": "sy-screen",
+          "label": "Flight computer heading",
+          "at": [
+            6,
+            0
+          ],
+          "span": [
+            12,
+            1
           ],
           "flight": [
             {
@@ -3103,58 +7536,731 @@
               "key": "convergence",
               "label": "Fixed convergence"
             }
+          ],
+          "section": "mid",
+          "path": [
+            0
+          ],
+          "design": [
+            680,
+            18
+          ],
+          "use": [
+            "sy-core"
           ]
         },
         {
-          "type": "systems-power",
-          "id": "sy-screen-power",
+          "id": "sy-screen-coupled",
           "of": "sy-screen",
-          "label": "Has power",
+          "type": "systems-part",
+          "label": "Coupled",
+          "section": "mid",
+          "path": [
+            1,
+            0
+          ],
+          "design": [
+            164,
+            70
+          ],
           "at": [
-            0,
-            3
+            6,
+            1
           ],
           "span": [
             3,
-            2
+            4
+          ],
+          "use": [
+            "sy-fa-decoupled"
           ]
         },
         {
-          "type": "systems-gauges",
-          "id": "sy-screen-gauges",
+          "id": "sy-screen-toggle-esp",
           "of": "sy-screen",
-          "label": "Gauges",
+          "type": "systems-part",
+          "label": "Toggle ESP",
+          "section": "mid",
+          "path": [
+            1,
+            1
+          ],
+          "design": [
+            164,
+            70
+          ],
           "at": [
-            0,
+            9,
+            1
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-fa-esp"
+          ]
+        },
+        {
+          "id": "sy-screen-g-safety",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "G-Safety",
+          "section": "mid",
+          "path": [
+            1,
+            2
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            12,
+            1
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-fa-gsafe"
+          ]
+        },
+        {
+          "id": "sy-screen-speed-limiter",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Speed Limiter",
+          "section": "mid",
+          "path": [
+            1,
+            3
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            15,
+            1
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-fa-limiter"
+          ]
+        },
+        {
+          "id": "sy-screen-cruise",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Cruise",
+          "section": "mid",
+          "path": [
+            1,
+            4
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            6,
             5
           ],
           "span": [
             3,
+            4
+          ],
+          "use": [
+            "fa-throttle"
+          ]
+        },
+        {
+          "id": "sy-screen-proximity-assist",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Proximity Assist",
+          "section": "mid",
+          "path": [
+            1,
+            5
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            9,
+            5
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-pt-prox"
+          ]
+        },
+        {
+          "id": "sy-screen-gravity-comp",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Gravity comp.",
+          "section": "mid",
+          "path": [
+            1,
+            6
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            12,
+            5
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-gravity"
+          ]
+        },
+        {
+          "id": "sy-screen-wind-comp",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Wind comp.",
+          "section": "mid",
+          "path": [
+            1,
+            7
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            15,
+            5
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-wind"
+          ]
+        },
+        {
+          "id": "sy-screen-stability",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Stability",
+          "section": "mid",
+          "path": [
+            1,
+            8
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            6,
+            9
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-stability"
+          ]
+        },
+        {
+          "id": "sy-screen-command",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Command",
+          "section": "mid",
+          "path": [
+            1,
+            9
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            9,
+            9
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-command"
+          ]
+        },
+        {
+          "id": "sy-screen-core",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Core",
+          "section": "mid",
+          "path": [
+            1,
+            10
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            12,
+            9
+          ],
+          "span": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "sy-screen-light-amp",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Light Amp",
+          "section": "mid",
+          "path": [
+            1,
+            11
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            15,
+            9
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-cr-light-amp"
+          ]
+        },
+        {
+          "id": "sy-screen-advanced-hud",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Advanced HUD",
+          "section": "mid",
+          "path": [
+            1,
+            12
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            6,
+            13
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-hud"
+          ]
+        },
+        {
+          "id": "sy-screen-proximity-landing",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Proximity, landing",
+          "section": "mid",
+          "path": [
+            1,
+            13
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            9,
+            13
+          ],
+          "span": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "sy-screen-course-line",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Course line",
+          "section": "mid",
+          "path": [
+            1,
+            14
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            12,
+            13
+          ],
+          "span": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "sy-screen-hud-labels",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "HUD labels",
+          "section": "mid",
+          "path": [
+            1,
+            15
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            15,
+            13
+          ],
+          "span": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "sy-screen-brake-boosts",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Brake boosts",
+          "section": "mid",
+          "path": [
+            1,
+            16
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            6,
+            17
+          ],
+          "span": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "sy-screen-boost-over-g-safe",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Boost over G-Safe",
+          "section": "mid",
+          "path": [
+            1,
+            17
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            9,
+            17
+          ],
+          "span": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "sy-screen-gunsight-heading",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Gunsight heading",
+          "section": "mid",
+          "path": [
+            2
+          ],
+          "design": [
+            680,
+            18
+          ],
+          "at": [
+            6,
+            21
+          ],
+          "span": [
+            12,
             1
           ]
         },
         {
-          "type": "systems-moving",
-          "id": "sy-screen-moving",
+          "id": "sy-screen-staggered-fire",
           "of": "sy-screen",
-          "label": "Moving parts",
+          "type": "systems-part",
+          "label": "Staggered fire",
+          "section": "mid",
+          "path": [
+            3,
+            0
+          ],
+          "design": [
+            164,
+            70
+          ],
           "at": [
-            0,
-            6
+            6,
+            22
           ],
           "span": [
             3,
-            2
+            4
+          ],
+          "use": [
+            "sy-fg-stagger"
           ]
         },
         {
-          "type": "systems-flight",
-          "id": "sy-screen-flight",
+          "id": "sy-screen-fixed-gimbals",
           "of": "sy-screen",
-          "label": "Flight computer",
-          "at": [
+          "type": "systems-part",
+          "label": "Fixed gimbals",
+          "section": "mid",
+          "path": [
             3,
+            1
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            9,
+            22
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-fg-gimbal"
+          ]
+        },
+        {
+          "id": "sy-screen-lag-pips",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Lag pips",
+          "section": "mid",
+          "path": [
+            3,
+            2
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            12,
+            22
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "cb-pips"
+          ]
+        },
+        {
+          "id": "sy-screen-one-pip",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "One pip",
+          "section": "mid",
+          "path": [
+            3,
+            3
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            15,
+            22
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-single"
+          ]
+        },
+        {
+          "id": "sy-screen-precision-lines",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Precision lines",
+          "section": "mid",
+          "path": [
+            3,
+            4
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            6,
+            26
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-lines"
+          ]
+        },
+        {
+          "id": "sy-screen-fading-pips",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Fading pips",
+          "section": "mid",
+          "path": [
+            3,
+            5
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            9,
+            26
+          ],
+          "span": [
+            3,
+            4
+          ],
+          "use": [
+            "sy-fading"
+          ]
+        },
+        {
+          "id": "sy-screen-magnified",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Magnified",
+          "section": "mid",
+          "path": [
+            3,
+            6
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            12,
+            26
+          ],
+          "span": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "sy-screen-fixed-convergence",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Fixed convergence",
+          "section": "mid",
+          "path": [
+            3,
+            7
+          ],
+          "design": [
+            164,
+            70
+          ],
+          "at": [
+            15,
+            26
+          ],
+          "span": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "sy-screen-you-heading",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "You heading",
+          "section": "right",
+          "path": [
             0
+          ],
+          "design": [
+            270,
+            18
+          ],
+          "at": [
+            18,
+            0
+          ],
+          "span": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "sy-screen-you-list",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "You list",
+          "section": "right",
+          "path": [
+            1
+          ],
+          "design": [
+            270,
+            80
+          ],
+          "at": [
+            18,
+            1
           ],
           "span": [
             6,
@@ -3162,59 +8268,135 @@
           ]
         },
         {
-          "type": "systems-sight",
-          "id": "sy-screen-sight",
+          "id": "sy-screen-balance",
           "of": "sy-screen",
-          "label": "Gunsight",
-          "at": [
-            3,
-            5
+          "type": "systems-part",
+          "label": "Balance",
+          "section": "right",
+          "path": [
+            2
           ],
-          "span": [
-            6,
-            3
-          ]
-        },
-        {
-          "type": "systems-you",
-          "id": "sy-screen-you",
-          "of": "sy-screen",
-          "label": "You",
-          "at": [
-            9,
-            0
+          "design": [
+            270,
+            64
           ],
-          "span": [
-            3,
-            3
-          ]
-        },
-        {
-          "type": "systems-pc",
-          "id": "sy-screen-pc",
-          "of": "sy-screen",
-          "label": "Your PC",
           "at": [
-            9,
-            3
-          ],
-          "span": [
-            3,
-            3
-          ]
-        },
-        {
-          "type": "systems-server",
-          "id": "sy-screen-server",
-          "of": "sy-screen",
-          "label": "Server",
-          "at": [
-            9,
+            18,
             6
           ],
           "span": [
-            3,
+            6,
+            4
+          ]
+        },
+        {
+          "id": "sy-screen-your-pc-heading",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Your PC heading",
+          "section": "right",
+          "path": [
+            3
+          ],
+          "design": [
+            270,
+            18
+          ],
+          "at": [
+            18,
+            10
+          ],
+          "span": [
+            6,
             2
+          ]
+        },
+        {
+          "id": "sy-screen-pc-readings",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "PC readings",
+          "section": "right",
+          "path": [
+            4
+          ],
+          "design": [
+            270,
+            126
+          ],
+          "at": [
+            18,
+            12
+          ],
+          "span": [
+            6,
+            8
+          ]
+        },
+        {
+          "id": "sy-screen-server-heading",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Server heading",
+          "section": "right",
+          "path": [
+            5
+          ],
+          "design": [
+            270,
+            18
+          ],
+          "at": [
+            18,
+            20
+          ],
+          "span": [
+            6,
+            2
+          ]
+        },
+        {
+          "id": "sy-screen-server-readings",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Server readings",
+          "section": "right",
+          "path": [
+            6
+          ],
+          "design": [
+            270,
+            172
+          ],
+          "at": [
+            18,
+            22
+          ],
+          "span": [
+            6,
+            9
+          ]
+        },
+        {
+          "id": "sy-screen-telemetry-note",
+          "of": "sy-screen",
+          "type": "systems-part",
+          "label": "Telemetry note",
+          "section": "right",
+          "path": [
+            8
+          ],
+          "design": [
+            270,
+            17
+          ],
+          "at": [
+            18,
+            35
+          ],
+          "span": [
+            6,
+            1
           ]
         }
       ]

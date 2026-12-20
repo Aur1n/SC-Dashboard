@@ -136,7 +136,7 @@
     changeReset.addEventListener("click", () => { if (ctx.editing || ctx.swiping()) return; moneyBase = moneyNow; put(changeValue, has(moneyNow) ? `${whole(0)} aUEC` : "—"); });
     const modes = mid.querySelector(".pl-modes"), [shieldsN, hullN] = mid.querySelectorAll(".pl-n b"), tanks = [...mid.querySelectorAll(".pl-tanks > div")];
     modes.append(...e.modes.map((d) => key(d, { cls: "pl-mode" })));
-    const pane = (i) => { stage.dataset.pane = i ? "salvage" : "mining"; for (const s of DW.pilot.hostStages(e.id)) s.dataset.pane = stage.dataset.pane; [...modes.children].forEach((b, n) => b.classList.toggle("sel", n === i)); };
+    const pane = (i) => { stage.dataset.pane = i ? "salvage" : "mining"; if (ctx.setGroup) ctx.setGroup("industry-pane", stage.dataset.pane); for (const s of DW.pilot.hostStages(e.id)) s.dataset.pane = stage.dataset.pane; [...modes.children].forEach((b, n) => b.classList.toggle("sel", n === i)); };
     const turnTo = (i) => { if (i >= 0) { mem.pane = i; ctx.save(); pane(i); } clear(); letGo(); paint(); };
     e.modes.forEach((d, i) => ctx.follow(d.id, () => turnTo(i)));
     pane(mem.pane === 1 ? 1 : 0);

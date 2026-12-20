@@ -1,0 +1,32 @@
+{
+  "master": "ship",
+  "rows": 36,
+  "leaves": [
+    {"id":"power-budget","label":"Power budget","section":"left","path":[0],"design":[326,25],"at":[0,0],"span":[6,2]},
+    {"id":"power-units","label":"Power units","section":"left","path":[1],"design":[326,12],"at":[0,2],"span":[6,2]},
+    {"id":"weapons-column","label":"Weapons column","section":"left","path":[2,0],"design":[49,181],"at":[0,17],"span":[1,9],"labels":["Weapons"]},
+    {"id":"thrusters-column","label":"Thrusters column","section":"left","path":[2,1],"design":[49,239],"at":[1,14],"span":[1,12],"labels":["Thrusters"]},
+    {"id":"shields-column","label":"Shields column","section":"left","path":[2,2],"design":[49,239],"at":[2,14],"span":[1,12],"labels":["Shields"]},
+    {"id":"coolers-column","label":"Coolers column","section":"left","path":[2,3],"design":[49,239],"at":[3,14],"span":[1,12]},
+    {"id":"radar-column","label":"Radar column","section":"left","path":[2,4],"design":[49,181],"at":[4,17],"span":[1,9]},
+    {"id":"life-support-column","label":"Life support column","section":"left","path":[2,5],"design":[49,123],"at":[5,19],"span":[1,7]},
+    {"id":"match-the-game","label":"Match the game","section":"left","path":[3,0],"design":[159,38],"at":[0,26],"span":[3,3]},
+    {"id":"default-power","label":"Default power","section":"left","path":[3,1],"design":[159,38],"at":[3,26],"span":[3,3],"labels":["Default"]},
+    {"id":"decoupled","label":"Decoupled","section":"left","path":[4,0],"design":[159,64],"at":[0,29],"span":[3,3],"labels":["Decoupled"]},
+    {"id":"toggle-esp","label":"Toggle ESP","section":"left","path":[4,1],"design":[159,64],"at":[3,29],"span":[3,3],"labels":["Toggle ESP"]},
+    {"id":"g-safety","label":"G-Safety","section":"left","path":[4,2],"design":[159,64],"at":[0,32],"span":[3,3],"labels":["G-Safety"]},
+    {"id":"speed-limiter","label":"Speed limiter","section":"left","path":[4,3],"design":[159,64],"at":[3,32],"span":[3,3],"labels":["Speed Limiter"]},
+    {"id":"ship","label":"Ship","section":"mid","paths":[[0],[1]],"design":[688,706],"at":[6,5],"span":[12,22]},
+    {"id":"scm-mode","label":"SCM mode","section":"mid","path":[2,0],"design":[106,46],"at":[9,0],"span":[3,3],"labels":["SCM"]},
+    {"id":"nav-mode","label":"NAV mode","section":"mid","path":[2,1],"design":[106,46],"at":[12,0],"span":[3,3],"labels":["NAV"]},
+    {"id":"speed","label":"Speed","section":"mid","path":[3],"design":[47,73],"at":[6,0],"span":[3,5]},
+    {"id":"height","label":"Height","section":"mid","path":[4],"design":[85,73],"at":[15,0],"span":[3,5]},
+    {"id":"g-load","label":"G-load","section":"mid","path":[5],"design":[35,49],"at":[6,28],"span":[3,3]},
+    {"id":"vertical-speed","label":"Vertical speed","section":"mid","path":[6],"design":[74,49],"at":[15,28],"span":[3,3]},
+    {"id":"shield-pick","label":"Shield pick","section":"mid","path":[8],"design":[184,48],"at":[9,28],"span":[6,3],"labels":["Shields −","Shields +"]},
+    {"id":"hydrogen-bar","label":"Hydrogen bar","section":"mid","path":[9,0],"design":[162,31],"at":[6,32],"span":[3,4]},
+    {"id":"quantum-fuel-bar","label":"Quantum fuel bar","section":"mid","path":[9,1],"design":[162,31],"at":[9,32],"span":[3,4]},
+    {"id":"boost-bar","label":"Boost bar","section":"mid","path":[9,2],"design":[162,31],"at":[12,32],"span":[3,4]},
+    {"id":"hull-bar","label":"Hull bar","section":"mid","path":[9,3],"design":[162,31],"at":[15,32],"span":[3,4]}
+  ]
+}

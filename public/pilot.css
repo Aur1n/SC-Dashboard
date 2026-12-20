@@ -228,3 +228,9 @@ body:has(.fg-alarm) #battleStrip[data-kind="fire"] { display: none; }
 .sy-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } #canvas[data-skin="pilot"] .sy-grid .pl-key, .sy-show { box-sizing: border-box; height: 70px; } #canvas[data-skin="pilot"] .sy-show { display: flex; border-radius: 13px; background: hsl(var(--sh) calc(68% * var(--ss)) calc(16% * var(--sl))); font: 600 17px/1.1 var(--font-body); } .sy-none { opacity: .45; }
 .sy-note { margin: 0; color: var(--ink-dim); font-size: 14px; } .sy-note:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .sy-lamp.flash { animation: none; } }
+
+/* A part of a screen as an item of its own: its boxes are empty copies, so it fills the cell */
+.pl-leafsec { display: flex; flex-direction: column; height: 100%; padding: 0; gap: 0; }
+.pl-wrapclone { position: static !important; transform: none !important; display: flex !important; flex-direction: column; flex: 1 1 0; min-height: 0; width: 100%; height: 100%; margin: 0 !important; padding: 0 !important; gap: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; }
+.pl-leafsec > :not(.pl-wrapclone):not(canvas), .pl-wrapclone > :not(.pl-wrapclone) { position: static !important; transform: none !important; flex: 1 1 0; min-height: 0; width: 100%; height: 100% !important; margin: 0 !important; }
+#canvas[data-skin="pilot"] .pl-leafsec > .pl-key, #canvas[data-skin="pilot"] .pl-wrapclone > .pl-key { height: 100% !important; }
