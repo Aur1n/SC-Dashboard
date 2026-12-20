@@ -19,6 +19,9 @@
   // What this deck sent, kept while the page lives: paging to another screen doesn't stop a laser.
   const sent = { laser: false, left: false, right: false, fracture: false, disintegrate: false };
   let operator = 0; // the mode the game last told
+  // The balance when this screen was opened, or the reset was tapped: only its change is shown,
+  // never the balance, since a deck is often in view of a camera. Not saved anywhere.
+  let moneyBase = null, moneyNow = null;
   const clear = () => { for (const k of Object.keys(sent)) sent[k] = false; };
 
   function industry(e, ctx) {
@@ -122,6 +125,13 @@
       <div class="pl-n tl"><b></b><span>${tr("shields")}</span></div><div class="pl-n tr"><b></b><span>${tr("hull")}</span></div>
       <div class="in-beams"></div>
       <div class="pl-tanks">${["Speed", "Above ground", "Hydrogen"].map((l) => `<div><span>${tr(l)}</span><b></b><i></i></div>`).join("")}</div>`;
+    // The contract you track and what your balance has changed, on the salvage side only.
+    const job = ctx.make("div", "tk-card tk-job in-job", `<b></b><small></small><div><i></i><span></span></div><p class="in-change"><span></span><b></b><button type="button">↺</button></p>`);
+    mid.appendChild(job);
+    const [jobTitle, jobGiver, jobFoot, jobChange] = job.children, [changeWord, changeValue, changeReset] = jobChange.children;
+    changeWord.textContent = tr("Change");
+    changeReset.title = tr("Count from now"); changeReset.setAttribute("aria-label", tr("Count from now"));
+    changeReset.addEventListener("click", () => { if (ctx.editing || ctx.swiping()) return; moneyBase = moneyNow; put(changeValue, has(moneyNow) ? `${whole(0)} aUEC` : "—"); });
     const modes = mid.querySelector(".pl-modes"), [shieldsN, hullN] = mid.querySelectorAll(".pl-n b"), tanks = [...mid.querySelectorAll(".pl-tanks > div")];
     modes.append(...e.modes.map((d) => key(d, { cls: "pl-mode" })));
     const pane = (i) => { stage.dataset.pane = i ? "salvage" : "mining"; [...modes.children].forEach((b, n) => b.classList.toggle("sel", n === i)); };
@@ -153,6 +163,16 @@
         if (op === MINING || op === SALVAGE) turnTo(op === SALVAGE ? 1 : 0);
         else if (was === MINING || was === SALVAGE) turnTo(-1);
       }
+      const a = d && d.actor, c = a && a.contract, min = c && c.ends ? Math.max(0, Math.round((c.ends - Date.now()) / 60000)) : null;
+      job.classList.toggle("none", !c);
+      put(jobTitle, c ? c.title : tr(d ? "No tracked contract" : "No telemetry")); put(jobGiver, c ? c.giver : "");
+      jobFoot.style.setProperty("--v", `${c && c.of ? Math.round((c.done / c.of) * 100) : 0}%`);
+      put(jobFoot.children[1], !c ? "" : [c.of ? `${c.done} / ${c.of}` : "", min === null ? "" : min >= 60 ? tr("{0} h {1} min left", Math.floor(min / 60), min % 60) : tr("{0} min left", min)].filter(Boolean).join("  ·  "));
+      const you = d && d.systems && d.systems.you;
+      moneyNow = you && has(you.balance) ? you.balance : null;
+      if (moneyBase === null && moneyNow !== null) moneyBase = moneyNow;
+      const diff = moneyNow !== null && moneyBase !== null ? moneyNow - moneyBase : null;
+      put(changeValue, diff === null ? "—" : `${diff > 0 ? "+" : ""}${whole(diff)} aUEC`);
       const f = (d && d.flight) || {}, near = has(f.alt);
       put(hullN, has(f.hull) ? `${Math.round(f.hull * 100)}%` : "—");
       bar(tanks[0], has(f.speed) ? `${whole(f.speed)} m/s` : "—", f.speed / 300);

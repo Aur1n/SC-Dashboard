@@ -5,6 +5,15 @@ section becomes the notes of its
 [GitHub release](https://github.com/Aur1n/SC-Dashboard/releases), so add one
 before tagging a release.
 
+## Következő kiadás
+
+- **Szerződés és nyereség a Roncsfeldolgozás oldalon.** Az Ipar képernyő roncs-oldalának tetején
+  látszik a követett szerződés: a neve, a megbízó, a haladás és a hátralévő idő. Alatta egy sor
+  mutatja, mennyit változott az egyenleged, mióta megnyitottad a képernyőt (vagy megnyomtad a ↺
+  gombot). A teljes egyenleged nem látszik, mert a tablet gyakran kamera előtt van. A játék a
+  roncsfejekről, a sugárról és az összegyűjtött anyagról nem küld adatot, ezért azokat továbbra is
+  a megnyomott gombokból mutatjuk.
+
 ## 2.2.1-hu.32 (2026-12-20)
 
 - **A „Mentés” gomb neve „Roncsfeldolgozás”** lett az Ipar képernyőn, mert a „Mentés” a „save” szóval összetéveszthető.
