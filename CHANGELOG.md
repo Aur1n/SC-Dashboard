@@ -7,6 +7,7 @@ before tagging a release.
 
 ## Következő kiadás
 
+- **A Szkennelés gomb a játék üzemmódja szerint világít** az Ipar képernyőn: akkor is, ha nem a pultról, hanem a játékban kapcsoltad be. A radarról, a kövekről és a lézerről a játék nem küld adatot.
 - **Saját energia-határok hajónként.** Ha cseréltél modulokat a hajón, az Összehangolás módban a −/+ gombokkal beállíthatod, hány blokkja van az egyes oszlopoknak és mennyi a reaktor egysége. A pult megjegyzi ezt a hajóra, és megosztja a többi tableteddel. A Gyári határok gomb visszaállítja az eladott felszerelés szerintit.
 - **Szerződés és nyereség a Roncsfeldolgozás oldalon.** Az Ipar képernyő roncs-oldalának tetején
   látszik a követett szerződés: a neve, a megbízó, a haladás és a hátralévő idő. Alatta egy sor

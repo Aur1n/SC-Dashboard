@@ -14,7 +14,7 @@
   if (!DW || !DW.pilot) return;
   const { DESIGN, hologram, shipOn, put, whole, has, tone } = DW.pilot;
 
-  const MINING = 7, SALVAGE = 11; // ActorOperatorMode in the telemetry
+  const MINING = 7, SALVAGE = 11, SCANNING = 6; // ActorOperatorMode in the telemetry
   const GAP = { min: 1, start: 5, max: 11 };
   // What this deck sent, kept while the page lives: paging to another screen doesn't stop a laser.
   const sent = { laser: false, left: false, right: false, fracture: false, disintegrate: false };
@@ -95,11 +95,13 @@
     }
     paints.push(() => [...type.children].forEach((b, n) => { const on = n === (mem.type || 0); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }));
 
+    // The one thing the game does tell about searching: whether the seat is in its scanning mode.
+    const scan = key(mine.scan, { note: "mode", cls: "fg-lamp" });
     const mineLeft = row("in-pane", title("Laser power"), lever);
     const mineRight = row("in-pane",
       toggle(mine.laser, "laser", "in-big in-laser"), type,
       title("Modules"), row("in-mods", ...mine.modules.map((d, i) => key(d, { label: String(i + 1), note: "module" }))),
-      title("Search"), row("fg-two", key(mine.scan, { note: "mode" }), key(mine.ping, { note: "hold" })),
+      title("Search"), row("fg-two", scan, key(mine.ping, { note: "hold" })),
       gap(), key(mine.jettison, { note: "only in an emergency", cls: "pl-red" }));
 
     // ---------- salvage ----------
@@ -163,6 +165,9 @@
         if (op === MINING || op === SALVAGE) turnTo(op === SALVAGE ? 1 : 0);
         else if (was === MINING || was === SALVAGE) turnTo(-1);
       }
+      const scanning = op === SCANNING;
+      scan.classList.toggle("lit", scanning);
+      put(scan.querySelector(".fg-note"), tr(scanning ? "On" : "mode"));
       const a = d && d.actor, c = a && a.contract, min = c && c.ends ? Math.max(0, Math.round((c.ends - Date.now()) / 60000)) : null;
       job.classList.toggle("none", !c);
       put(jobTitle, c ? c.title : tr(d ? "No tracked contract" : "No telemetry")); put(jobGiver, c ? c.giver : "");
