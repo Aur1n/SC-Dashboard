@@ -1014,7 +1014,7 @@
     "compass W": "Ny",
     "Industry screen": "Ipar képernyő",
     "Mining ops": "Bányászat",
-    "Salvage ops": "Mentés",
+    "Salvage ops": "Roncsfeldolgozás",
     "Laser power": "Lézer ereje",
     "stronger": "erősebb",
     "weaker": "gyengébb",

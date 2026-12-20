@@ -36,7 +36,7 @@ különben a gombok csak azt mutatják, amit megnyomtál. A telepítő 230 hajó
 <table>
 <tr>
 <td width="50%"><img src="docs/screens/fight.jpg" alt="Fight screen: the ship from above with the side you're hit from, target wheel, pinned targets, guns and missiles with type and range"><br><b>Harc / Fight</b>: honnan lőnek, célpontok, fegyverek, a rakéta típusa és hatótávja (a felszerelést te jelölöd be)</td>
-<td width="50%"><img src="docs/screens/industry.jpg" alt="Industry screen: mining and salvage controls with the laser power slider"><br><b>Ipar / Industry</b>: bányászat és mentés, lézer ereje, modulok</td>
+<td width="50%"><img src="docs/screens/industry.jpg" alt="Industry screen: mining and salvage controls with the laser power slider"><br><b>Ipar / Industry</b>: bányászat és roncsfeldolgozás, lézer ereje, modulok</td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/screens/systems.jpg" alt="Systems screen: warning lamps, power, flight computer, your ship and the game's performance"><br><b>Rendszer / Systems</b>: figyelmeztető lámpák, áram, repülőgép-számítógép, a gép és a szerver adatai</td>

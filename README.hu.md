@@ -36,7 +36,7 @@ különben a gombok csak azt mutatják, amit megnyomtál. A telepítő 230 hajó
 <table>
 <tr>
 <td width="50%"><img src="docs/screens/fight.jpg" alt="Harc képernyő: a hajó felülnézetből azzal az oldallal, ahonnan találat ér, célkerék, kitűzött célpontok, fegyverek és rakéták típussal és hatótávval"><br><b>Harc</b>: honnan lőnek, célpontok, fegyverek, a rakéta típusa és hatótávja (a felszerelést te jelölöd be)</td>
-<td width="50%"><img src="docs/screens/industry.jpg" alt="Ipar képernyő: bányászati és mentési vezérlők a lézer erejének csúszkájával"><br><b>Ipar</b>: bányászat és mentés, lézer ereje, modulok</td>
+<td width="50%"><img src="docs/screens/industry.jpg" alt="Ipar képernyő: bányászati és roncsfeldolgozási vezérlők a lézer erejének csúszkájával"><br><b>Ipar</b>: bányászat és roncsfeldolgozás, lézer ereje, modulok</td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/screens/systems.jpg" alt="Rendszer képernyő: figyelmeztető lámpák, áram, repülőgép-számítógép, a hajód és a játék teljesítménye"><br><b>Rendszer</b>: figyelmeztető lámpák, áram, repülőgép-számítógép, a gép és a szerver adatai</td>
@@ -63,7 +63,7 @@ különben a gombok csak azt mutatják, amit megnyomtál. A telepítő 230 hajó
 
 ### 🛸 HUD a tabletedre
 Leszállás, energiaelosztás, quantum, operátor módok, pajzsok, célzás,
-mentés, bányászat, ajtók, kommunikáció, gesztusok és még sok más, olyan HUD-on, amely
+roncsfeldolgozás, bányászat, ajtók, kommunikáció, gesztusok és még sok más, olyan HUD-on, amely
 illeszkedik a képernyődhöz: telefonon egyszerre egy panel, tableten két fél, emellett széles
 dashboardok. Hat teljes képernyő a vízszintesen tartott tabletre: Pilóta, Harc, Ipar, Gyalog, Beszéd
 és Rendszer. Magyarul, angolul, spanyolul, franciául vagy németül.
@@ -356,11 +356,11 @@ a saját választását:
 | **Mining & Salvage** | Elöl a Mining és Salvage; utána az Operator Modes, QT/Systems, Crew és On Foot |
 | **Hauling & Exploration** | Elöl a Power/Landing, Flight Assist és Targeting; utána a QT/Systems, Crew, On Foot és Emotes |
 | **Prospector** | Elöl egy Prospector panel (lézer, modulok, flight ready, futómű, fények, quantum), utána a Mining; elöl az Operator Modes |
-| **Vulture** | Elöl egy Vulture panel (mentés, flight ready, futómű, VTOL, quantum, ajtók), utána a Salvage; elöl az Operator Modes |
+| **Vulture** | Elöl egy Vulture panel (roncsfeldolgozás, flight ready, futómű, VTOL, quantum, ajtók), utána a Salvage; elöl az Operator Modes |
 | **Left MFD** / **Right MFD** | Egy tablet egy pilótafülke-képernyőhöz. Bal: az az MFD öt oldalon (Power a pajzsgyűrűvel, Weapons, Targets, Comms, Scan / Config); a lapozás a játék képernyőjét is ugyanarra az oldalra viszi. Jobb: Flight és Landing repülési műszerekkel, Combat, Shields a hajó hologramjával, Ship, Industry, On Foot/Comms és Emotes |
 | **Pilóta képernyő** | Egy oldalra fordított tablet repüléshez, egyetlen képernyőn: a hajó hologramja az iránytűjén sebességgel, magassággal és pajzsokkal, balra a reaktor energiaegységei, jobbra a Flight Ready, a futómű és a többi. Koppints egy pajzsfalra, hogy az az oldal erősebb legyen, a hajóra, hogy kiegyenlítsd őket; húzással elforgathatod |
 | **Harc képernyő** | A Pilóta képernyő társa egy második tabletre: a hajó felülről a pajzsaiban, azzal az oldallal, ahonnan találat ér, célkerék és a kitűzött célpontok, ki talált el utoljára és honnan, az ellenintézkedések a megmaradt mennyiséggel, rakéták, és minden fegyver a méretével és azzal, hogy élesítve van-e. A képernyők alján lévő fülek váltanak köztük, így egy tablet is elég |
-| **Ipar képernyő** | Újabb a második tablethez. Bányászat: egy kar, amely húzás közben változtatja a lézer erejét, a lézer, a fracture vagy extract, a három modul, a scan és a ping. Mentés: mindkét fej a célzásával és módosítóival, a sugarak távolsága, a törés és a bontás |
+| **Ipar képernyő** | Újabb a második tablethez. Bányászat: egy kar, amely húzás közben változtatja a lézer erejét, a lézer, a fracture vagy extract, a három modul, a scan és a ping. Roncsfeldolgozás: mindkét fej a célzásával és módosítóival, a sugarak távolsága, a törés és a bontás |
 | **Gyalog képernyő** | Amikor kiszálltál a hajóból: az életerőd, a vér oxigénszintje, a pulzusod, az éhség, a szomjúság és a kinti levegő, körülötte a fegyvereid, a készleteid, a sisakod és a tárgyaid |
 | **Beszéd képernyő** | Push to talk, meghívók és hívások a gesztustábla mellett, a követett szerződéseddel és azzal, hogy hol vagy |
 | **Rendszer képernyő** | Minden más, amit a játék telemetriája elmond: a figyelmeztető panel, minek van áramellátása, a repülési számítógép és a célkereszt minden beállítása kapcsolóként, a PC-d és a szerver számai |
@@ -517,12 +517,12 @@ a deck a régi módon működik, abból, amit megnyomtál.
   egyenleged, néhány másodpercig, miután lekérted.
 - **A játék és a szerver:** képkocka/mp, képkockaidő, videomemória, ping,
   csomagvesztés és a szerver saját számai, a Rendszer képernyőn.
-- **A módod:** gyalog, az ülésben, bányászat vagy mentés, az alábbi **Kövesse, mit
+- **A módod:** gyalog, az ülésben, bányászat vagy roncsfeldolgozás, az alábbi **Kövesse, mit
   csinálok** számára.
 
 **Amit a játék nem mond meg**, ezért a deck ezt kimondja, vagy kihagyja: mennyi töltése
 vagy lőszere maradt egy fegyvernek (a lámpája csak azt mondja, hogy élesítve van-e),
-milyen rakétákat viszel, bányászás vagy mentés közben melyik fejek lőnek, be van-e
+milyen rakétákat viszel, bányászás vagy roncsfeldolgozás közben melyik fejek lőnek, be van-e
 kapcsolva a Flight Ready, és hány kitűzött célpont van beállítva. Ezeken a részeken azt
 látod, amit a deckon koppintottál. A deck a nevedet is kihagyja a streamből, mert egy
 tablet gyakran kamera előtt van.
@@ -552,9 +552,9 @@ viszel; a deck hajónként megjegyzi, a nyilak pedig lapoznak köztük. Nem nyom
 semmit a játékban. A célkerék **Closest** gombjához az SC-Dashboard keybind profil
 kell.
 
-A játék a bányászatról és a mentésről semmit nem küld azon kívül, hogy melyik módban
+A játék a bányászatról és a roncsfeldolgozásról semmit nem küld azon kívül, hogy melyik módban
 vagy, ezért az **Ipar képernyő** azt világítja, amit erről a tabletről indítottál. Ha
-ez már nem egyezik a játékkal, koppints újra a **Bányászat** vagy a **Mentés**
+ez már nem egyezik a játékkal, koppints újra a **Bányászat** vagy a **Roncsfeldolgozás**
 gombra: a lámpák kialszanak, és újrakezded. Ha a játék a másik lézertípust mutatja,
 koppints a világítóra. A mentőfejek célzásához, a **Törés**, a **Bontás** és az **Irány**
 gombhoz az SC-Dashboard keybind profil kell, ezért a frissítés után telepítsd újra.
