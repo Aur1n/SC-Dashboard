@@ -377,11 +377,12 @@ void main(){ vec4 w = vec4(max(-vd.z, 0.0), max(vd.x, 0.0), max(vd.z, 0.0), max(
     root.innerHTML = `<canvas class="hl-canvas"></canvas><button type="button" class="hl-name"></button><div class="hl-faces"></div><div class="hl-none"></div>`;
     root.setAttribute("role", "img");
     root.setAttribute("aria-label", ctx.tr(e.label || "Ship hologram"));
-    if (ctx.editing) { root.querySelector(".hl-none").textContent = ctx.tr("Ship hologram"); ctx.place(root, e); return root; }
     const name = root.querySelector(".hl-name"), faces = root.querySelector(".hl-faces"), none = root.querySelector(".hl-none");
     const FACES = [["Front", 0], ["Right", 1], ["Back", 2], ["Left", 3]];
     faces.innerHTML = FACES.map(([label]) => `<span><b>${ctx.tr(label)}</b><i></i></span>`).join("");
-    const holo = create(root.querySelector("canvas"), { interactive: true, fps: 30 });
+    const holo = create(root.querySelector("canvas"), { interactive: !ctx.editing, fps: 30 });
+    // In the layout editor the ship is only drawn: a click selects the panel, it presses nothing.
+    if (ctx.editing) root.querySelector("canvas").style.pointerEvents = "none";
     const paint = () => {
       const s = current();
       name.textContent = s ? DeckShips.name(s) : ctx.tr("No ship pictures");
@@ -392,11 +393,12 @@ void main(){ vec4 w = vec4(max(-vd.z, 0.0), max(vd.x, 0.0), max(vd.z, 0.0), max(
       faces.querySelectorAll("i").forEach((el, i) => { el.textContent = game ? `${Math.round(game[FACES[i][1]] * 100)}%` : "–"; });
       none.textContent = !holo ? ctx.tr("This browser can't draw 3D") : !s ? ctx.tr("No ship pictures") : !s.holo ? ctx.tr("No hologram for this ship") : "";
     };
-    name.addEventListener("click", () => DeckShips.next());
+    name.addEventListener("click", () => { if (!ctx.editing) DeckShips.next(); });
     whileShown(root, "deck-ship", paint);
     whileShown(root, "deck-telemetry", paint);
     paint();
     load().then(paint);
+    if (ctx.editing) ctx.place(root, e);
     return root;
   }
 

@@ -12,6 +12,9 @@ before tagging a release.
   `SC-Dashboard-Ships-Setup-<verzió>.exe` fájlja teszi fel (az SC-Dashboard után futtasd): a
   `%APPDATA%\SC-Dashboard\ships` mappába kerülnek, ahol az app elsőként keresi őket. A már
   telepített modellek a frissítéskor megmaradnak.
+- **Az elrendezés-szerkesztőben látszik a hajó hologramja** a Pilot és a Harc képernyőn, a hajó
+  hologram panelen pedig szintén (eddig üres hely volt). A szerkesztőben csak rajzolódik, kattintásra
+  kijelöli a panelt, és nem nyom gombot.
 - **A weboldal letöltőgombja** ennek a projektnek a kiadásait nézi.
 
 ## 2.2.1-hu.30 (2026-12-20)

@@ -330,13 +330,15 @@
     shipOn(mid, "deck-telemetry", shieldLevel);
     shieldLevel();
 
-    if (!ctx.editing && window.DeckHolo) {
+    if (window.DeckHolo) {
       const sh = e.shields, faces = [sh.front, sh.back, sh.left, sh.right], FIRE = ["Fire from the front", "Fire from behind", "Fire from the left", "Fire from the right"];
       const scene = hologram(mid.querySelector(".pl-gl"), mid.querySelector(".pl-ov"), {
         names: ["Front", "Back", "Left", "Right"].map((n) => tr(n)), tactical: true,
         onHit(i) { lastDrop = { i, at: performance.now() }; if (!claim()) warn(tr(FIRE[i])); },
       });
-      if (scene) {
+      // In the layout editor the ship is only drawn: a click selects the panel, it presses nothing.
+      if (scene && ctx.editing) for (const c of mid.querySelectorAll(".pl-gl, .pl-ov")) c.style.pointerEvents = "none";
+      if (scene && !ctx.editing) {
         D.bindControl(mid.querySelector(".pl-gl"), { ids: [...faces, sh.reset].map((b) => b.id), deny: () => scene.hit(-1) });
         scene.onTap((i) => { if (!ctx.swiping() && D.tapStep(i === 4 ? sh.reset : faces[i])) scene.hit(i); });
       }

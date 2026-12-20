@@ -305,8 +305,10 @@
 
     // Walls in the order the game sends the faces: front, back, left, right.
     const sh = e.shields, faces = [sh.front, sh.back, sh.left, sh.right], names = ["Front", "Back", "Left", "Right"].map((n) => tr(n));
-    const scene = window.DeckHolo && !ctx.editing ? hologram(box.querySelector(".pl-gl"), box.querySelector(".pl-ov"), { flight, names, compass: ["N", "E", "S", "W"].map((c) => tr(`compass ${c}`).replace("compass ", "")) }) : null;
-    if (!scene) return;
+    const scene = window.DeckHolo ? hologram(box.querySelector(".pl-gl"), box.querySelector(".pl-ov"), { flight, names, compass: ["N", "E", "S", "W"].map((c) => tr(`compass ${c}`).replace("compass ", "")) }) : null;
+    // In the layout editor the ship is only drawn: a click selects the panel, it presses nothing.
+    if (scene && ctx.editing) for (const c of box.querySelectorAll(".pl-gl, .pl-ov")) c.style.pointerEvents = "none";
+    if (!scene || ctx.editing) return;
     D.bindControl(box.querySelector(".pl-gl"), { ids: [...faces, sh.reset].map((b) => b.id), deny: () => scene.hit(-1) });
     scene.onTap((i) => { if (!ctx.swiping() && D.tapStep(i === 4 ? sh.reset : faces[i])) scene.hit(i); });
   }
