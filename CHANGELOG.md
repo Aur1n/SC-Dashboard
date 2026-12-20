@@ -7,6 +7,7 @@ before tagging a release.
 
 ## Következő kiadás
 
+- **Saját energia-határok hajónként.** Ha cseréltél modulokat a hajón, az Összehangolás módban a −/+ gombokkal beállíthatod, hány blokkja van az egyes oszlopoknak és mennyi a reaktor egysége. A pult megjegyzi ezt a hajóra, és megosztja a többi tableteddel. A Gyári határok gomb visszaállítja az eladott felszerelés szerintit.
 - **Szerződés és nyereség a Roncsfeldolgozás oldalon.** Az Ipar képernyő roncs-oldalának tetején
   látszik a követett szerződés: a neve, a megbízó, a haladás és a hátralévő idő. Alatta egy sor
   mutatja, mennyit változott az egyenleged, mióta megnyitottad a képernyőt (vagy megnyomtad a ↺

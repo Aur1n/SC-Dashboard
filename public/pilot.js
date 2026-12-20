@@ -58,7 +58,16 @@
   // Every deck of this PC counts the same: a change goes to the others through it. Kept on the
   // device too, for after a restart.
   const ORDER = ["weapons", "thrusters", "shields", "coolers", "radar", "life"];
-  const limits = (cls) => (table && table[cls]) || PLAIN;
+  // The stock ship's, from the table, then what the player set for it: modules swapped in the
+  // ship give other numbers, which the game doesn't tell (units.lim, set while matching).
+  const limits = (cls) => {
+    const base = (table && table[cls]) || PLAIN, o = units.lim(cls);
+    if (!o) return base;
+    const out = { ...base };
+    if (Number.isInteger(o.total) && o.total > 0) out.total = o.total;
+    for (const k of ORDER) if (Number.isInteger(o[k])) out[k] = [Math.min((base[k] || [0, 0])[0], o[k]), o[k]];
+    return out;
+  };
   const units = (() => {
     const KEY = "ship-units";
     let all = {}, link = null;
@@ -70,13 +79,15 @@
         if (!all[id] || !Array.isArray(all[id].lv) || all[id].lv.length !== ORDER.length) all[id] = { lv: ORDER.map((k) => (limits(cls)[k] || [0, 0])[0]), set: false };
         return all[id];
       },
+      // What the player set for this ship ({ total, weapons: max, ... }), or null.
+      lim(cls) { const u = all[cls || "unknown"]; return (u && u.lim) || null; },
       save(cls) {
         try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* private mode */ }
         const u = all[cls || "unknown"];
-        if (link && u) link({ t: "units", ship: cls || "unknown", lv: u.lv, set: u.set });
+        if (link && u) link({ t: "units", ship: cls || "unknown", lv: u.lv, set: u.set, lim: u.lim || null });
         tell();
       },
-      update(ships) { for (const [id, u] of Object.entries(ships || {})) if (u && Array.isArray(u.lv)) all[id] = { lv: u.lv.slice(), set: u.set === true }; tell(); },
+      update(ships) { for (const [id, u] of Object.entries(ships || {})) if (u && Array.isArray(u.lv)) all[id] = { lv: u.lv.slice(), set: u.set === true, ...(u.lim && typeof u.lim === "object" ? { lim: { ...u.lim } } : {}) }; tell(); },
       link(send) { link = send; },
     };
   })();
@@ -126,10 +137,24 @@
     const { tr, D } = ctx;
     box.innerHTML = `<div class="pl-budget"><b></b><span></span></div><div class="pl-cells"></div><div class="pl-cols"></div><div class="pl-tools"></div><div class="pl-grid2"></div>`;
     const [budget, cells, cols, tools, assists] = box.children;
+    // While matching, the reactor's units and each column's blocks can be set, for a ship whose
+    // modules aren't the stock ones. They're kept for this ship, and shared with the other decks.
+    const adjust = (label, fewer, more) => {
+      const g = ctx.make("span", "pl-lim");
+      g.innerHTML = "<button type=\"button\">−</button><button type=\"button\">+</button>";
+      const [a, b] = g.children;
+      const fw = tr("Fewer units") + (label ? ` (${tr(label)})` : ""), mo = tr("More units") + (label ? ` (${tr(label)})` : "");
+      a.title = fw; a.setAttribute("aria-label", fw); b.title = mo; b.setAttribute("aria-label", mo);
+      a.addEventListener("click", fewer); b.addEventListener("click", more);
+      return g;
+    };
     assists.append(...e.assists.map((d) => key(d)));
     const match = ctx.make("button", "pl-tool");
     match.type = "button";
     tools.append(match, key({ ...e.reset, label: "Default" }, "pl-tool"));
+    const stockBtn = ctx.make("button", "pl-tool pl-stock");
+    stockBtn.type = "button"; stockBtn.textContent = tr("Stock limits");
+    tools.appendChild(stockBtn);
 
     let cls = null, lim = PLAIN, matching = false;
     const defs = e.power;
@@ -137,16 +162,38 @@
     const save = () => units.save(cls); // paints too, through "deck-units"
     const used = (p) => p.lv.reduce((n, v) => n + v, 0);
     const columns = [];
+    budget.insertBefore(adjust("Reactor units", () => total(-1), () => total(1)), budget.lastChild);
+
+    // The player's own limits for this ship: how many blocks a column has, and the reactor's units.
+    const limit = (i, by) => {
+      const p = mine(), key = defs[i].key, [min, max] = lim[key] || [0, 0];
+      const to = Math.max(Math.max(0, min), Math.min(30, max + by));
+      if (to === max) { shake(columns[i]); return; }
+      (p.lim = p.lim || {})[key] = to;
+      if (p.lv[i] > to) p.lv[i] = to;
+      save();
+    };
+    const total = (by) => { const p = mine(), to = Math.max(1, Math.min(99, lim.total + by)); (p.lim = p.lim || {}).total = to; save(); };
+    const stock = () => {
+      const p = mine();
+      delete p.lim;
+      const back = limits(cls);
+      defs.forEach((d, i) => { p.lv[i] = Math.min(p.lv[i], (back[d.key] || [0, 0])[1]); });
+      save();
+    };
+    stockBtn.addEventListener("click", stock);
 
     const paint = () => {
+      lim = limits(cls);
       const p = mine(), free = lim.total - used(p);
+      stockBtn.hidden = !p.lim || !Object.keys(p.lim).length;
       put(budget.firstChild, free > 0 ? tr("{0} units free", String(free)) : tr("All units in use"));
       put(budget.lastChild, tr("{0} from the reactor", String(lim.total)));
       cells.innerHTML = defs.map((d, i) => `<i style="background:${tone(COLORS[d.key])}"></i>`.repeat(p.lv[i])).join("") + "<i></i>".repeat(Math.max(0, free));
       columns.forEach((c, i) => {
         const [min, max] = lim[defs[i].key] || [0, 0];
         c.num.innerHTML = `${p.lv[i]}<small>/${max}</small>`;
-        c.col.hidden = !max;
+        c.col.hidden = !max && !matching;
         c.stack.setAttribute("aria-valuenow", String(p.lv[i]));
         c.stack.setAttribute("aria-valuemax", String(max));
         if (c.stack.childElementCount !== max) c.stack.innerHTML = "<i></i>".repeat(max);
@@ -181,6 +228,7 @@
       const col = ctx.make("div", "pl-col", `<div class="pl-num"></div><div class="pl-stack" role="slider" tabindex="0"></div>`);
       col.style.setProperty("--c", tone(COLORS[d.key]));
       const stack = col.lastChild;
+      col.insertBefore(adjust(d.label, () => limit(i, -1), () => limit(i, 1)), stack);
       stack.setAttribute("aria-label", tr(d.label));
       stack.dataset.drag = "y";
       col.appendChild(d.toggle ? key({ ...d.toggle, label: d.label, icon: undefined, anim: undefined }, "pl-name") : lampName(ctx, d));

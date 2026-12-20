@@ -520,7 +520,10 @@ doesn't tell how many units each system has, so set them once: tap **Match the g
 set every column to what the game's power screen shows (this presses no keys), then
 **Done**. Do it again after **Default**, or when you changed the power in the cockpit.
 Coolers, radar and life support have no keys in the game, so those columns only count
-toward the reactor.
+toward the reactor. The columns are the ship as it's sold: if you swapped modules, tap **Match the
+game** and use the **−** and **+** above each column, and beside the reactor's units, to set
+how many blocks they have. The deck keeps that for this ship and shares it with your other decks;
+**Stock limits** puts the sold ones back.
 
 On the **Fight screen** the game doesn't tell your pins or how many missiles are armed, so those
 are what you tapped here, and the decoy burst is how many decoys your last launch took. A gun's

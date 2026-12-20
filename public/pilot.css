@@ -83,6 +83,9 @@ body:has(#canvas[data-skin="pilot"])::before, body:has(#canvas[data-skin="pilot"
 .pl-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 #canvas[data-skin="pilot"] .pl-tools .pl-tool { height: 38px; padding: 0; border: 0; border-radius: 11px; background: hsl(calc(var(--sh) - 1) calc(63% * var(--ss)) calc(19.0% * var(--sl))); color: var(--ink); font: 600 15px/1 var(--font-body); text-align: center; display: flex; align-items: center; justify-content: center; }
 #canvas[data-skin="pilot"] .pl-tools .pl-tool.asks { box-shadow: inset 0 0 0 2px var(--amber); } .pl-left.matching .pl-tools > :first-child { background: hsl(calc(var(--ah) - 3 * var(--ad)) calc(100% * var(--as)) calc(78.0% * var(--al))) !important; color: hsl(calc(var(--sh) + 1) calc(82% * var(--ss)) calc(13.1% * var(--sl))) !important; }
+.pl-lim { display: none; justify-content: center; gap: 3px; } .pl-left.matching .pl-lim { display: flex; } .pl-budget .pl-lim { margin-left: auto; margin-right: 8px; gap: 5px; }
+.pl-lim button { width: 21px; height: 21px; padding: 0; border: 0; border-radius: 7px; background: hsl(calc(var(--sh) - 1) calc(63% * var(--ss)) calc(19.0% * var(--sl))); color: var(--ink); font: 700 14px/1 var(--font-body); }
+#canvas[data-skin="pilot"] .pl-tools .pl-stock { display: none; grid-column: 1 / -1; } #canvas[data-skin="pilot"] .pl-left.matching .pl-tools .pl-stock:not([hidden]) { display: flex; }
 .pl-left.matching .pl-cols { border-radius: 12px; box-shadow: 0 0 0 2px hsl(calc(var(--ah) - 3 * var(--ad)) calc(100% * var(--as)) calc(78.0% * var(--al)) / 0.40); }
 
 /* The middle */

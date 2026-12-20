@@ -1720,7 +1720,9 @@ server.on("upgrade", (req, socket) => {
     if (msg.t === "units") {
       const ok = typeof msg.ship === "string" && /^[A-Za-z0-9_]{1,80}$/.test(msg.ship) && Array.isArray(msg.lv) && msg.lv.length <= 12 && msg.lv.every((n) => Number.isInteger(n) && n >= 0 && n < 100);
       if (!ok || (!units.has(msg.ship) && units.size > 400)) return;
-      units.set(msg.ship, { lv: msg.lv, set: msg.set === true });
+      // The limits a player set for a ship whose modules aren't the stock ones (total and the six maxima).
+      const lim = msg.lim && typeof msg.lim === "object" ? Object.fromEntries(Object.entries(msg.lim).filter(([k, n]) => ["total", "weapons", "thrusters", "shields", "coolers", "radar", "life"].includes(k) && Number.isInteger(n) && n >= 0 && n < 100)) : {};
+      units.set(msg.ship, { lv: msg.lv, set: msg.set === true, ...(Object.keys(lim).length ? { lim } : {}) });
       for (const c of tablets) if (c !== client && c.device !== "streamdeck") c.send({ t: "units", ships: { [msg.ship]: units.get(msg.ship) } });
       return;
     }

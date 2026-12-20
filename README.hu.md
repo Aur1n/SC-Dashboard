@@ -540,7 +540,11 @@ koppints az **Összehangolás** gombra, állíts be minden oszlopot arra, amit a
 energiaképernyője mutat (ez nem nyom le semmilyen billentyűt), aztán **Kész**.
 Csináld meg újra az **Alapértelmezett** után, vagy ha a pilótafülkében módosítottad az
 energiát. A coolerekhez, a radarhoz és az életfenntartáshoz nincs billentyű a
-játékban, ezért ezek az oszlopok csak a reaktorba számítanak bele.
+játékban, ezért ezek az oszlopok csak a reaktorba számítanak bele. Az oszlopok a hajót úgy mutatják,
+ahogy eladják: ha modulokat cseréltél, koppints az **Összehangolás** gombra, és a **−** és
+**+** gombokkal az oszlopok fölött és a reaktor egységei mellett állítsd be, hány blokkjuk van.
+A pult megjegyzi ezt az adott hajóra, és megosztja a többi tableteddel; a **Gyári határok** gomb
+visszaállítja az eladott felszerelés szerintieket.
 
 A **Harc képernyőn** a játék nem mondja meg a kitűzött célpontjaidat és azt, hány
 rakéta van élesítve, ezért azok azt mutatják, amit itt koppintottál, a decoy burst
