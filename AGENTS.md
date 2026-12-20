@@ -122,6 +122,9 @@ Mac to build at all.
 - **The version** lives in `package.json`. A release is a commit with the new
   version and its `CHANGELOG.md` section, then a `v<version>` tag; the Release
   workflow builds and publishes it. Don't tag or release without the owner.
+- **Ship models stay out of git.** The hologram files are Cloud Imperium Games' property: they
+  go into the installer only from the separate `ships-pack` release
+  ([docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#ship-models)), never into a commit.
 - **No Stream Deck downloads.** SC-Dashboard for Stream Deck is sold on the Elgato
   Marketplace, whose price-match rule rules out free copies, so releases and
   the website don't ship Stream Deck files. The plugin still talks to

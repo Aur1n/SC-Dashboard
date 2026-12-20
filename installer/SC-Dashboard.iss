@@ -72,6 +72,8 @@ Source: "{#BuildDir}\app\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#BuildDir}\app\{#ServerExe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#BuildDir}\app\native\*.exe"; DestDir: "{app}\native"; Flags: ignoreversion
 Source: "{#BuildDir}\app\keybinds\SC-Dashboard-StarCitizen.xml"; DestDir: "{app}\keybinds"; Flags: ignoreversion
+; The ship models (build/app/ships, from the "ships-pack" download; absent in a build without it).
+Source: "{#BuildDir}\app\ships\*"; DestDir: "{app}\ships"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist
 Source: "LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 Source: "{#BuildDir}\app\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 ; The copy in the game folder stays on uninstall: the player may have it loaded in-game.

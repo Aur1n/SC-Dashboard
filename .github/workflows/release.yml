@@ -187,6 +187,19 @@ jobs:
         shell: pwsh
         run: Copy-Item build/app-signed/* build/app -Recurse -Force
 
+      # The ship models (Cloud Imperium Games' property) aren't in the repository: they sit in
+      # the release "ships-pack" as ships-pack.zip. Without that release the installer simply
+      # carries none; deleting it is how the models are taken down.
+      - name: Fetch the ship models
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download ships-pack --pattern ships-pack.zip --dir build-ships 2>$null
+          if (Test-Path build-ships/ships-pack.zip) { Expand-Archive build-ships/ships-pack.zip -DestinationPath ships-pack -Force; Write-Host "Ships pack: $((Get-ChildItem ships-pack -Directory).Count) ships" }
+          else { Write-Host "No ships-pack release: building without ship models." }
+          $global:LASTEXITCODE = 0
+
       - name: Build the installer
         env:
           AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}

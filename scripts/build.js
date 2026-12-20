@@ -234,10 +234,33 @@ async function buildApp() {
   for (const file of [window, exe, ...natives]) sign(file);
 }
 
+// The ship models are Cloud Imperium Games' property, so they aren't in the repository: the
+// release workflow downloads them as the "ships-pack" release asset into ships-pack/ (or set
+// SHIPS_PACK to a folder of <class>/top.png, holo.glb, meta.json). Without them the installer
+// is built without models, and the player can make their own (tools/ship-models).
+function addShips() {
+  const src = process.env.SHIPS_PACK || path.join(ROOT, "ships-pack");
+  const out = path.join(APP, "ships");
+  fs.rmSync(out, { recursive: true, force: true });
+  if (!fs.existsSync(src)) { console.log("No ships pack: the installer carries no ship models."); return; }
+  let n = 0;
+  for (const d of fs.readdirSync(src, { withFileTypes: true })) {
+    if (!d.isDirectory() || !/^[A-Za-z0-9_]{1,80}$/.test(d.name)) continue;
+    const files = ["top.png", "holo.glb", "meta.json"].filter((f) => fs.existsSync(path.join(src, d.name, f)));
+    if (!files.length) continue;
+    fs.mkdirSync(path.join(out, d.name), { recursive: true });
+    for (const f of files) fs.copyFileSync(path.join(src, d.name, f), path.join(out, d.name, f));
+    n++;
+  }
+  console.log(`Ship models in the installer: ${n}`);
+}
+
 // Step 6: the installer, from build/app.
 function buildInstaller() {
   if (!fs.existsSync(path.join(APP, "SC-Dashboard.exe"))) throw new Error("build/app is missing; run the --app stage first.");
   fs.mkdirSync(DIST, { recursive: true });
+  step("Adding the ship models");
+  addShips();
   step("Building the installer");
   const iscc = firstExisting([
     process.env.ISCC,

@@ -1337,18 +1337,28 @@ const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".
 
 // The player's own ship pictures, made on this PC from their game files (tools/ship-models):
 // ships/<entity class>/top.png (from above, nose up), holo.glb (a light mesh for the deck's
-// hologram) and meta.json (size in meters). They belong to Cloud Imperium Games, so they stay
-// in the data folder: never bundled, never committed (.gitignore).
+// hologram) and meta.json (size in meters). They belong to Cloud Imperium Games, so they are
+// never committed (.gitignore). The release build brings them in from a separate "ships-pack"
+// download (scripts/build.js), which the installer puts next to the app; the player's own in
+// the data folder come first, so a ship made on this PC replaces the bundled one.
 const SHIPS_DIR = path.join(DATA_DIR, "ships");
+const BUNDLED_SHIPS_DIR = INSTALLED ? path.join(APP_DIR, "ships") : null;
+const shipDirs = () => [SHIPS_DIR, BUNDLED_SHIPS_DIR].filter(Boolean);
 const SHIP_FILES = new Set(["top.png", "holo.glb", "meta.json"]);
+// Where a ship's file is: the player's own folder, else the bundled one.
+function shipFilePath(cls, file) {
+  for (const dir of shipDirs()) { const p = path.join(dir, cls, file); if (fs.existsSync(p)) return p; }
+  return null;
+}
 function shipList() {
-  let dirs = [];
-  try { dirs = fs.readdirSync(SHIPS_DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && /^[A-Za-z0-9_]{1,80}$/.test(d.name)); } catch { return []; }
-  return dirs.map((d) => {
-    const has = (f) => fs.existsSync(path.join(SHIPS_DIR, d.name, f));
+  const names = new Set();
+  for (const dir of shipDirs()) {
+    try { for (const d of fs.readdirSync(dir, { withFileTypes: true })) if (d.isDirectory() && /^[A-Za-z0-9_]{1,80}$/.test(d.name)) names.add(d.name); } catch { /* no such folder */ }
+  }
+  return [...names].sort().map((cls) => {
     let size = null;
-    try { size = JSON.parse(fs.readFileSync(path.join(SHIPS_DIR, d.name, "meta.json"), "utf8")).size_m || null; } catch { /* no size: the deck fits the picture as it is */ }
-    return { cls: d.name, top: has("top.png"), holo: has("holo.glb"), size };
+    try { size = JSON.parse(fs.readFileSync(shipFilePath(cls, "meta.json"), "utf8")).size_m || null; } catch { /* no size: the deck fits the picture as it is */ }
+    return { cls, top: Boolean(shipFilePath(cls, "top.png")), holo: Boolean(shipFilePath(cls, "holo.glb")), size };
   }).filter((s) => s.top || s.holo);
 }
 
@@ -1562,8 +1572,8 @@ const server = http.createServer((req, res) => {
   const shipFile = url.pathname.match(/^\/ships\/([A-Za-z0-9_]{1,80})\/([a-z]+\.[a-z]+)$/);
   if (shipFile) {
     if (refusePairing(req, res, url)) return;
-    const file = path.join(SHIPS_DIR, shipFile[1], shipFile[2]);
-    if (!SHIP_FILES.has(shipFile[2]) || !fs.existsSync(file)) { res.writeHead(404); res.end("not found"); return; }
+    const file = SHIP_FILES.has(shipFile[2]) ? shipFilePath(shipFile[1], shipFile[2]) : null;
+    if (!file) { res.writeHead(404); res.end("not found"); return; }
     res.writeHead(200, { "Content-Type": MIME[path.extname(file)], "Cache-Control": "no-cache" });
     res.end(fs.readFileSync(file));
     return;

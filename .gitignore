@@ -2,8 +2,10 @@
 config.json
 
 # Ship pictures made from the player's own game files (Cloud Imperium Games' property):
-# they stay on that PC, never in the repository or the installer.
+# never in the repository. The release build adds them to the installer from the separate
+# "ships-pack" download (ships-pack/ is where the build looks for it).
 ships/
+ships-pack/
 
 # Built on first run from native/keysender.cs.
 native/*.exe

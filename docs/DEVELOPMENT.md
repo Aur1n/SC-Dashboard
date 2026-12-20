@@ -603,11 +603,24 @@ and Node.js 20 or newer. `scripts/build.js`:
    [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md); set `NODE_LICENSE` if the
    build can't find Node's `LICENSE` file);
 5. signs the files when `SIGN_CMD` is set;
-6. runs Inno Setup on `installer/SC-Dashboard.iss` and writes the checksum.
+6. adds the ship models (below) and runs Inno Setup on `installer/SC-Dashboard.iss`, then
+   writes the checksum.
 
 The window runs the server hidden with `--ui` and reads its `@ui {json}` status
 lines. `npm run build -- --app`, `-- --installer` and `-- --checksum` run the
 stages separately, for signing services.
+
+### Ship models
+
+The hologram and the top-down pictures of every ship are made from the game's own files, so
+they belong to Cloud Imperium Games and are never committed. The installer carries them anyway,
+from a separate download: a release named `ships-pack` with one asset, `ships-pack.zip`, that
+holds `<entity class>/top.png`, `holo.glb` and `meta.json` for each ship. The Release workflow
+downloads it into `ships-pack/` (the `SHIPS_PACK` environment variable points the build at
+another folder), `scripts/build.js` copies it to `build/app/ships`, and the installer puts it
+in `ships/` next to the app. A ship in the player's own data folder (`%APPDATA%\SC-Dashboard\ships`)
+replaces the bundled one. Without the `ships-pack` release the installer builds, just without
+models; deleting that release is how the models are taken down, with no change to the history.
 
 ## Releasing
 

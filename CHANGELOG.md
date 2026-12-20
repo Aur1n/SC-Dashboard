@@ -10,6 +10,8 @@ before tagging a release.
 - **A rakéta típusa és hatótávja a Harcon.** Név, méret, mit követ, meddig repül és meddig fog
   be célt. A játék nem küldi el, mi van a hajón: koppints a kártyára, és jelöld be, mit
   hordasz, akár többfélét is. Hajónként megjegyzi. Amíg nem jelölsz be semmit, a gyárit mutatja.
+- **Az összes hajó 3D modellje benne van a telepítőben.** 230 hajó és jármű, az 5.0 újdonságaival
+  együtt, kézi lépés nélkül. Ha a saját gépeden készítesz egy hajót, az a beépítettet váltja.
 - **Több különkiadás kapja meg az alaphajója 3D modelljét**, például a Teach-féle hajók és az
   Apollo szintjei.
 - **A fegyverek a rendes nevükön** és méretükkel látszanak, nem a játék belső kódnevén.
