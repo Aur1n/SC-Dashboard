@@ -5,6 +5,10 @@ section becomes the notes of its
 [GitHub release](https://github.com/Aur1n/SC-Dashboard/releases), so add one
 before tagging a release.
 
+## Következő kiadás
+
+- **A Pilóta képernyő részei áthelyezhetők a szerkesztőben.** Egy üres helyére kattintva a Parts listában a részeket (például a Flight Ready-t és az Engage Quantumot) átteheted a másik oldalra, feljebb vagy lejjebb vihetsz, vagy elrejthetsz. A saját elrendezésedbe mented, a beépítettek nem változnak. A nagy hajók energia-oszlopai összenyomódnak, ha kevés a hely.
+
 ## 2.2.1-hu.33 (2026-12-20)
 
 - **A Szkennelés gomb a játék üzemmódja szerint világít** az Ipar képernyőn: akkor is, ha nem a pultról, hanem a játékban kapcsoltad be. A radarról, a kövekről és a lézerről a játék nem küld adatot.

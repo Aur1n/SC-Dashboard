@@ -100,6 +100,35 @@
   };
   const shipOn = (root, event, fn) => { if (window.DeckHolo) window.DeckHolo.whileShown(root, event, fn); };
 
+  // The parts of the screen the player can move (the layout editor's "Parts"): to the other
+  // side, up or down, or hidden. The layout keeps them as `arrange`: { left: [ids], right: [ids],
+  // hidden: [ids] }; without it every part is where it was drawn. Engage Quantum sits in the
+  // Controls page until it's given a side of its own.
+  const BLOCKS = [
+    { id: "budget", label: "Power units free", side: "left" },
+    { id: "columns", label: "Power columns", side: "left" },
+    { id: "assists", label: "Flight assists", side: "left" },
+    { id: "ready", label: "Flight Ready", side: "right" },
+    { id: "controls", label: "Controls", side: "right" },
+    { id: "engage", label: "Engage Quantum", side: "right", free: true },
+  ];
+  function arrangement(e) {
+    const a = (e && e.arrange) || {}, sides = { left: [], right: [] }, seen = new Set();
+    for (const side of ["left", "right"]) for (const id of Array.isArray(a[side]) ? a[side] : []) {
+      if (BLOCKS.some((b) => b.id === id) && !seen.has(id)) { sides[side].push(id); seen.add(id); }
+    }
+    for (const b of BLOCKS) if (!seen.has(b.id) && !b.free) sides[b.side].push(b.id);
+    return { sides, hidden: new Set(Array.isArray(a.hidden) ? a.hidden : []), engage: seen.has("engage") };
+  }
+  // Puts the drawn parts where the arrangement says: appending a part again moves it.
+  function arrange(arr, left, right, engage) {
+    const lc = [...left.children], rc = [...right.children];
+    const els = { budget: lc.slice(0, 2), columns: lc.slice(2, 4), assists: lc.slice(4), ready: rc.slice(0, 1), controls: rc.slice(1) };
+    if (engage) els.engage = [engage];
+    for (const [side, box] of [["left", left], ["right", right]]) for (const id of arr.sides[side]) for (const el of els[id] || []) box.appendChild(el);
+    for (const [id, list] of Object.entries(els)) for (const el of list) el.style.display = arr.hidden.has(id) ? "none" : "";
+  }
+
   function pilot(e, ctx) {
     const { tr, D } = ctx;
     const { w: W, h: H } = ctx.size;
@@ -124,9 +153,13 @@
       return b;
     };
 
+    const arr = arrangement(e), apart = arr.engage || arr.hidden.has("engage");
+    let engage = null;
+    if (apart) { engage = ctx.hudButton({ ...e.engage, anim: "charge" }, "std"); engage.classList.add("pl-engage"); }
     powerPart(e, ctx, left, mem, key);
     middlePart(e, ctx, mid, key);
-    rightPart(e, ctx, right, mem, key);
+    rightPart(e, ctx, right, mem, key, apart);
+    arrange(arr, left, right, engage);
     if (ctx.editing) ctx.place(root, e);
     return root;
   }
@@ -586,7 +619,7 @@
 
   // ---------- the right side ----------
 
-  function rightPart(e, ctx, box, mem, key) {
+  function rightPart(e, ctx, box, mem, key, apart) {
     const { tr } = ctx;
     box.innerHTML = `<div class="pl-ready"></div><div class="pl-tabs" role="tablist"></div><div class="pl-page"></div>`;
     const [ready, tabs, page] = box.children;
@@ -618,7 +651,7 @@
       mem.page = i; ctx.save();
       [...tabs.children].forEach((b, n) => { b.classList.toggle("on", n === i); b.setAttribute("aria-selected", String(n === i)); });
       page.innerHTML = "";
-      page.append(...e.pages[i].rows.map(row));
+      page.append(...e.pages[i].rows.filter((r) => !(apart && r === "engage")).map(row));
     };
     e.pages.forEach((p, i) => {
       const b = ctx.make("button", "pl-tab");
@@ -634,6 +667,7 @@
 
   DW.register("pilot", {
     label: "Pilot screen", category: "flight", icon: "speed", spans: { small: [12, 8], large: [12, 8] }, min: [10, 6], max: [12, 8], drag: "", screen: true,
+    blocks: BLOCKS, arrangement,
     buttons: (e) => {
       const out = [];
       (function walk(n) { if (!n || typeof n !== "object") return; if (typeof n.id === "string" && typeof n.keys === "string") { out.push([n.label, n]); return; } Object.values(n).forEach(walk); })(e);

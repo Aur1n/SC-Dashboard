@@ -641,6 +641,11 @@ mutatja a deck-et, ahogy a tableten látod, de a kattintás itt kijelöl, nem ny
   a billentyűket vagy kifejezéseket használja. A klaszter felsorolja a gombjait; nyiss meg egyet a módosításhoz.
 - A Star Citizen billentyűkiosztásához kötött gombok követik a játékbeli kiosztásodat; vedd ki a pipát a
   **Follow game keybind** mellől, ha saját billentyűt akarsz beállítani.
+- **A Pilóta képernyő részeinek áthelyezése.** Kattints a képernyő egy üres helyére: a **Parts** lista
+  mutatja a Power units, Power columns, Flight assists, Flight Ready, Controls és Engage Quantum
+  részeket. Egy részt átteszel a másik oldalra (◀ ▶), feljebb vagy lejjebb viszel (▲ ▼), vagy elrejtesz
+  (**Shown**); a **Back to the default** visszaállítja őket. Mentsd el a saját elrendezésedként; a
+  beépítettek nem változnak. A többi képernyő még nem rendezhető át.
 - A **Duplicate**, **Delete**, **Undo** és **Redo** az eszköztáron van.
 
 Az SC-Dashboard 2.0-val készült elrendezések megtartják a szabad elhelyezést, és a régi módon nyílnak meg;

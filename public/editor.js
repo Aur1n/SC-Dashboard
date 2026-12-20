@@ -1826,6 +1826,7 @@
     const def = Widgets && Widgets.get(e.type);
     if (isControl(e) && !def) { renderControlProps(side, e); side.append(labelsField(e, "item")); gridProps(side, at); return; }
     if (def && def.hint) side.append(make("div", { className: "hint", textContent: def.hint }));
+    if (def && def.arrangement) renderBlocks(side, e, def);
     if ("label" in e || "title" in e || "text" in e) {
       const k = "label" in e ? "label" : "title" in e ? "title" : "text";
       side.append(field(k === "text" ? "Text" : "Label", textInput(e[k], (v) => { e[k] = v; side.querySelector("h2").textContent = v || typeName(e); })));
@@ -1842,6 +1843,48 @@
     }
     side.append(labelsField(e, "item"));
     gridProps(side, at);
+  }
+
+  // The parts of a screen (Pilot screen): each one to the other side, up or down, or hidden.
+  // The layout keeps the order as `arrange`; the deck draws it (pilot.js, arrange()).
+  function renderBlocks(side, e, def) {
+    const arr = def.arrangement(e), box = make("div", { className: "blocks" });
+    const rows = [];
+    for (const s of ["left", "right"]) for (const id of arr.sides[s]) rows.push({ id, side: s });
+    if (!arr.engage && def.blocks.some((b) => b.id === "engage")) rows.push({ id: "engage", side: "right", inControls: true });
+    const name = (id) => (def.blocks.find((b) => b.id === id) || {}).label || id;
+    const edit = (mutate) => () => {
+      snapshot();
+      const n = { left: [...arr.sides.left], right: [...arr.sides.right], hidden: [...arr.hidden] };
+      mutate(n);
+      e.arrange = n;
+      redraw(); renderProps(); renderLibrary();
+    };
+    // Next to the other parts that came over, else right after the side's first part.
+    const to = (id, s) => (n) => {
+      n.left = n.left.filter((x) => x !== id); n.right = n.right.filter((x) => x !== id);
+      const own = (x) => (def.blocks.find((b) => b.id === x) || {}).side;
+      let at = 1;
+      n[s].forEach((x, i) => { if (i > 0 && own(x) !== s) at = i + 1; });
+      n[s].splice(Math.min(at, n[s].length), 0, id);
+    };
+    const swap = (id, s, by) => (n) => { const l = n[s], i = l.indexOf(id); if (i >= 0 && l[i + by]) [l[i], l[i + by]] = [l[i + by], l[i]]; };
+    for (const r of rows) {
+      const i = r.inControls ? -1 : arr.sides[r.side].indexOf(r.id), count = arr.sides[r.side].length;
+      const line = make("div", { className: `block${arr.hidden.has(r.id) ? " off" : ""}` });
+      line.append(make("span", { className: "bname", textContent: `${name(r.id)} · ${r.inControls ? "in Controls" : r.side}` }));
+      const btn = (text, title, mutate, off) => { const b = make("button", { type: "button", textContent: text, title, disabled: Boolean(off) }); b.addEventListener("click", edit(mutate)); return b; };
+      line.append(btn("◀", "To the left side", to(r.id, "left"), r.side === "left" && !r.inControls), btn("▶", "To the right side", to(r.id, "right"), r.side === "right" && !r.inControls),
+        btn("▲", "Higher", swap(r.id, r.side, -1), i <= 0), btn("▼", "Lower", swap(r.id, r.side, 1), i < 0 || i >= count - 1));
+      const shown = make("label"), cb = make("input", { type: "checkbox", checked: !arr.hidden.has(r.id) });
+      cb.addEventListener("change", edit((n) => { n.hidden = n.hidden.includes(r.id) ? n.hidden.filter((x) => x !== r.id) : [...n.hidden, r.id]; }));
+      shown.append(cb, document.createTextNode("Shown"));
+      line.append(shown);
+      box.append(line);
+    }
+    const reset = make("button", { type: "button", textContent: "Back to the default", disabled: !e.arrange });
+    reset.addEventListener("click", () => { snapshot(); delete e.arrange; redraw(); renderProps(); renderLibrary(); });
+    side.append(field("Parts", box, "Move a part to the other side, up or down, or hide it. Engage Quantum starts inside Controls: give it a side to take it out."), reset);
   }
 
   // A control: its label, size and steps, and its buttons, each opened to edit like any button.
