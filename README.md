@@ -226,6 +226,8 @@ going again; your settings are kept.
 
 ### The app window
 
+<img src="docs/app-window.png" alt="The SC-Dashboard window: the QR code, address and pairing code, telemetry of tablets and presses, voice status and settings" width="460" align="right">
+
 
 The window shows the QR code, address and pairing code, and live telemetry: how
 many tablets are connected, where keys go, and the presses of the last minute,
@@ -248,6 +250,8 @@ stands still if Windows' "Show animations" is off).
   day, and shows **What's new** and **Update now**, which installs it and keeps
   your settings. [CHANGELOG.md](CHANGELOG.md) lists every
   version's changes.
+
+<br clear="right">
 
 ### Keybinds
 
