@@ -1,11 +1,11 @@
 # Changelog
 
-What changed in each version of SpoolUp, newest first. Each version's
+What changed in each version of SC-Dashboard, newest first. Each version's
 section becomes the notes of its
-[GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
+[GitHub release](https://github.com/Aur1n/SC-Dashboard/releases), so add one
 before tagging a release.
 
-## Kiadatlan
+## 2.2.1-hu.31 (2026-12-20)
 
 - **A hajómodellek külön telepítőben jönnek.** A fő telepítő már nem tartalmaz semmit, ami a
   Cloud Imperium Games tulajdona, így később kódaláírható. A modelleket a kiadás
@@ -15,6 +15,7 @@ before tagging a release.
 - **Az elrendezés-szerkesztőben látszik a hajó hologramja** a Pilot és a Harc képernyőn, a hajó
   hologram panelen pedig szintén (eddig üres hely volt). A szerkesztőben csak rajzolódik, kattintásra
   kijelöli a panelt, és nem nyom gombot.
+- **Teljes magyar leírás a GitHubon:** a `README.hu.md` a használat minden részét magyarul tartalmazza, és a README tetejéről elérhető.
 - **A weboldal letöltőgombja** ennek a projektnek a kiadásait nézi.
 
 ## 2.2.1-hu.30 (2026-12-20)

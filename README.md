@@ -23,6 +23,10 @@
   <a href="https://github.com/Aur1n/SC-Dashboard/releases/latest"><b>⬇&nbsp;Letöltés Windowsra / Download for Windows</b></a>
 </p>
 
+<p align="center">
+  🇭🇺 <a href="README.hu.md"><b>A teljes leírás magyarul: README.hu.md</b></a> · 🇬🇧 This page is the full description in English.
+</p>
+
 ## Képernyők / Screens
 
 Hat képernyő, mindegyik egy tabletre szabva, alul egy sávval váltasz köztük. A lámpák, a pajzsok, az energia és a
