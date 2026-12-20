@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.jpg" alt="SC-Dashboard: turn any tablet or phone into a touch control panel for Star Citizen" width="100%">
+  <img src="docs/screens/pilot.jpg" alt="SC-Dashboard Pilot screen: the ship's hologram inside its shield ring, speed and altitude, reactor power units, flight controls" width="100%">
 </p>
 
 <p align="center">
@@ -9,31 +9,42 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/Aur1n/SC-Dashboard?style=for-the-badge&color=4fb3ff&labelColor=0b1726"></a>
 </p>
 
-> **SC-Dashboard** a [SpoolUp](https://github.com/xattribution/SpoolUp) magyar nyelvű forkja: magyar felület a tableten és az appablakban, összekapcsolt gombfények, és a frissítések ebből a tárolóból jönnek. Az alábbi leírás a SpoolUp dokumentációja az új névvel; a változásokat a [CHANGELOG](CHANGELOG.md) sorolja.
+<h1 align="center">SC-Dashboard</h1>
 
-<h3 align="center">Turn any tablet or phone into a touch control panel for Star Citizen.</h3>
+<h3 align="center">Egy tablet vagy telefon, mint a Star Citizen vezérlőpultja.<br>Turn a tablet or phone into a control deck for Star Citizen.</h3>
 
 <p align="center">
-  A HUD-style button deck in your tablet's browser, where every button presses real keys on your gaming PC.<br>
-  Free and open source. The tablet uses its browser, or the SpoolUp app on Android.
+  Egy HUD-stílusú gombpult a tablet böngészőjében, amelynek minden gombja a játék gépén nyom le valódi billentyűket,
+  és a játék telemetriájából élőben mutatja a hajód állapotát.<br>
+  Ingyenes és nyílt forráskódú. A felület magyar, angol, spanyol, francia és német.
 </p>
 
 <p align="center">
-  <a href="https://github.com/Aur1n/SC-Dashboard/releases/latest"><b>⬇&nbsp;Download for Windows</b></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://xattribution.github.io/SpoolUp/try/"><b>▶&nbsp;Try it in your browser</b></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://xattribution.github.io/SpoolUp/"><b>Website</b></a>
+  <a href="https://github.com/Aur1n/SC-Dashboard/releases/latest"><b>⬇&nbsp;Letöltés Windowsra / Download for Windows</b></a>
 </p>
 
-<p align="center">
-  <img src="docs/demo.png" alt="The deck in action: landing gear, shields, flight ready and a quantum charge, then switching to the Drake theme" width="100%">
-</p>
+## Képernyők / Screens
+
+Hat képernyő, mindegyik egy tabletre szabva, alul egy sávval váltasz köztük. Mindegyik a játék élő
+telemetriájából dolgozik: a hajó hologramja, a pajzsok, az energia, a célpontok és a rakéták a játék állapotát mutatják.
+Az összes hajó 3D modellje benne van a telepítőben.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screens/fight.jpg" alt="Fight screen: the ship from above with the side you're hit from, target wheel, pinned targets, guns and missiles with type and range"><br><b>Harc / Fight</b>: honnan lőnek, célpontok, fegyverek, rakéták típussal és hatótávval</td>
+<td width="50%"><img src="docs/screens/industry.jpg" alt="Industry screen: mining and salvage controls with the laser power slider"><br><b>Ipar / Industry</b>: bányászat és mentés, lézer ereje, modulok</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screens/systems.jpg" alt="Systems screen: warning lamps, power, flight computer, your ship and the game's performance"><br><b>Rendszer / Systems</b>: figyelmeztető lámpák, áram, repülőgép-számítógép, a gép és a szerver adatai</td>
+<td width="50%" valign="top"><b>Pilóta, Gyalog, Beszéd</b><br><br>A <b>Pilóta</b> képernyő a fenti kép. A <b>Gyalog</b> képernyőn az életed, az oxigénod és a készleted látszik, a <b>Beszéd</b> képernyőn a hangcsatornák, a gesztusok és a követett küldetés.<br><br>Tizenkét gyártói téma (RSI, Drake, Anvil, Origin és a többi) és éjszakai mód.</td>
+</tr>
+</table>
 
 > [!NOTE]
-> Fan project. Not affiliated with or endorsed by Cloud Imperium Games. Star
-> Citizen and the manufacturer names belong to their owners; the emblems here
-> are original designs, not the companies' logos.
+> SC-Dashboard eredetileg a [SpoolUp](https://github.com/xattribution/SpoolUp) forkja volt (MIT licenc), de azóta saját projekt: saját képernyők, a játék telemetriájának használata, magyar felület, és a frissítések ebből a tárolóból jönnek. Az alábbi dokumentáció egy része a SpoolUpból származik; a változásokat a [CHANGELOG](CHANGELOG.md) sorolja.
+>
+> Fan project. Not affiliated with or endorsed by Cloud Imperium Games. Star Citizen and the manufacturer names belong to their owners; the emblems here are original designs, not the companies' logos. The ship models in the installer are made from the game's own files and belong to Cloud Imperium Games.
+
 
 **Contents:** [Features](#features) · [Get started](#get-started) ·
 [Troubleshooting](#troubleshooting) · [Using SC-Dashboard](#using-spoolup) ·
@@ -222,7 +233,7 @@ Another program (or another copy of SC-Dashboard) uses that port. Open
 
 The details are saved in `crash.log` in the Settings folder
 (`%APPDATA%\TabletDeck`). Please
-[open an issue](https://github.com/xattribution/SpoolUp/issues) and attach
+[open an issue](https://github.com/Aur1n/SC-Dashboard/issues) and attach
 that file. Meanwhile, the previous version's installer on the
 [releases page](https://github.com/Aur1n/SC-Dashboard/releases) gets you
 going again; your settings are kept.
@@ -609,7 +620,7 @@ you can check its buttons and keys first; **Save** then adds it to your layouts
 with the same checks as your own edits. A layout presses whatever keys its
 buttons say, so only import files from people you trust. Made one others might
 like? Share it with a
-[layout idea](https://github.com/xattribution/SpoolUp/issues/new?template=layout_idea.yml).
+[layout idea](https://github.com/Aur1n/SC-Dashboard/issues/new?template=layout_idea.yml).
 
 ### Voice commands
 
@@ -730,7 +741,7 @@ translated. Some things stay as they are: Star Citizen's own terms (Quantum,
 SCM, NAV, VTOL, mobiGlas), voice commands (Windows' speech recognition listens
 for English), the labels of layouts you made yourself, and the log in the
 window. The translations were made with AI; if something reads wrong in your
-language, please say so on [GitHub](https://github.com/xattribution/SpoolUp/issues/new/choose).
+language, please say so on [GitHub](https://github.com/Aur1n/SC-Dashboard/issues/new/choose).
 
 ### Stream Deck
 
@@ -843,7 +854,7 @@ install it.
   port and SC-Dashboard's version.
 - Ideas, problems or a layout to share? **Feedback & ideas** in the window's
   System panel, at the bottom of Deck settings on the tablet, or the
-  [issue forms](https://github.com/xattribution/SpoolUp/issues/new/choose).
+  [issue forms](https://github.com/Aur1n/SC-Dashboard/issues/new/choose).
 - Found a security problem? Please report it privately; see
   [SECURITY.md](SECURITY.md).
 - [Code signing policy](CODE_SIGNING.md): who builds and signs releases, and how.
@@ -863,7 +874,7 @@ generated with XcodeGen on a Mac; building and the App Store in
 SC-Dashboard is [MIT licensed](LICENSE); the third-party software it ships is
 listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Contributions and
 layout ideas are welcome; please
-[open an issue](https://github.com/xattribution/SpoolUp/issues/new/choose) first
+[open an issue](https://github.com/Aur1n/SC-Dashboard/issues/new/choose) first
 for bigger changes.
 
 <p align="center"><sub>Fan project. Not affiliated with or endorsed by Cloud Imperium Games.</sub></p>

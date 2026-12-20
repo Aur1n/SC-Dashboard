@@ -5,8 +5,9 @@ section becomes the notes of its
 [GitHub release](https://github.com/xattribution/SpoolUp/releases), so add one
 before tagging a release.
 
-## Következő kiadás
+## 2.2.1-hu.30 (2026-12-20)
 
+- **Új leírás és képernyőképek** a GitHub-oldalon: saját kinézettel, a mostani képernyőkkel.
 - **A rakéta típusa és hatótávja a Harcon.** Név, méret, mit követ, meddig repül és meddig fog
   be célt. A játék nem küldi el, mi van a hajón: koppints a kártyára, és jelöld be, mit
   hordasz, akár többfélét is. Hajónként megjegyzi. Amíg nem jelölsz be semmit, a gyárit mutatja.
