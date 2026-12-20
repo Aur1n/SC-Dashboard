@@ -61,10 +61,8 @@ különben a gombok csak azt mutatják, amit megnyomtál. A telepítő 230 hajó
 Landing, power management, quantum, operator modes, shields, targeting,
 salvage, mining, doors, comms, emotes and more, on a HUD that fits your
 screen: one panel at a time on a phone, two halves on a tablet, and wide
-dashboards. **New in 2.2:** battle alerts from the game's log (hits, who
-fired, your ship's state and your kills), 25 more buttons on the game's
-default keys, no more stuck keys, and an Android app that finds your PC by
-itself. In Magyar, English, Español, Français or Deutsch.
+dashboards. Six full screens for a tablet held sideways: Pilot, Fight, Industry, On foot, Talk
+and Systems. In Magyar, English, Español, Français or Deutsch.
 
 </td>
 <td width="50%" valign="top">
@@ -117,6 +115,19 @@ start with Windows, and updates with one click.
 
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top">
+
+### 📡 Live from the game
+With the game's own telemetry on, the deck shows what Star Citizen says, not what you pressed: which
+systems have power, gear, doors, flight assists, NAV or Quantum, the shields' charge on each face, speed,
+altitude, G-load, fuel and hull, every gun with its size, the decoys left, an incoming missile, your
+health and oxygen on foot, and the numbers of your PC and the server. The ship's hologram and
+colors follow the ship you sit in. Battle alerts (hits, who fired, your kills) come from the
+game's log. [More](#the-games-own-state-telemetry)
+
+</td>
+</tr>
 </table>
 
 ## Get started
@@ -134,12 +145,9 @@ same Wi-Fi**.
 3. **Open SC-Dashboard** from the Start menu. Its window shows a QR code, an
    address like `http://192.168.1.20:8765` and a pairing code.
 4. **Pair your tablet:** scan the QR code with its camera, or open the address
-   and type the code. Use "Add to Home Screen" for a full-screen app. On
-   Android you can use the **SpoolUp app** instead (built from `android/`; it
-   isn't part of this project's releases): it lists the SC-Dashboard PCs on your network by itself,
-   takes the QR code or the address, and opens the deck full screen with the
-   screen kept on and a haptic tick on every press. See
-   [docs/ANDROID.md](docs/ANDROID.md).
+   and type the code. Use "Add to Home Screen" for a full-screen app. (The
+   Android and iPhone apps in `android/` and `ios/` come from the original
+   project, and this project doesn't release them; the browser is enough.)
 5. **Fly.** Click into Star Citizen. Buttons only press keys while the game is
    the window in front; otherwise the tablet shows "Star Citizen not focused"
    and the button flashes red.
@@ -390,7 +398,7 @@ panel you choose.
 Some controls are drawn like hardware, in each maker's own style. Each one
 still presses one key at a time, through the same focus check as a button.
 
-**Cockpit clusters** (new in 2.1) put related controls into one instrument you
+**Cockpit clusters** put related controls into one instrument you
 can place on any panel or dashboard:
 
 - **Shields** have no words: the ship from above with an arc on each face, a
@@ -466,22 +474,41 @@ settings (on each device) or with `"gameLog": false` in `config.json`.
 
 ### The game's own state (telemetry)
 
-Star Citizen can stream its ship state to programs on the same PC. SC-Dashboard
-reads it when it's on, and then the lights show what the game says rather
-than what SC-Dashboard pressed: power, weapons, thrusters, shields, life
-support, coolers, gear, VTOL, flight assists, lights, doors and NAV / Quantum mode, even
-when you switch them with the mouse or a joystick. The status line on the deck
-shows the ship you sit in, and the shield cluster's segments show each face's
-charge. The MFD tablets' ATC button reads **Request
-Takeoff** while you're landed and **Request Landing** in flight. It's read only: SC-Dashboard
-sends the game no action through it, and when it's off or a patch changes it,
-the deck works as before.
+Star Citizen can stream its state to programs on the same PC. SC-Dashboard reads it when you've
+set it up (see [Game telemetry](#game-telemetry) under Settings), and then the deck shows what
+the game says instead of what SC-Dashboard pressed. It is read only: SC-Dashboard sends the game
+no action through it, and when it's off, or a patch changes it, the deck works as before, from
+what you pressed.
 
-The MFD layouts' **Flight** and **Landing** panels also draw flight instruments from
-it: speed, heading, altitude, G-load, boost, fuel, hull, and in quantum travel the
-destination and time left. The top bar of any grid layout shows where you are, whose
-law holds there and armistice zones, where it has the room. What your ship or place doesn't have
-reads as a dash. In your own layouts, add **Flight instruments** in the layout editor.
+**What it shows:**
+
+- **The ship:** its name and class (the hologram and top-down picture, the maker's theme with
+  **The ship's colors**), which systems have power (power, weapons, thrusters, shields, coolers,
+  radar, life support), gear, VTOL, lights, doors, flight assists and the other settings of the
+  flight computer and the gunsight, NAV or Quantum mode, the quantum drive (spooling, target lock),
+  boost, and the warning lamps. These lights follow the game even when you switch something with the
+  mouse or a joystick.
+- **Flight:** speed, heading, altitude, vertical speed, G-load, boost, fuel, hull, and each shield
+  face's charge (to the nearest 5 %). In quantum travel the destination and the time left. The top bar
+  of the grid layouts shows where you are, whose law holds there and armistice zones.
+- **Weapons:** every gun with its name and size and whether it's armed, the decoys and noise
+  left, locked gimbals and staggered fire, and an incoming missile (shown on every screen).
+- **You:** on foot, your health, oxygen, pulse, food, water, body and outside temperature,
+  whether the air is breathable, radiation and your CrimeStat; your seat and role; the contract you
+  track and its time left; and your balance, for a few seconds after you ask.
+- **The game and the server:** frames per second, frame time, video memory, ping, packet loss
+  and the server's own numbers, on the Systems screen.
+- **Your mode:** being on foot, in the seat, mining or salvaging, for **Follow what you do** below.
+
+**What the game doesn't tell**, so the deck says so or leaves it out: how much charge or ammo a gun
+has left (its lamp only says whether it's armed), which missiles you carry, which heads are
+firing while you mine or salvage, whether Flight Ready is on, and how many of the pinned targets
+are set. Those parts show what you tapped on the deck. The deck also leaves out your name from the stream, since
+a tablet is often in view of a camera.
+
+The **ATC** button on the MFD tablets reads **Request Takeoff** while you're landed and **Request
+Landing** in flight. In your own layouts, add **Flight instruments** in the layout editor to get the
+flight numbers.
 
 The **Pilot screen** layout's power columns have one block per power unit the ship's systems
 can take, as it's sold. Tap above or below the level for one unit, or drag. The game
@@ -510,13 +537,8 @@ of the maker of the ship you're in, and **Follow what you do** turns to the On f
 screen when you get out, mine or salvage, and back. An incoming missile shows on every screen.
 Your balance shows on the Systems screen only for a few seconds after you tap it.
 
-Since Star Citizen 5.0 the game asks for a passphrase. To set it up, once:
-
-1. In the game, open **Options > Comms, FOIP, VR & Head Tracking**, scroll to
-   the end and set **Game Telemetry** to **Yes**.
-2. Click **Game Telemetry Passphrase** to copy it.
-3. In the SC-Dashboard window, open **Settings → Star Citizen**, paste it under
-   **Game telemetry passphrase** and click **Save**.
+Since Star Citizen 5.0 the game asks for a passphrase. The steps to set it up, once, are under
+[Game telemetry](#game-telemetry) in Settings.
 
 The line beside the field says whether it's live, with your ship's name, or
 whether the game refused the passphrase. The passphrase stays the same until you
@@ -848,10 +870,9 @@ installer, releasing and code signing are in
 **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)**. Changes per version are in
 [CHANGELOG.md](CHANGELOG.md).
 
-The phone and tablet apps are in `android/` (Kotlin; building, signing and
-Google Play in [docs/ANDROID.md](docs/ANDROID.md)) and `ios/` (SwiftUI,
-generated with XcodeGen on a Mac; building and the App Store in
-[docs/IOS.md](docs/IOS.md)). Both open the same deck the browser gets.
+`android/` and `ios/` hold the phone and tablet apps of the original project
+([docs/ANDROID.md](docs/ANDROID.md), [docs/IOS.md](docs/IOS.md)). They open the same
+deck the browser gets, and this project doesn't build or release them.
 
 SC-Dashboard is [MIT licensed](LICENSE); the third-party software it ships is
 listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Contributions and
