@@ -5,7 +5,7 @@ section becomes the notes of its
 [GitHub release](https://github.com/Aur1n/SC-Dashboard/releases), so add one
 before tagging a release.
 
-## Következő kiadás
+## 2.2.1-hu.35 (2026-12-20)
 
 - **A Pilóta képernyő a szerkesztőben húzható és méretezhető részekből áll.** Az energia-oszlopok, a repülési segédek, az iránytű, a Flight Ready, az Engage Quantum és a vezérlők külön elemek: Pin módban egérrel húzhatók, a sarkuknál fogva átméretezhetők. A Controls kijelölésekor a lapjai szerkeszthetők: átnevezhetők, törölhetők (például a Landing), és a gombok átrakhatók közöttük. A régebben elmentett saját Pilóta-elrendezések változatlanul működnek.
 
