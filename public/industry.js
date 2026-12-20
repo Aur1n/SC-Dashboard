@@ -136,7 +136,7 @@
     changeReset.addEventListener("click", () => { if (ctx.editing || ctx.swiping()) return; moneyBase = moneyNow; put(changeValue, has(moneyNow) ? `${whole(0)} aUEC` : "—"); });
     const modes = mid.querySelector(".pl-modes"), [shieldsN, hullN] = mid.querySelectorAll(".pl-n b"), tanks = [...mid.querySelectorAll(".pl-tanks > div")];
     modes.append(...e.modes.map((d) => key(d, { cls: "pl-mode" })));
-    const pane = (i) => { stage.dataset.pane = i ? "salvage" : "mining"; [...modes.children].forEach((b, n) => b.classList.toggle("sel", n === i)); };
+    const pane = (i) => { stage.dataset.pane = i ? "salvage" : "mining"; for (const s of DW.pilot.hostStages(e.id)) s.dataset.pane = stage.dataset.pane; [...modes.children].forEach((b, n) => b.classList.toggle("sel", n === i)); };
     const turnTo = (i) => { if (i >= 0) { mem.pane = i; ctx.save(); pane(i); } clear(); letGo(); paint(); };
     e.modes.forEach((d, i) => ctx.follow(d.id, () => turnTo(i)));
     pane(mem.pane === 1 ? 1 : 0);
@@ -284,4 +284,11 @@
     buttons: (e) => DW.get("pilot").buttons(e),
     render: industry,
   });
+
+  // The screen as items of the layout (layouts/*.json): see splitScreen in pilot.js.
+  DW.pilot.splitScreen({ screen: "industry", build: industry, category: "mining", icon: "mining", blocks: [
+    { id: "left", label: "Industry: laser and left head", section: "left", from: 0, to: -1, span: [3, 8] },
+    { id: "ship", label: "Industry: ship", section: "mid", from: 0, to: -1, span: [6, 8] },
+    { id: "right", label: "Industry: modules and right head", section: "right", from: 0, to: -1, span: [3, 8] }
+  ] });
 })();

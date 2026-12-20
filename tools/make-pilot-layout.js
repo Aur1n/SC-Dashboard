@@ -226,13 +226,28 @@ const pilotParts = [
   { type: "pilot-engage", id: "pt-engage", label: "Engage Quantum", at: [9, 1], span: [3, 1], engage: pilot.engage },
   { type: "pilot-controls", id: "pt-controls", label: "Controls", at: [9, 2], span: [3, 6], keys: pilot.keys, gear: pilot.gear, eject: pilot.eject, pages },
 ];
+// The other screens the same way: the first item holds the screen's buttons and builds it, the
+// others (`of`) show other parts of it. [id, label, column, row, columns, rows] in the panel's
+// 12 columns by 8 rows; public/*.js (splitScreen) says which of the screen's parts each one shows.
+function split(screen, data, blocks) {
+  return blocks.map(([id, label, c, r, w, h], i) => (i === 0
+    ? { ...data, type: `${screen}-${id}`, label, at: [c, r], span: [w, h] }
+    : { type: `${screen}-${id}`, id: `${data.id}-${id}`, of: data.id, label, at: [c, r], span: [w, h] }));
+}
+const parts = {
+  fight: [["target", "Target", 0, 0, 3, 4], ["pinned", "Pinned targets", 0, 4, 3, 3], ["hits", "Last hits", 0, 7, 3, 1], ["ship", "Ship", 3, 0, 6, 8], ["defense", "Defense", 9, 0, 3, 3], ["missiles", "Missiles", 9, 3, 3, 3], ["aids", "Aids", 9, 6, 3, 2]],
+  industry: [["left", "Laser and left head", 0, 0, 3, 8], ["ship", "Ship", 3, 0, 6, 8], ["right", "Modules and right head", 9, 0, 3, 8]],
+  onfoot: [["weapons", "Weapons", 0, 0, 3, 5], ["supplies", "Supplies", 0, 5, 3, 3], ["figure", "You", 3, 0, 6, 8], ["helmet", "Helmet and light", 9, 0, 3, 2], ["items", "Items", 9, 2, 3, 4], ["rescue", "Rescue", 9, 6, 3, 2]],
+  talk: [["voice", "Voice", 0, 0, 3, 4], ["invites", "Invites", 0, 4, 3, 2], ["calls", "Calls", 0, 6, 3, 2], ["emotes", "Emotes", 3, 0, 6, 8], ["contract", "Tracked contract", 9, 0, 3, 3], ["place", "Where you are", 9, 3, 3, 3], ["more", "More", 9, 6, 3, 2]],
+  systems: [["warning", "Warning panel", 0, 0, 3, 3], ["power", "Has power", 0, 3, 3, 2], ["gauges", "Gauges", 0, 5, 3, 1], ["moving", "Moving parts", 0, 6, 3, 2], ["flight", "Flight computer", 3, 0, 6, 5], ["sight", "Gunsight", 3, 5, 6, 3], ["you", "You", 9, 0, 3, 3], ["pc", "Your PC", 9, 3, 3, 3], ["server", "Server", 9, 6, 3, 2]],
+};
 const panels = {
   pilot: { title: "Pilot screen", tab: "Pilot", cols: 12, wide: true, elements: pilotParts.map((p) => own("pt", p)) },
-  fight: { title: "Fight screen", tab: "Fight", cols: 12, wide: true, elements: [own("fg", fight)] },
-  industry: { title: "Industry screen", tab: "Industry", cols: 12, wide: true, elements: [own("in", industry)] },
-  onfoot: { title: "On foot screen", tab: "On foot", cols: 12, wide: true, elements: [own("of", onfoot)] },
-  talk: { title: "Talk screen", tab: "Talk", cols: 12, wide: true, elements: [own("tk", talk)] },
-  systems: { title: "Systems screen", tab: "Systems", cols: 12, wide: true, elements: [own("sy", systems)] },
+  fight: { title: "Fight screen", tab: "Fight", cols: 12, wide: true, elements: split("fight", own("fg", fight), parts.fight) },
+  industry: { title: "Industry screen", tab: "Industry", cols: 12, wide: true, elements: split("industry", own("in", industry), parts.industry) },
+  onfoot: { title: "On foot screen", tab: "On foot", cols: 12, wide: true, elements: split("onfoot", own("of", onfoot), parts.onfoot) },
+  talk: { title: "Talk screen", tab: "Talk", cols: 12, wide: true, elements: split("talk", own("tk", talk), parts.talk) },
+  systems: { title: "Systems screen", tab: "Systems", cols: 12, wide: true, elements: split("systems", own("sy", systems), parts.systems) },
 };
 
 const eol = hudText.includes("\r\n") ? "\r\n" : "\n";

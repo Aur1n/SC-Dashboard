@@ -108,4 +108,17 @@
     label: "Systems screen", category: "systems", icon: "power", spans: { small: [12, 8], large: [12, 8] }, min: [10, 6], max: [12, 8], drag: "", screen: true,
     buttons: (e) => DW.get("pilot").buttons(e), render: systems,
   });
+
+  // The screen as items of the layout (layouts/*.json): see splitScreen in pilot.js.
+  DW.pilot.splitScreen({ screen: "systems", build: systems, category: "systems", icon: "power", blocks: [
+    { id: "warning", label: "Systems: warning panel", section: "left", from: 0, to: 1, span: [3, 3] },
+    { id: "power", label: "Systems: has power", section: "left", from: 2, to: 3, span: [3, 2] },
+    { id: "gauges", label: "Systems: gauges", section: "left", from: 4, to: 4, span: [3, 1] },
+    { id: "moving", label: "Systems: moving parts", section: "left", from: 5, to: 6, span: [3, 2] },
+    { id: "flight", label: "Systems: flight computer", section: "mid", from: 0, to: 1, span: [6, 5] },
+    { id: "sight", label: "Systems: gunsight", section: "mid", from: 2, to: 3, span: [6, 3] },
+    { id: "you", label: "Systems: you", section: "right", from: 0, to: 2, span: [3, 3] },
+    { id: "pc", label: "Systems: your PC", section: "right", from: 3, to: 4, span: [3, 3] },
+    { id: "server", label: "Systems: server", section: "right", from: 5, to: 8, span: [3, 2] }
+  ] });
 })();

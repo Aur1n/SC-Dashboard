@@ -128,15 +128,15 @@
       "wide": true,
       "elements": [
         {
-          "type": "industry",
+          "type": "industry-left",
           "id": "in-screen",
-          "label": "Industry screen",
+          "label": "Laser and left head",
           "at": [
             0,
             0
           ],
           "span": [
-            12,
+            3,
             8
           ],
           "modes": [
@@ -531,6 +531,34 @@
               "mode": "tap"
             }
           }
+        },
+        {
+          "type": "industry-ship",
+          "id": "in-screen-ship",
+          "of": "in-screen",
+          "label": "Ship",
+          "at": [
+            3,
+            0
+          ],
+          "span": [
+            6,
+            8
+          ]
+        },
+        {
+          "type": "industry-right",
+          "id": "in-screen-right",
+          "of": "in-screen",
+          "label": "Modules and right head",
+          "at": [
+            9,
+            0
+          ],
+          "span": [
+            3,
+            8
+          ]
         }
       ]
     },
@@ -541,16 +569,16 @@
       "wide": true,
       "elements": [
         {
-          "type": "onfoot",
+          "type": "onfoot-weapons",
           "id": "ft-screen",
-          "label": "On foot screen",
+          "label": "Weapons",
           "at": [
             0,
             0
           ],
           "span": [
-            12,
-            8
+            3,
+            5
           ],
           "guns": [
             {
@@ -745,6 +773,76 @@
             "scAction": "downedRevivalRequest",
             "mode": "hold"
           }
+        },
+        {
+          "type": "onfoot-supplies",
+          "id": "ft-screen-supplies",
+          "of": "ft-screen",
+          "label": "Supplies",
+          "at": [
+            0,
+            5
+          ],
+          "span": [
+            3,
+            3
+          ]
+        },
+        {
+          "type": "onfoot-figure",
+          "id": "ft-screen-figure",
+          "of": "ft-screen",
+          "label": "You",
+          "at": [
+            3,
+            0
+          ],
+          "span": [
+            6,
+            8
+          ]
+        },
+        {
+          "type": "onfoot-helmet",
+          "id": "ft-screen-helmet",
+          "of": "ft-screen",
+          "label": "Helmet and light",
+          "at": [
+            9,
+            0
+          ],
+          "span": [
+            3,
+            2
+          ]
+        },
+        {
+          "type": "onfoot-items",
+          "id": "ft-screen-items",
+          "of": "ft-screen",
+          "label": "Items",
+          "at": [
+            9,
+            2
+          ],
+          "span": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "onfoot-rescue",
+          "id": "ft-screen-rescue",
+          "of": "ft-screen",
+          "label": "Rescue",
+          "at": [
+            9,
+            6
+          ],
+          "span": [
+            3,
+            2
+          ]
         }
       ]
     },
@@ -755,16 +853,16 @@
       "wide": true,
       "elements": [
         {
-          "type": "talk",
+          "type": "talk-voice",
           "id": "tk-screen",
-          "label": "Talk screen",
+          "label": "Voice",
           "at": [
             0,
             0
           ],
           "span": [
-            12,
-            8
+            3,
+            4
           ],
           "ptt": {
             "id": "cm-ptt",
@@ -1140,6 +1238,90 @@
               "color": "red"
             }
           ]
+        },
+        {
+          "type": "talk-invites",
+          "id": "tk-screen-invites",
+          "of": "tk-screen",
+          "label": "Invites",
+          "at": [
+            0,
+            4
+          ],
+          "span": [
+            3,
+            2
+          ]
+        },
+        {
+          "type": "talk-calls",
+          "id": "tk-screen-calls",
+          "of": "tk-screen",
+          "label": "Calls",
+          "at": [
+            0,
+            6
+          ],
+          "span": [
+            3,
+            2
+          ]
+        },
+        {
+          "type": "talk-emotes",
+          "id": "tk-screen-emotes",
+          "of": "tk-screen",
+          "label": "Emotes",
+          "at": [
+            3,
+            0
+          ],
+          "span": [
+            6,
+            8
+          ]
+        },
+        {
+          "type": "talk-contract",
+          "id": "tk-screen-contract",
+          "of": "tk-screen",
+          "label": "Tracked contract",
+          "at": [
+            9,
+            0
+          ],
+          "span": [
+            3,
+            3
+          ]
+        },
+        {
+          "type": "talk-place",
+          "id": "tk-screen-place",
+          "of": "tk-screen",
+          "label": "Where you are",
+          "at": [
+            9,
+            3
+          ],
+          "span": [
+            3,
+            3
+          ]
+        },
+        {
+          "type": "talk-more",
+          "id": "tk-screen-more",
+          "of": "tk-screen",
+          "label": "More",
+          "at": [
+            9,
+            6
+          ],
+          "span": [
+            3,
+            2
+          ]
         }
       ]
     },
@@ -1150,16 +1332,16 @@
       "wide": true,
       "elements": [
         {
-          "type": "systems",
+          "type": "systems-warning",
           "id": "sy-screen",
-          "label": "Systems screen",
+          "label": "Warning panel",
           "at": [
             0,
             0
           ],
           "span": [
-            12,
-            8
+            3,
+            3
           ],
           "flight": [
             {
@@ -1401,6 +1583,118 @@
               "key": "convergence",
               "label": "Fixed convergence"
             }
+          ]
+        },
+        {
+          "type": "systems-power",
+          "id": "sy-screen-power",
+          "of": "sy-screen",
+          "label": "Has power",
+          "at": [
+            0,
+            3
+          ],
+          "span": [
+            3,
+            2
+          ]
+        },
+        {
+          "type": "systems-gauges",
+          "id": "sy-screen-gauges",
+          "of": "sy-screen",
+          "label": "Gauges",
+          "at": [
+            0,
+            5
+          ],
+          "span": [
+            3,
+            1
+          ]
+        },
+        {
+          "type": "systems-moving",
+          "id": "sy-screen-moving",
+          "of": "sy-screen",
+          "label": "Moving parts",
+          "at": [
+            0,
+            6
+          ],
+          "span": [
+            3,
+            2
+          ]
+        },
+        {
+          "type": "systems-flight",
+          "id": "sy-screen-flight",
+          "of": "sy-screen",
+          "label": "Flight computer",
+          "at": [
+            3,
+            0
+          ],
+          "span": [
+            6,
+            5
+          ]
+        },
+        {
+          "type": "systems-sight",
+          "id": "sy-screen-sight",
+          "of": "sy-screen",
+          "label": "Gunsight",
+          "at": [
+            3,
+            5
+          ],
+          "span": [
+            6,
+            3
+          ]
+        },
+        {
+          "type": "systems-you",
+          "id": "sy-screen-you",
+          "of": "sy-screen",
+          "label": "You",
+          "at": [
+            9,
+            0
+          ],
+          "span": [
+            3,
+            3
+          ]
+        },
+        {
+          "type": "systems-pc",
+          "id": "sy-screen-pc",
+          "of": "sy-screen",
+          "label": "Your PC",
+          "at": [
+            9,
+            3
+          ],
+          "span": [
+            3,
+            3
+          ]
+        },
+        {
+          "type": "systems-server",
+          "id": "sy-screen-server",
+          "of": "sy-screen",
+          "label": "Server",
+          "at": [
+            9,
+            6
+          ],
+          "span": [
+            3,
+            2
           ]
         }
       ]
@@ -2264,16 +2558,16 @@
       "wide": true,
       "elements": [
         {
-          "type": "fight",
+          "type": "fight-target",
           "id": "fg-screen",
-          "label": "Fight",
+          "label": "Target",
           "at": [
             0,
             0
           ],
           "span": [
-            12,
-            8
+            3,
+            4
           ],
           "modes": [
             {
@@ -2838,6 +3132,90 @@
               "mode": "tap"
             }
           }
+        },
+        {
+          "type": "fight-pinned",
+          "id": "fg-screen-pinned",
+          "of": "fg-screen",
+          "label": "Pinned targets",
+          "at": [
+            0,
+            4
+          ],
+          "span": [
+            3,
+            3
+          ]
+        },
+        {
+          "type": "fight-hits",
+          "id": "fg-screen-hits",
+          "of": "fg-screen",
+          "label": "Last hits",
+          "at": [
+            0,
+            7
+          ],
+          "span": [
+            3,
+            1
+          ]
+        },
+        {
+          "type": "fight-ship",
+          "id": "fg-screen-ship",
+          "of": "fg-screen",
+          "label": "Ship",
+          "at": [
+            3,
+            0
+          ],
+          "span": [
+            6,
+            8
+          ]
+        },
+        {
+          "type": "fight-defense",
+          "id": "fg-screen-defense",
+          "of": "fg-screen",
+          "label": "Defense",
+          "at": [
+            9,
+            0
+          ],
+          "span": [
+            3,
+            3
+          ]
+        },
+        {
+          "type": "fight-missiles",
+          "id": "fg-screen-missiles",
+          "of": "fg-screen",
+          "label": "Missiles",
+          "at": [
+            9,
+            3
+          ],
+          "span": [
+            3,
+            3
+          ]
+        },
+        {
+          "type": "fight-aids",
+          "id": "fg-screen-aids",
+          "of": "fg-screen",
+          "label": "Aids",
+          "at": [
+            9,
+            6
+          ],
+          "span": [
+            3,
+            2
+          ]
         }
       ]
     }

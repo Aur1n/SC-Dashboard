@@ -641,12 +641,16 @@ mutatja a deck-et, ahogy a tableten látod, de a kattintás itt kijelöl, nem ny
   a billentyűket vagy kifejezéseket használja. A klaszter felsorolja a gombjait; nyiss meg egyet a módosításhoz.
 - A Star Citizen billentyűkiosztásához kötött gombok követik a játékbeli kiosztásodat; vedd ki a pipát a
   **Follow game keybind** mellől, ha saját billentyűt akarsz beállítani.
-- **A Pilóta képernyő olyan részekből áll, amiket úgy mozgatsz, mint bármi mást:** az energia-oszlopok,
-  a repülési segédek, az iránytű, a Flight Ready, az Engage Quantum és a vezérlők. Állítsd a
+- **A hat képernyő olyan részekből áll, amiket úgy mozgatsz, mint bármi mást:** a Pilóta képernyőn az
+  energia-oszlopok, a repülési segédek, az iránytű, a Flight Ready, az Engage Quantum és a vezérlők;
+  a többin a kártyáik és oszlopaik (Harc: célpont, kitűzött célok, utolsó találatok, hajó, védelem,
+  rakéták, segédek; Ipar: a két oldal és a hajó; Gyalog, Beszéd és Rendszer: a kártyáik). Állítsd a
   **Drop** értékét **Pin**-re, húzd a részt egy cellára, és a sarkát húzva méretezd át (megtartja
-  az arányait, a többi összezárul körülötte). A **Controls** kijelölésével átnevezheted a lapjait,
-  törölhetsz egyet (például a Landing lapot), és gombokat tehetsz át a lapok között. Mentsd el a
-  saját elrendezésedként; a beépítettek nem változnak. A többi képernyő még nem rendezhető át.
+  az arányait, a többi összezárul körülötte); ha egy rész nem férne el a magasságában, kisebbre
+  veszi magát. A Pilóta képernyőn a **Controls** kijelölésével átnevezheted a lapjait, törölhetsz
+  egyet (például a Landing lapot), és gombokat tehetsz át a lapok között. Egy képernyő gombjai az
+  első részéhez tartoznak, ott szerkeszted őket. Mentsd el a saját elrendezésedként; a beépítettek
+  nem változnak.
 - A **Duplicate**, **Delete**, **Undo** és **Redo** az eszköztáron van.
 
 Az SC-Dashboard 2.0-val készült elrendezések megtartják a szabad elhelyezést, és a régi módon nyílnak meg;

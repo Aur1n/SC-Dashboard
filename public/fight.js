@@ -376,4 +376,15 @@
     buttons: (e) => DW.get("pilot").buttons(e),
     render: fight,
   });
+
+  // The screen as items of the layout (layouts/*.json): see splitScreen in pilot.js.
+  DW.pilot.splitScreen({ screen: "fight", build: fight, category: "combat", icon: "target", blocks: [
+    { id: "target", label: "Fight: target", section: "left", from: 0, to: 2, span: [3, 4] },
+    { id: "pinned", label: "Fight: pinned targets", section: "left", from: 3, to: 5, span: [3, 3] },
+    { id: "hits", label: "Fight: last hits", section: "left", from: 6, to: 7, span: [3, 1] },
+    { id: "ship", label: "Fight: ship", section: "mid", from: 0, to: -1, span: [6, 8] },
+    { id: "defense", label: "Fight: defense", section: "right", from: 0, to: 3, span: [3, 3] },
+    { id: "missiles", label: "Fight: missiles", section: "right", from: 4, to: 8, span: [3, 3] },
+    { id: "aids", label: "Fight: aids", section: "right", from: 9, to: 9, span: [3, 2] }
+  ] });
 })();

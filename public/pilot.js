@@ -744,6 +744,72 @@
     return finish(root, e, ctx);
   }
 
+  // ---------- a screen shown as several layout items ----------
+  // Fight, Industry, On foot, Talk and Systems are built once, by their first item (the one that
+  // holds the screen's buttons), and every item of the layout shows a run of one section's
+  // parts, drawn for that section's width and scaled to the item's cell. The built screen stays
+  // in the first item, empty and invisible, so what watches it (the flight numbers, the units)
+  // keeps working while its parts are shown in the others.
+  const hosts = new Map(), pending = new Map(), queued = new Set();
+  const sliceOf = (kids, from, to) => { const n = kids.length, a = from < 0 ? n + from : from, b = to < 0 ? n + to : to; return kids.slice(a, b + 1); };
+  // A part that wouldn't fit its cell's height is scaled down to it (the width follows), so
+  // nothing is cut off; the middle parts draw their own height.
+  function fitBlock(p) {
+    const { stage, sec, spec, size, design } = p;
+    if (spec.section === "mid") return;
+    const go = (tries) => {
+      if (!stage.isConnected) { if (tries > 0) requestAnimationFrame(() => go(tries - 1)); return; }
+      stage.style.height = "auto"; sec.style.height = "auto";
+      const need = sec.scrollHeight;
+      sec.style.height = "";
+      const k = Math.min(size.w / design, size.h / (need || 1));
+      Object.assign(stage.style, { width: `${size.w / k}px`, height: `${size.h / k}px`, transform: `scale(${k})` });
+    };
+    go(8);
+  }
+  function flushHost(master) {
+    queued.delete(master);
+    const host = hosts.get(master), list = pending.get(master) || [];
+    if (!host) return;
+    pending.set(master, []);
+    for (const p of list) {
+      const { spec, stage, sec } = p;
+      for (const c of host.stage.classList) if (c !== "pl-stage") stage.classList.add(c);
+      if (host.stage.dataset.pane) stage.dataset.pane = host.stage.dataset.pane;
+      sec.append(...sliceOf(host.kids[spec.section], spec.from, spec.to));
+      host.stages.push(stage);
+      fitBlock(p);
+    }
+  }
+  function splitScreen({ screen, build, category, icon, blocks }) {
+    blocks.forEach((b, i) => {
+      const render = (e, ctx) => {
+        const master = e.of || e.id;
+        const { root, stage } = partOf(e, ctx, SECTIONS[b.section], "", e.label || b.label);
+        const sec = ctx.make("section", `pl-${b.section}`);
+        stage.appendChild(sec);
+        if (!e.of) {
+          const c2 = Object.create(ctx, { size: { value: { w: DESIGN.w, h: DESIGN.h } }, place: { value: () => {} } });
+          const built = build(e, c2), hs = built.querySelector(".pl-stage"), secs = [...hs.children];
+          Object.assign(hs.style, { position: "absolute", left: "0", top: "0", width: `${DESIGN.w}px`, height: "1px", transform: "none", opacity: "0", overflow: "hidden", pointerEvents: "none" });
+          hosts.set(master, { stage: hs, kids: { left: [...secs[0].children], mid: [...secs[1].children], right: [...secs[2].children] }, stages: [] });
+          root.appendChild(hs);
+        }
+        if (!pending.has(master)) pending.set(master, []);
+        pending.get(master).push({ spec: b, stage, sec, size: ctx.size, design: SECTIONS[b.section] });
+        if (!queued.has(master)) { queued.add(master); queueMicrotask(() => flushHost(master)); }
+        return finish(root, e, ctx);
+      };
+      DW.register(`${screen}-${b.id}`, {
+        label: b.label, category, icon, spans: { small: b.span, large: b.span }, min: b.min || (b.section === "mid" ? [4, 3] : [2, 1]), max: b.max || (b.section === "mid" ? [12, 8] : [6, 8]), drag: "",
+        buttons: (e) => (e.of ? [] : buttonsOf(e)), render,
+      });
+    });
+  }
+  // The stages that show parts of a screen, for what a screen sets on its stage (industry's pane).
+  const hostStages = (id) => (hosts.get(id) || { stages: [] }).stages;
+  DW.pilot.splitScreen = splitScreen; DW.pilot.hostStages = hostStages;
+
   const buttonsOf = (e) => {
     const out = [];
     (function walk(n) { if (!n || typeof n !== "object") return; if (typeof n.id === "string" && typeof n.keys === "string") { out.push([n.label, n]); return; } Object.values(n).forEach(walk); })(e);

@@ -156,4 +156,25 @@
   });
   reg("onfoot", "On foot screen", "onfoot", "inventory", onfoot);
   reg("talk", "Talk screen", "comms", "comms", talk);
+
+  // The screen as items of the layout (layouts/*.json): see splitScreen in pilot.js.
+  DW.pilot.splitScreen({ screen: "onfoot", build: onfoot, category: "onfoot", icon: "inventory", blocks: [
+    { id: "weapons", label: "On foot: weapons", section: "left", from: 0, to: 4, span: [3, 5] },
+    { id: "supplies", label: "On foot: supplies", section: "left", from: 6, to: 7, span: [3, 3] },
+    { id: "figure", label: "On foot: you", section: "mid", from: 0, to: -1, span: [6, 8] },
+    { id: "helmet", label: "On foot: helmet and light", section: "right", from: 0, to: 1, span: [3, 2] },
+    { id: "items", label: "On foot: items", section: "right", from: 2, to: 4, span: [3, 4] },
+    { id: "rescue", label: "On foot: rescue", section: "right", from: 6, to: 6, span: [3, 2] }
+  ] });
+
+  // The screen as items of the layout (layouts/*.json): see splitScreen in pilot.js.
+  DW.pilot.splitScreen({ screen: "talk", build: talk, category: "comms", icon: "comms", blocks: [
+    { id: "voice", label: "Talk: voice", section: "left", from: 0, to: 3, span: [3, 4] },
+    { id: "invites", label: "Talk: invites", section: "left", from: 5, to: 6, span: [3, 2] },
+    { id: "calls", label: "Talk: calls", section: "left", from: 7, to: 8, span: [3, 2] },
+    { id: "emotes", label: "Talk: emotes", section: "mid", from: 0, to: -1, span: [6, 8] },
+    { id: "contract", label: "Talk: tracked contract", section: "right", from: 0, to: 1, span: [3, 3] },
+    { id: "place", label: "Talk: where you are", section: "right", from: 2, to: 3, span: [3, 3] },
+    { id: "more", label: "Talk: more", section: "right", from: 5, to: 5, span: [3, 2] }
+  ] });
 })();
