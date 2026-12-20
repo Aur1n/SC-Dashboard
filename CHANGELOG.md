@@ -5,7 +5,7 @@ section becomes the notes of its
 [GitHub release](https://github.com/Aur1n/SC-Dashboard/releases), so add one
 before tagging a release.
 
-## Következő kiadás
+## 2.2.1-hu.32 (2026-12-20)
 
 - **A „Mentés” gomb neve „Roncsfeldolgozás”** lett az Ipar képernyőn, mert a „Mentés” a „save” szóval összetéveszthető.
 
