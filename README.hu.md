@@ -778,6 +778,8 @@ A deck és az alkalmazás ablaka **magyarul, angolul, spanyolul, franciául és 
   megjegyzi a választásodat.
 - **Az ablakban:** a Windows megjelenítési nyelvét követi; másikat a **Beállítások** **Nyelv**
   részében választhatsz.
+- **Az elrendezés-szerkesztőben:** az ablakból megnyitva az ablak nyelvén indul. Egyelőre magyarul
+  és angolul van meg; a többi nyelven angol marad.
 
 A gombfeliratok, panelcímek, állapotszavak és a deck üzenetei le vannak
 fordítva. Néhány dolog változatlan marad: a Star Citizen saját kifejezései (Quantum,

@@ -749,6 +749,8 @@ The deck and the app window come in **Magyar, English, Español, Français and D
   remembers its choice.
 - **In the window:** it follows Windows' display language; choose another under
   **Language** in **Settings**.
+- **In the layout editor:** opened from the window, it starts in the window's
+  language. For now it's translated into Magyar; in the other languages it stays English.
 
 Button labels, panel titles, status words and the deck's messages are
 translated. Some things stay as they are: Star Citizen's own terms (Quantum,

@@ -467,6 +467,13 @@ and voice phrases never change with the language.
   through `Lang.T()` or `Lang.F()` (with `{0}` placeholders). Status lines that
   stay on screen are kept as functions, so they follow a language change at once.
 
+- **The layout editor:** `public/editor-i18n.js` translates the editor's own
+  text (it builds it in code, so it watches the page and translates what shows up).
+  The window opens the editor with `&lang=<code>`; without it the deck's choice
+  or the browser's language is used. For now the table has Hungarian only; add
+  es/fr/de as more objects in `TABLES`. Texts with `{0}`, `{1}` placeholders are
+  patterns.
+
 When you add a label, button, panel or message, add its translations too. To
 check a layout's coverage, every `label`, `title` and `text` in `layouts/`
 should have an entry (names like Prospector or mobiGlas stay English). To add a

@@ -7,6 +7,7 @@ before tagging a release.
 
 ## 2.2.1-hu.37 (2026-12-20)
 
+- **Az elrendezés-szerkesztő az alkalmazás nyelvén szól.** Az ablak a beállított nyelvet átadja a szerkesztőnek, így magyar beállításnál a gombok, súgók és üzenetek is magyarul jelennek meg. Egyelőre a magyar van kész, a többi nyelven angol marad.
 - **Mind a hat képernyő húzható és méretezhető részekből áll a szerkesztőben.** A Harc, Ipar, Gyalog, Beszéd és Rendszer képernyő kártyái és oszlopai is külön elemek, mint a Pilótán: egérrel húzhatók (Pin módban), a sarkuknál fogva átméretezhetők, és ha egy rész nem férne el a magasságában, kisebbre veszi magát. Egy képernyő gombjai az első részéhez tartoznak.
 
 ## 2.2.1-hu.35 (2026-12-20)

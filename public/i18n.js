@@ -1749,9 +1749,10 @@
     }
   }
 
-  function set(next) {
+  // keep=false takes the language for this page only (the app window tells the editor).
+  function set(next, keep = true) {
     lang = known(next) ? next : "en";
-    try { localStorage.setItem("lang", lang); } catch { /* not kept */ }
+    if (keep) try { localStorage.setItem("lang", lang); } catch { /* not kept */ }
     document.documentElement.lang = lang;
   }
 

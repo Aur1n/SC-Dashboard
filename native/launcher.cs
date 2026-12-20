@@ -140,6 +140,9 @@ static class Lang
     const int Hungarian = 3; // its text is in hu, not in table's rows
     static int column = -1; // in the tables' rows; -1 is English
 
+    // The language the window shows now: "en", "es", "fr", "de" or "hu" (the layout editor follows it).
+    public static string Code { get { return column < 0 ? "en" : Columns[column]; } }
+
     // The saved choice: "", "en", "es", "fr", "de" or "hu".
     public static string Saved
     {
@@ -2725,7 +2728,7 @@ class DeckWindow : Form
             Notify(Lang.T("SC-Dashboard isn't running"), Lang.T("Start it first; the layout editor is part of the server."));
             return;
         }
-        Process.Start(editorUrl);
+        Process.Start(editorUrl + "&lang=" + Lang.Code);
     }
 
     // ---------- settings ----------
