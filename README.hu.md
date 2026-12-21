@@ -822,7 +822,7 @@ jelmondatot a program a Windows-fiókodhoz titkosítva tárolja, és soha nem je
 |---|---|---|
 | `port` | a szerver portja | `8765` |
 | `token` | a párosítókód; töröld, ha újat akarsz véletlenszerűen | véletlen |
-| `layout` | az elrendezés, amelyet a tabletek mutatnak, hacsak nem választanak sajátot | `layouts/hud.json` |
+| `layout` | az elrendezés, amelyet a tabletek mutatnak, hacsak nem választanak sajátot; amíg ez a telepítéskori HUD, a tabletek a Pilóta képernyővel indulnak | `layouts/hud.json` |
 | `phoneLayout` | ugyanez telefonokra | `layouts/hud-phone.json` |
 | `actionmaps` | beolvasandó billentyűkiosztás-fájlok sorrendben (a későbbiek győznek); az `"auto"` a te `actionmaps.xml` fájlod a futó játék csatornájából, egyébként a LIVE-ból | `["keybinds/SC-Dashboard-StarCitizen.xml", "auto"]` |
 | `gameFolders` | a használandó Star Citizen mappa az automatikus keresés helyett: egy `StarCitizen` mappa, az azt tartalmazó mappa, vagy egy csatorna mappája (`D:\Games\StarCitizen\PTU`); a Beállítások → Star Citizen → **Módosítás...** gombbal állítható | `[]` (automatikus) |

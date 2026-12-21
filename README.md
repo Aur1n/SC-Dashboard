@@ -795,7 +795,7 @@ passphrase is kept encrypted for your Windows account and never shown. **Remove*
 |---|---|---|
 | `port` | the server's port | `8765` |
 | `token` | the pairing code; delete it to get a new random one | random |
-| `layout` | the layout tablets show unless they pick their own | `layouts/hud.json` |
+| `layout` | the layout tablets show unless they pick their own; while it is the HUD as installed, tablets start on the Pilot screen | `layouts/hud.json` |
 | `phoneLayout` | the same for phones | `layouts/hud-phone.json` |
 | `actionmaps` | keybind files to read, in order (later files win); `"auto"` is your `actionmaps.xml`, from the running game's channel, else LIVE | `["keybinds/SC-Dashboard-StarCitizen.xml", "auto"]` |
 | `gameFolders` | the Star Citizen folder to use instead of finding it automatically: a `StarCitizen` folder, the folder holding it, or one channel's folder (`D:\Games\StarCitizen\PTU`); set with Settings → Star Citizen → **Change...** | `[]` (automatic) |

@@ -5,6 +5,10 @@ section becomes the notes of its
 [GitHub release](https://github.com/Aur1n/SC-Dashboard/releases), so add one
 before tagging a release.
 
+## Következő kiadás
+
+- **A tabletek a Pilóta képernyővel indulnak.** Amíg a PC-n nem választottál más alapelrendezést, a tabletek a saját kinézetű hat képernyőt kapják a régi HUD helyett; alul a fülekkel válthatsz köztük. A telefonok és a Stream Deck változatlan. Aki a tableten már választott elrendezést (Deck beállítások → Elrendezés), annál a saját választása marad.
+
 ## 2.2.1-hu.39 (2026-12-20)
 
 - **A hat képernyő minden eleme külön elem a szerkesztőben.** A Harc, Gyalog, Beszéd, Rendszer és Ipar képernyőn, és a Pilóta képernyő bal és középső részén minden gomb, felirat, sáv, számláló és kártya külön húzható, átméretezhető és törölhető, mint az eredeti elrendezésben (kb. 250 elem). A rács 24 oszlopos és finomabb sorokból áll. Az Ipar képernyő Bányászat és Roncsfeldolgozás oldalának elemei külön-külön a saját oldalukon látszanak. A kiválasztott elemnél a hozzá tartozó gombok billentyűi is szerkeszthetők.

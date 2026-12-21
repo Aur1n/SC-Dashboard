@@ -592,16 +592,29 @@ const pressableOverrides = (files) => Object.fromEntries(Object.entries(readActi
 
 // ---------- layout ----------
 
+// What tablets show unless they pick their own: the PC's choice, or the Pilot screen while
+// that choice is the HUD as installed (a saved copy over it counts as a choice). Phones,
+// Stream Decks and voice commands keep config.layout, whose button ids they rely on.
+const STOCK_LAYOUT = "layouts/hud.json", PILOT_LAYOUT = "layouts/pilot.json";
+function tabletLayout() {
+  if (config.layout !== STOCK_LAYOUT) return config.layout;
+  try { if (JSON.parse(readConfigFile(STOCK_LAYOUT)).custom === true) return config.layout; } catch { return config.layout; }
+  return readConfigFile(PILOT_LAYOUT) ? PILOT_LAYOUT : config.layout;
+}
+const isTablet = (device) => Boolean(device) && device !== "phone" && device !== "streamdeck";
+
 // Loads the layout, applies actionmaps overrides, and validates every key combo.
 // A button is any object in the layout with an "id" and "keys", wherever it sits
 // (grid pages, canvas panels, menus), so both layout styles share one code path.
 // The page asks for device=phone on small screens; phones get config.phoneLayout
-// when that file exists, everything else gets config.layout.
+// when that file exists, everything else gets config.layout. Tablets get the Pilot screen
+// while config.layout is still the stock HUD (see tabletLayout).
 // A tablet may ask for another layout it picked (`chosen`, e.g. "layouts/combat.json");
 // it gets that one when it exists, else the PC's choice for its device.
 function loadLayout(device, chosen) {
   const text = (chosen && layoutFiles().includes(chosen) && readConfigFile(chosen))
-    || (device === "phone" && config.phoneLayout && readConfigFile(config.phoneLayout)) || readConfigFile(config.layout);
+    || (device === "phone" && config.phoneLayout && readConfigFile(config.phoneLayout))
+    || readConfigFile(isTablet(device) ? tabletLayout() : config.layout);
   if (!text) throw new Error(`Layout file not found: ${config.layout}`);
   const layout = JSON.parse(text.toString("utf8"));
   return { layout, buttons: prepareLayout(layout) };
@@ -1434,7 +1447,7 @@ function handleEditor(req, res, url) {
         const l = JSON.parse(readConfigFile(file));
         const grid = Boolean(l.grid && typeof l.grid === "object");
         layouts.push({ file, name: l.name || file, canvas: l.canvas || null, grid, hidden: l.hidden === true, custom: l.custom === true,
-          active: file === config.layout ? "tablet" : file === config.phoneLayout ? "phone" : null });
+          active: file === tabletLayout() ? "tablet" : file === config.phoneLayout ? "phone" : null });
       } catch { /* not a layout */ }
     }
     return sendJson(res, 200, {
@@ -1547,7 +1560,7 @@ const server = http.createServer((req, res) => {
         layouts.push({ file, name: l.name || file, custom: l.custom === true, screen: l.skin === "pilot" && l.custom !== true });
       } catch { /* not a layout */ }
     }
-    const pcChoice = phone && config.phoneLayout && readConfigFile(config.phoneLayout) ? config.phoneLayout : config.layout;
+    const pcChoice = phone && config.phoneLayout && readConfigFile(config.phoneLayout) ? config.phoneLayout : phone ? config.layout : tabletLayout();
     // The PC's choice by name too, since a hidden copy (hud-phone.json) isn't in the list.
     let pcName = null;
     try { pcName = JSON.parse(readConfigFile(pcChoice)).name || null; } catch { /* unreadable: the deck says "default" */ }
