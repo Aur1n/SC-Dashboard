@@ -62,11 +62,10 @@ különben a gombok csak azt mutatják, amit megnyomtál. A telepítő 230 hajó
 <td width="50%" valign="top">
 
 ### 🛸 A HUD for your tablet
-Landing, power management, quantum, operator modes, shields, targeting,
-salvage, mining, doors, comms, emotes and more, on a HUD that fits your
-screen: one panel at a time on a phone, two halves on a tablet, and wide
-dashboards. Six full screens for a tablet held sideways: Pilot, Fight, Industry, On foot, Talk
-and Systems. In Magyar, English, Español, Français or Deutsch.
+Six full screens for a tablet held sideways: Pilot, Fight, Industry, On foot,
+Talk and Systems, with landing, power, quantum, targeting, salvage, mining,
+doors, comms, emotes and more. A phone gets its own pages of bigger buttons.
+In Magyar, English, Español, Français or Deutsch.
 
 </td>
 <td width="50%" valign="top">
@@ -103,12 +102,11 @@ covers actions that have no default key, and keeps the binds you already have.
 <tr>
 <td valign="top">
 
-### ✏️ Layout editor and starter layouts
-Drag buttons and cockpit clusters on a snapping grid that fits every screen,
-build your own dashboards, change keys, labels, icons and animations, and
-share layouts as files. Or pick a starter layout for **Combat**, **Mining &
-Salvage** or **Hauling & Exploration**, or one for the **Prospector** or
-**Vulture**, separately on each tablet.
+### ✏️ Layout editor
+Drag, resize and delete any button, counter or card on a snapping grid,
+change keys, labels, icons and animations, and share layouts as files.
+Tablets get six screens of their own, phones their own pages of bigger
+buttons.
 
 </td>
 <td valign="top">
@@ -346,38 +344,18 @@ choose under **Layout**. Each tablet and phone remembers its own choice:
 
 | Layout | Opens on |
 |---|---|
-| **SC-Dashboard HUD** (default) | Power/Landing, Flight Assist, Shields, Targeting, Salvage and Mining on the left; QT/Systems, Operator Modes, Combat, Crew/Doors, On Foot, Comms and Emotes on the right; the Pilot, Combat and Industry dashboards in the one-panel view |
-| **Dashboards** | Only the wide dashboards: Pilot, Combat, Industry and Hauling |
-| **Combat** | Power/Landing, Shields, Targeting and Flight Assist first; Combat, QT/Systems, Operator Modes and Crew first |
-| **Mining & Salvage** | Mining and Salvage first; Operator Modes, QT/Systems, Crew and On Foot first |
-| **Hauling & Exploration** | Power/Landing, Flight Assist and Targeting first; QT/Systems, Crew, On Foot and Emotes first |
-| **Prospector** | A Prospector panel first (laser, modules, flight ready, gear, lights, quantum), then Mining; Operator Modes first |
-| **Vulture** | A Vulture panel first (salvage, flight ready, gear, VTOL, quantum, doors), then Salvage; Operator Modes first |
-| **Left MFD** / **Right MFD** | One tablet per cockpit screen. Left: that MFD in five pages (Power with the shield ring, Weapons, Targets, Comms, Scan / Config); paging takes the game's screen to the same page. Right: Flight and Landing with flight instruments, Combat, Shields with the ship's hologram, Ship, Industry, On Foot/Comms and Emotes |
 | **Pilot screen** | One tablet held sideways, for flying, on one screen: the ship's hologram on its compass with speed, altitude and shields, the reactor's power units on the left, Flight Ready, gear and the rest on the right. Tap a shield wall to strengthen that side, the ship to even them out; drag to turn it |
 | **Fight screen** | The Pilot screen's partner for a second tablet: the ship from above in its shields with the side you're hit from, a target wheel and the pinned targets, who hit you last and from where, countermeasures with what's left, missiles, and every gun with its size and whether it's armed. The tabs at the bottom of these screens switch between them, so one tablet is enough too |
 | **Industry screen** | Another one for the second tablet. Mining: a lever that changes the laser's power while you pull it, the laser, fracture or extract, the three modules, scan (lit by the game's own scanning mode) and ping. Salvage: the contract you track with its progress and time left, how much your balance has changed since you opened the screen (never the balance itself), both heads with their aim and modifiers, beam spacing, break up and disintegrate |
 | **On foot screen** | For when you're out of the ship: your health, blood oxygen, pulse, food, water and the air outside, with your weapons, supplies, helmet and items around them |
 | **Talk screen** | Push to talk, invites and calls beside the emote board, with the contract you track and where you are |
 | **Systems screen** | Everything else the game's telemetry tells: the warning panel, what has power, every setting of the flight computer and the gunsight as a switch, your PC's and the server's numbers |
-| **SC-Dashboard HUD 2.0** | The 2.0 HUD as it was, with its free placement |
-| **Star Citizen** | A simpler tabbed grid of buttons |
+| **Phone** (phones only) | A phone held sideways: the screens' functions as bigger buttons, a page each for flying, power, targeting, combat, industry, on foot, talk, emotes and systems |
 
-The starter and ship layouts have every panel too; they just put the ones for that
-kind of flying first, so Emotes and the rest are always a few arrow taps away. The
-ship panels reuse the deck's own buttons, so their keys and voice commands are the
-same as everywhere else. Layouts you make in the editor show up in the list too.
-
-**Layouts that fit your screen.** The layouts lay every panel out on a grid
-that follows your screen, so phones and tablets use the same ones. A phone
-opens on one panel at a time, a tablet on two halves side by side, and the
-view button next to the page arrows switches between them; a phone held
-upright always shows one panel. Turn the screen, or switch between landing and
-docking, and everything moves to stay lined up. **Button size** in Deck
-settings picks Compact, Default or Roomy for each screen size. The one-panel
-view ends with wide **dashboards** that put the controls for one kind of
-flying on one screen; on a phone each keeps its main clusters so it fits
-without scrolling.
+A tablet starts on the **Pilot screen** and a phone on the **Phone** layout; the
+tabs at the bottom switch between the pages. Layouts you make in the editor show
+up in the list too. **Button size** in Deck settings picks Compact, Default or
+Roomy for each screen size.
 
 **Swipes.** Swipe sideways with two fingers to flip panels (the **Two-finger
 swipe** switch on the **Touch** page of Deck settings, on by default). A tap goes
@@ -427,8 +405,7 @@ can place on any panel or dashboard:
   heads** and the **switch banks** gather their buttons the same way.
 - **QT/Systems** starts with what you press once at start-up, Flight Ready
   beside the PWR, WEP, THR and SHLD switches, and gives the rest of the panel
-  to the quantum spool. The Pilot, Industry and Hauling dashboards start with
-  the same group.
+  to the quantum spool. 
 - Like the lit buttons, the clusters show what SC-Dashboard pressed.
 
 The 2.0 controls:
@@ -510,7 +487,7 @@ firing while you mine or salvage, whether Flight Ready is on, and how many of th
 are set. Those parts show what you tapped on the deck. The deck also leaves out your name from the stream, since
 a tablet is often in view of a camera.
 
-The **ATC** button on the MFD tablets reads **Request Takeoff** while you're landed and **Request
+The landing request button reads **Request Takeoff** while you're landed and **Request
 Landing** in flight. In your own layouts, add **Flight instruments** in the layout editor to get the
 flight numbers.
 
@@ -605,8 +582,7 @@ deck exactly as the tablet does, but clicking selects instead of pressing:
   to the panel you're on, or drag it onto a cell. A cluster added again is a
   copy: the same buttons, shown in two places.
 - **Panels** (on the left) adds, renames, reorders and deletes panels, sets
-  which half they show in and the **primary panel** a swipe can jump to, and
-  builds dashboards from presets (Pilot, Gunner, Miner, Salvager, Hauler).
+  which half they show in and the **primary panel** a swipe can jump to.
 - On the right, change the selected button's **label** (and an optional
   **short label** for its face), **keys, how it presses, color, icon, press
   animation and voice phrases**. **Labels: Inherit / Show / Hide** on a panel,

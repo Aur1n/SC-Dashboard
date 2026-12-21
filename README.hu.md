@@ -62,11 +62,10 @@ különben a gombok csak azt mutatják, amit megnyomtál. A telepítő 230 hajó
 <td width="50%" valign="top">
 
 ### 🛸 HUD a tabletedre
-Leszállás, energiaelosztás, quantum, operátor módok, pajzsok, célzás,
-roncsfeldolgozás, bányászat, ajtók, kommunikáció, gesztusok és még sok más, olyan HUD-on, amely
-illeszkedik a képernyődhöz: telefonon egyszerre egy panel, tableten két fél, emellett széles
-dashboardok. Hat teljes képernyő a vízszintesen tartott tabletre: Pilóta, Harc, Ipar, Gyalog, Beszéd
-és Rendszer. Magyarul, angolul, spanyolul, franciául vagy németül.
+Hat teljes képernyő a vízszintesen tartott tabletre: Pilóta, Harc, Ipar, Gyalog, Beszéd és
+Rendszer, leszállással, energiával, quantummal, célzással, roncsfeldolgozással, bányászattal,
+ajtókkal, kommunikációval, gesztusokkal és még sok mással. A telefon saját, nagyobb gombos
+oldalakat kap. Magyarul, angolul, spanyolul, franciául vagy németül.
 
 </td>
 <td width="50%" valign="top">
@@ -103,12 +102,11 @@ lefedi azokat a műveleteket, amelyeknek nincs alapértelmezett billentyűje, é
 <tr>
 <td valign="top">
 
-### ✏️ Elrendezés-szerkesztő és kezdő elrendezések
-Húzd a gombokat és a pilótafülke-csoportokat egy rácsra, amely minden képernyőhöz igazodik,
-építs saját dashboardokat, változtass billentyűket, feliratokat, ikonokat és animációkat, és
-oszd meg az elrendezéseidet fájlként. Vagy válassz egy kezdő elrendezést: **Combat**, **Mining &
-Salvage** vagy **Hauling & Exploration**, esetleg egyet a **Prospectorhoz** vagy a
-**Vulture-höz**, tabletenként külön-külön.
+### ✏️ Elrendezés-szerkesztő
+Húzz, méretezz át vagy törölj bármelyik gombot, számlálót vagy kártyát egy rácson,
+változtass billentyűket, feliratokat, ikonokat és animációkat, és oszd meg az
+elrendezéseidet fájlként. A tabletek hat saját képernyőt kapnak, a telefonok saját,
+nagyobb gombos oldalakat.
 
 </td>
 <td valign="top">
@@ -350,39 +348,18 @@ a saját választását:
 
 | Elrendezés | Ezzel nyílik |
 |---|---|
-| **SC-Dashboard HUD** (alapértelmezett) | Balra: Power/Landing, Flight Assist, Shields, Targeting, Salvage és Mining; jobbra: QT/Systems, Operator Modes, Combat, Crew/Doors, On Foot, Comms és Emotes; az egypaneles nézetben a Pilot, Combat és Industry dashboardok |
-| **Dashboards** | Csak a széles dashboardok: Pilot, Combat, Industry és Hauling |
-| **Combat** | Elöl a Power/Landing, Shields, Targeting és Flight Assist; utána a Combat, QT/Systems, Operator Modes és Crew |
-| **Mining & Salvage** | Elöl a Mining és Salvage; utána az Operator Modes, QT/Systems, Crew és On Foot |
-| **Hauling & Exploration** | Elöl a Power/Landing, Flight Assist és Targeting; utána a QT/Systems, Crew, On Foot és Emotes |
-| **Prospector** | Elöl egy Prospector panel (lézer, modulok, flight ready, futómű, fények, quantum), utána a Mining; elöl az Operator Modes |
-| **Vulture** | Elöl egy Vulture panel (roncsfeldolgozás, flight ready, futómű, VTOL, quantum, ajtók), utána a Salvage; elöl az Operator Modes |
-| **Left MFD** / **Right MFD** | Egy tablet egy pilótafülke-képernyőhöz. Bal: az az MFD öt oldalon (Power a pajzsgyűrűvel, Weapons, Targets, Comms, Scan / Config); a lapozás a játék képernyőjét is ugyanarra az oldalra viszi. Jobb: Flight és Landing repülési műszerekkel, Combat, Shields a hajó hologramjával, Ship, Industry, On Foot/Comms és Emotes |
 | **Pilóta képernyő** | Egy oldalra fordított tablet repüléshez, egyetlen képernyőn: a hajó hologramja az iránytűjén sebességgel, magassággal és pajzsokkal, balra a reaktor energiaegységei, jobbra a Flight Ready, a futómű és a többi. Koppints egy pajzsfalra, hogy az az oldal erősebb legyen, a hajóra, hogy kiegyenlítsd őket; húzással elforgathatod |
 | **Harc képernyő** | A Pilóta képernyő társa egy második tabletre: a hajó felülről a pajzsaiban, azzal az oldallal, ahonnan találat ér, célkerék és a kitűzött célpontok, ki talált el utoljára és honnan, az ellenintézkedések a megmaradt mennyiséggel, rakéták, és minden fegyver a méretével és azzal, hogy élesítve van-e. A képernyők alján lévő fülek váltanak köztük, így egy tablet is elég |
 | **Ipar képernyő** | Újabb a második tablethez. Bányászat: egy kar, amely húzás közben változtatja a lézer erejét, a lézer, a fracture vagy extract, a három modul, a scan (a játék saját szkennelés üzemmódja világítja meg) és a ping. Roncsfeldolgozás: a követett szerződés a haladásával és a hátralévő idővel, az egyenleged változása (a teljes egyenleged nem látszik), mindkét fej a célzásával és módosítóival, a sugarak távolsága, a törés és a bontás |
 | **Gyalog képernyő** | Amikor kiszálltál a hajóból: az életerőd, a vér oxigénszintje, a pulzusod, az éhség, a szomjúság és a kinti levegő, körülötte a fegyvereid, a készleteid, a sisakod és a tárgyaid |
 | **Beszéd képernyő** | Push to talk, meghívók és hívások a gesztustábla mellett, a követett szerződéseddel és azzal, hogy hol vagy |
 | **Rendszer képernyő** | Minden más, amit a játék telemetriája elmond: a figyelmeztető panel, minek van áramellátása, a repülési számítógép és a célkereszt minden beállítása kapcsolóként, a PC-d és a szerver számai |
-| **SC-Dashboard HUD 2.0** | A 2.0-s HUD olyan, amilyen volt, szabad elhelyezéssel |
-| **Star Citizen** | Egyszerűbb, füles gombrács |
+| **Telefon** (csak telefonon) | Oldalra fordított telefon: a képernyők funkciói nagyobb gombokon, külön oldalon a repülés, az energia, a célzás, a harc, az ipar, a gyalog, a beszéd, a gesztusok és a rendszer |
 
-A kezdő és a hajós elrendezésekben is minden panel megvan; csak azokat teszik előre,
-amelyek az adott repüléstípushoz kellenek, így az Emotes és a többi mindig csak pár
-nyílkoppintásra van. A hajópanelek a deck saját gombjait használják újra, így a
-billentyűik és a hangparancsaik ugyanazok, mint máshol. A szerkesztőben készített
-elrendezéseid is megjelennek a listában.
-
-**A képernyődhöz igazodó elrendezések.** Az elrendezések minden panelt egy rácson
-helyeznek el, amely követi a képernyődet, így a telefonok és a tabletek ugyanazokat
-használják. A telefon egyszerre egy panellel nyílik, a tablet két féllel egymás
-mellett, és az oldalnyilak melletti nézetgomb vált köztük; az álló telefon mindig
-egy panelt mutat. Forgasd el a képernyőt, vagy válts leszállás és dokkolás között,
-és minden elmozdul, hogy a helyén maradjon. A Deck beállítások **Gombméret**
-beállítása képernyőméretenként Tömör, Alapértelmezett vagy Tágas közül választ. Az
-egypaneles nézet végén széles **dashboardok** vannak, amelyek egyfajta repüléshez
-tartozó vezérlőket tesznek egy képernyőre; telefonon mindegyik megtartja a fő
-csoportjait, hogy görgetés nélkül elférjen.
+A tablet a **Pilóta képernyővel** indul, a telefon a **Telefon** elrendezéssel; az alsó
+fülekkel válthatsz az oldalak között. A szerkesztőben készített elrendezéseid is
+megjelennek a listában. A Deck beállítások **Gombméret** beállítása képernyőméretenként
+Tömör, Alapértelmezett vagy Tágas közül választ.
 
 **Elhúzások.** Két ujjal húzz oldalra a panelek lapozásához (a Deck beállítások
 **Lapozás** oldalán a **Kétujjas húzás** kapcsoló, alapból be van kapcsolva). A koppintás
@@ -434,7 +411,7 @@ bármelyik panelre vagy dashboardra elhelyezhetsz:
   mentőfejek** és a **kapcsolósorok** ugyanígy gyűjtik össze a gombjaikat.
 - A **QT/Systems** azzal kezdődik, amit induláskor egyszer megnyomsz: a Flight Ready a
   PWR, WEP, THR és SHLD kapcsolók mellett, a panel többi részét pedig a quantum spool
-  kapja. A Pilot, az Industry és a Hauling dashboard ugyanezzel a csoporttal indul.
+  kapja. 
 - A világító gombokhoz hasonlóan a csoportok is azt mutatják, amit az SC-Dashboard
   megnyomott.
 
@@ -527,7 +504,7 @@ kapcsolva a Flight Ready, és hány kitűzött célpont van beállítva. Ezeken 
 látod, amit a deckon koppintottál. A deck a nevedet is kihagyja a streamből, mert egy
 tablet gyakran kamera előtt van.
 
-Az **ATC** gomb az MFD tableteken **Felszállás kérése** feliratú, amíg leszállva
+A leszálláskérő gomb **Felszállás kérése** feliratú, amíg leszállva
 állsz, és **Leszállás kérése** repülés közben. A saját elrendezéseidben add hozzá a
 **Repülési műszerek** elemet az elrendezés-szerkesztőben, hogy megkapd a repülési
 számokat.
@@ -634,8 +611,7 @@ mutatja a deck-et, ahogy a tableten látod, de a kattintás itt kijelöl, nem ny
   az éppen megnyitott panelhez, vagy húzd egy cellára. A másodszor hozzáadott klaszter
   másolat: ugyanazok a gombok, két helyen megjelenítve.
 - A **Panelek** (balra) panelt ad hozzá, nevez át, rendez át és töröl, beállítja,
-  melyik felében jelenjenek meg, és melyik az az **elsődleges panel**, amelyre egy elhúzás ugorhat,
-  továbbá előbeállításokból épít dashboardokat (Pilot, Gunner, Miner, Salvager, Hauler).
+  melyik felében jelenjenek meg, és melyik az az **elsődleges panel**, amelyre egy elhúzás ugorhat.
 - Jobb oldalon a kijelölt gomb **feliratát** (és egy opcionális
   **rövid feliratot** a gomb felületére), **billentyűit, a nyomás módját, színét, ikonját, nyomásanimációját
   és hangparancs-kifejezéseit** módosíthatod. Egy panelen, klaszteren vagy gombon a **Feliratok: Örökli / Mutat / Elrejt**

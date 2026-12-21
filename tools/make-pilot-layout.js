@@ -248,13 +248,57 @@ function leaves(screen, data) {
   });
   return out;
 }
+// An element of the HUD (else of a screen's data) by id, on its own: without where its own
+// panel had it, so it can be placed here. A button with no type becomes one.
+// Functions the HUD doesn't have (from the old one-tablet-per-MFD layouts).
+const addedButtons = [
+  { id: "x-power-on", icon: "power", label: "Power on", voice: false, keys: "rctrl+c", scAction: "v_power_set_on", mode: "tap", color: "green" },
+  { id: "x-power-off", icon: "power", label: "Power off", voice: false, keys: "rctrl+v", scAction: "v_power_set_off", mode: "tap", color: "red" },
+  { id: "x-scan", icon: "target", label: "Scan", voice: false, keys: "rctrl+np_divide", scAction: "v_scanning_trigger_scan", mode: "hold", color: "amber" },
+  { id: "x-focus-up", icon: "chev-up", label: "Scan focus +", voice: false, keys: "rctrl+equals", scAction: "v_inc_scan_focus_level", mode: "timed", ms: 200 },
+  { id: "x-focus-down", icon: "chev-down", label: "Scan focus −", voice: false, keys: "rctrl+semicolon", scAction: "v_dec_scan_focus_level", mode: "timed", ms: 200 },
+  { id: "x-quantum-mode", icon: "quantum-mode", label: "Quantum Mode", keys: "rctrl+np_multiply", scAction: "v_toggle_quantum_mode", mode: "tap", state: { group: "quantum-mode" } },
+  { id: "x-mfd-comms", icon: "comms", label: "MFD Comms", voice: false, keys: "rctrl+6", scAction: "v_mfd_select_view_comms_short", mode: "tap" },
+  { id: "x-mfd-config", icon: "settings", label: "MFD Config", voice: false, keys: "rctrl+9", scAction: "v_mfd_select_view_configuration_short", mode: "tap" },
+  { id: "x-mfd-diag", icon: "power", label: "MFD Diagnostics", voice: false, keys: "rctrl+0", scAction: "v_mfd_select_view_diagnostics_short", mode: "tap" },
+  { id: "x-mfd-scan", icon: "target", label: "MFD Scanning", voice: false, keys: "rctrl+comma", scAction: "v_mfd_select_view_scanning_short", mode: "tap" },
+];
+const screensData = [pilot, fight, industry, onfoot, talk, systems, addedButtons];
+function element(id, more = {}) {
+  let found = null;
+  (function walk(n) {
+    if (found || !n || typeof n !== "object") return;
+    if (n.id === id) { found = n; return; }
+    Object.values(n).forEach(walk);
+  })([hud.panels, hud.chrome, screensData]);
+  if (!found) throw new Error(`no element "${id}" in layouts/hud.json or the screens`);
+  const { span, at, when, size, labels, bar, style, ...def } = JSON.parse(JSON.stringify(found));
+  return { type: "button", ...def, ...more };
+}
+// The HUD's functions the screens' parts don't have, as plain buttons on the free cells of each
+// screen: [id, column, row, columns, rows] on 24 columns.
+const extras = (list) => list.map(([id, c, r, w, h]) => element(id, { at: [c, r], span: [w, h] }));
+const extraPilot = [
+  ["pw-wep-max", 0, 4, 2, 3], ["pw-thr-max", 2, 4, 2, 3], ["pw-shd-max", 4, 4, 2, 3],
+  ["pw-wep-min", 0, 7, 2, 3], ["pw-thr-min", 2, 7, 2, 3], ["pw-shd-min", 4, 7, 2, 3],
+  ["pw-throttle-down", 0, 10, 2, 3], ["qt-pwr", 2, 10, 2, 3], ["pw-throttle-up", 4, 10, 2, 3],
+  ["fa-range-down", 6, 25, 3, 3], ["op-flight", 9, 25, 2, 3], ["qt-scm-nav", 11, 25, 2, 3], ["op-quantum", 13, 25, 2, 3], ["fa-range-up", 15, 25, 3, 3],
+];
+const extraFight = [["sh-up", 6, 27, 4, 3], ["sh-down", 14, 27, 4, 3], ["cb-missiles-reset", 10, 36, 4, 2], ["x-scan", 0, 32, 2, 4], ["x-focus-down", 2, 32, 2, 4], ["x-focus-up", 4, 32, 2, 4]];
+const extraSystems = [
+  ["x-mfd-comms", 0, 30, 3, 3], ["x-mfd-config", 3, 30, 3, 3], ["x-mfd-diag", 0, 33, 3, 3], ["x-mfd-scan", 3, 33, 3, 3],
+  ["x-power-on", 18, 37, 3, 4], ["x-power-off", 21, 37, 3, 4], ["x-quantum-mode", 18, 41, 6, 3],
+  ["cr-doors-open", 6, 30, 4, 4], ["cr-doors-close", 10, 30, 4, 4], ["cr-turret-3", 14, 30, 4, 4],
+  ["mfd-head-1", 6, 34, 12, 1], ["mfd1-resource_network", 6, 35, 2, 4], ["mfd1-self_status", 8, 35, 2, 4], ["mfd1-target_status", 10, 35, 2, 4], ["mfd1-tab-back", 12, 35, 3, 4], ["mfd1-tab-fwd", 15, 35, 3, 4],
+  ["mfd-head-2", 6, 39, 12, 1], ["mfd2-resource_network", 6, 40, 2, 4], ["mfd2-self_status", 8, 40, 2, 4], ["mfd2-target_status", 10, 40, 2, 4], ["mfd2-tab-back", 12, 40, 3, 4], ["mfd2-tab-fwd", 15, 40, 3, 4],
+];
 const panels = {
-  pilot: { title: "Pilot screen", tab: "Pilot", cols: 24, wide: true, fine: true, elements: [...leaves("pilot", own("pt", pilotBase)), ...pilotParts.map((p) => own("pt", p))] },
-  fight: { title: "Fight screen", tab: "Fight", cols: 24, wide: true, fine: true, elements: leaves("fight", own("fg", fight)) },
+  pilot: { title: "Pilot screen", tab: "Pilot", cols: 24, wide: true, fine: true, elements: [...leaves("pilot", own("pt", pilotBase)), ...pilotParts.map((p) => own("pt", p)), ...own("pt", extras(extraPilot))] },
+  fight: { title: "Fight screen", tab: "Fight", cols: 24, wide: true, fine: true, elements: [...leaves("fight", own("fg", fight)), ...own("fg", extras(extraFight))] },
   industry: { title: "Industry screen", tab: "Industry", cols: 24, wide: true, fine: true, elements: leaves("industry", own("in", industry)) },
   onfoot: { title: "On foot screen", tab: "On foot", cols: 24, wide: true, fine: true, elements: leaves("onfoot", own("of", onfoot)) },
   talk: { title: "Talk screen", tab: "Talk", cols: 24, wide: true, fine: true, elements: leaves("talk", own("tk", talk)) },
-  systems: { title: "Systems screen", tab: "Systems", cols: 24, wide: true, fine: true, elements: leaves("systems", own("sy", systems)) },
+  systems: { title: "Systems screen", tab: "Systems", cols: 24, wide: true, fine: true, elements: [...leaves("systems", own("sy", systems)), ...own("sy", extras(extraSystems))] },
 };
 
 const eol = hudText.includes("\r\n") ? "\r\n" : "\n";
@@ -268,7 +312,7 @@ for (const [file, about, order] of [
 ]) {
   const layout = {
     name: panels[order[0]].title, notes: `Generated by tools/make-pilot-layout.js from the HUD layout; edit that script, not this file. ${about}`,
-    skin: "pilot",
+    skin: "pilot", for: "tablet",
     grid: { version: 3, density: { small: "default", large: "default" }, full: order, tabs: true },
     chrome: hud.chrome,
     panels: Object.fromEntries(order.map((id) => [id, panels[id]])),
@@ -276,3 +320,58 @@ for (const [file, about, order] of [
   fs.writeFileSync(path.join(ROOT, "layouts", `${file}.json`), (JSON.stringify(layout, null, 2) + "\n").replace(/\n/g, eol));
   console.log(`Wrote layouts/${file}.json.`);
 }
+
+// ---------- the phone ----------
+// A phone held sideways can't show a screen's parts, so it gets its own pages of bigger
+// buttons on 12 columns (about 5 rows fit without scrolling), in the screens' look. A bare id
+// is a button two columns wide; [id, columns, rows] anything else.
+const PHONE_PAGES = [
+  ["flight", "Flight", [["qt-flight-ready", 4, 1], ["qt-engage", 4, 1], ["op-quantum", 2, 1], ["qt-scm-nav", 2, 1], ["pl-gear-lever", 2, 3],
+    "pl-vtol", "pl-autoland", "pl-request-dock", "pl-dock-cam", "pt-atc", "fa-lights", "cr-doors-toggle", "cr-light-amp",
+    "fa-decoupled", "fa-esp", "fa-gsafe", "fa-limiter", "pt-prox", "pt-lock-rot", "fa-exit", "fa-look-behind", "fa-throttle",
+    "fa-range-down", "fa-range-up", "fa-scm", "fa-nav", "op-flight", "x-quantum-mode"]],
+  ["power", "Power", ["qt-pwr", "qt-wep", "qt-thr", "qt-shld", "pw-reset", "pw-throttle-down", "pw-throttle-up", ["pw-wep-level", 2, 3], ["pw-thr-level", 2, 3], ["pw-shd-level", 2, 3],
+    "pw-wep-max", "pw-thr-max", "pw-shd-max", "pw-wep-min", "pw-thr-min", "pw-shd-min", "sh-front", "sh-back", "sh-left", "sh-right", "sh-up", "sh-down", "sh-reset", "sh-power", "x-power-on", "x-power-off"]],
+  ["target", "Targeting", ["tg-hostile", "fg-closest-hostile", "tg-next-hostile", "tg-attacker", "fg-closest-attacker", "tg-next-attacker",
+    "tg-friendly", "fg-closest-friendly", "tg-next-friendly", "tg-all", "fg-closest-all", "tg-next-all",
+    "tg-view", "fg-closest-in-view", "tg-next-view", "tg-sub", "fg-sub-reset", "tg-next-sub",
+    "tg-pin-1", "tg-pin-2", "tg-pin-3", "fg-lock-1", "fg-lock-2", "fg-lock-3", "tg-unlock", "fg-scan", "cm-hail", "x-scan", "x-focus-down", "x-focus-up"]],
+  ["combat", "Combat", [["cb-decoy", 4, 2], ["cb-noise", 4, 2], ["cb-panic", 4, 2], "cb-burst-down", "cb-burst-up", ["cb-missile", 4, 2], "cb-fewer", "cb-more", "cb-missiles-reset",
+    "op-guns", "op-missile", "fg-gimbal", "fg-aim", "fg-stagger", "cb-pips", "md-ping"]],
+  ["industry", "Industry", ["op-mining", "op-salvage", "op-scan", "mn-mode", ["mn-fire", 4, 1], "mn-type", "mn-power-down", "mn-power-up", "mn-module-1", "mn-module-2", "mn-module-3", ["mn-jettison", 4, 1],
+    "sv-fire-left", "sv-fire-right", "sv-focus-left", "sv-focus-all", "sv-focus-right", "sv-mod-left", "sv-mod-right", "sv-spacing-down", "sv-spacing-up",
+    "in-fracture", "in-disintegrate", "in-axis", "in-gimbal"]],
+  ["foot", "On foot", [["ft-inventory", 4, 1], "ft-primary", "ft-secondary", "ft-sidearm", "ft-melee", "ft-gadget", "ft-fists", "ft-reload", "ft-firemode", "ft-holster", "ft-lower", "ft-repool",
+    "ft-grenade", "ft-consumable", "ft-flashlight", "ft-helmet", "ft-camera", "ft-walk", "ft-drop", "ft-inspect", "ft-loot", "ft-escape", ["ft-rescue", 4, 1]]],
+  ["talk", "Talk", [["cm-ptt", 4, 2], ["cm-ptt-prox", 4, 2], ["cm-channel", 4, 2], "cm-accept", "cm-decline", "cm-chat", "cm-contacts", "cm-pit", "cm-visor", "tk-selfie", "tk-recalibrate"]],
+  ["emotes", "Emotes", [["em-board", 12, 5]]],
+  ["systems", "Systems", ["mfd1-resource_network", "mfd1-self_status", "mfd1-target_status", "mfd1-tab-back", "mfd1-tab-fwd",
+    "mfd2-resource_network", "mfd2-self_status", "mfd2-target_status", "mfd2-tab-back", "mfd2-tab-fwd", "x-mfd-comms", "x-mfd-config", "x-mfd-diag", "x-mfd-scan",
+    "cr-doors-open", "cr-doors-close", "cr-doors-lock", "cr-doors-unlock", "cr-port-locks", "cr-turret-1", "cr-turret-2", "cr-turret-3",
+    "sy-gravity", "sy-wind", "sy-stability", "sy-command", "sy-core", "sy-hud", "sy-single", "sy-lines", "sy-fading",
+    "qt-emergency-exit", "qt-self-destruct", ["qt-eject", 4, 1]]],
+];
+function phoneLayout() {
+  const used = new Set();
+  const panels = {};
+  for (const [id, title, list] of PHONE_PAGES) {
+    const elements = list.map((entry) => {
+      const [wanted, w, h] = Array.isArray(entry) ? entry : [entry, 2, 1];
+      const el = element(wanted, { span: [w, h] });
+      if (used.has(el.id)) throw new Error(`phone: "${el.id}" is on two pages`);
+      used.add(el.id);
+      return el;
+    });
+    panels[id] = { title, tab: title, cols: 12, wide: true, elements };
+  }
+  const layout = {
+    name: "Phone", notes: "Generated by tools/make-pilot-layout.js from the HUD layout; edit that script, not this file. A phone held sideways: the screens' functions as bigger buttons, a page for each job.",
+    skin: "pilot", for: "phone",
+    grid: { version: 3, density: { small: "default", large: "default" }, full: PHONE_PAGES.map((p) => p[0]), tabs: true },
+    chrome: hud.chrome,
+    panels,
+  };
+  fs.writeFileSync(path.join(ROOT, "layouts", "phone.json"), (JSON.stringify(layout, null, 2) + "\n").replace(/\n/g, eol));
+  console.log("Wrote layouts/phone.json.");
+}
+phoneLayout();

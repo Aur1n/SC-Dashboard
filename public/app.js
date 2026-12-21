@@ -99,16 +99,10 @@
   // Demo mode (?demo, or the website's "Try it" page): no PC at all. Layouts come from the
   // layouts/ folder next to the page, and presses only play their animations.
   const DEMO = new URLSearchParams(location.search).has("demo") || window.DECK_DEMO === true;
-  // Grid layouts fit every screen, so phones and tablets get the same files; only the
-  // 2.0 HUD kept as it was has a phone version of its own.
-  const DEMO_LAYOUTS = [
-    ["layouts/hud.json", "SC-Dashboard HUD"],
-    ["layouts/dashboards.json", "Dashboards"],
-    ...[["combat", "Combat"], ["mining-salvage", "Mining & Salvage"], ["hauling-exploration", "Hauling & Exploration"],
-      ["prospector", "Prospector"], ["vulture", "Vulture"]]
-      .map(([id, name]) => [`layouts/${id}.json`, name]),
-    [device === "phone" ? "layouts/hud-classic-phone.json" : "layouts/hud-classic.json", "SC-Dashboard HUD 2.0"],
-    ["layouts/star-citizen.json", "Star Citizen (tabbed grid)"],
+  // The same as the PC serves: the six screens on a tablet, the phone's own pages on a phone.
+  const DEMO_LAYOUTS = device === "phone" ? [["layouts/phone.json", "Phone"]] : [
+    ["layouts/pilot.json", "Pilot screen"], ["layouts/fight.json", "Fight screen"], ["layouts/industry.json", "Industry screen"],
+    ["layouts/on-foot.json", "On foot screen"], ["layouts/talk.json", "Talk screen"], ["layouts/systems.json", "Systems screen"],
   ];
   // ?viewport=small|large forces a grid layout's size class (canvas.js), e.g. to try the
   // phone arrangement on a tablet.

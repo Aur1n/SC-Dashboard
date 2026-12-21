@@ -16,7 +16,7 @@
     {"id":"toggle-esp","label":"Toggle ESP","section":"left","path":[4,1],"design":[159,64],"at":[3,29],"span":[3,3],"labels":["Toggle ESP"]},
     {"id":"g-safety","label":"G-Safety","section":"left","path":[4,2],"design":[159,64],"at":[0,32],"span":[3,3],"labels":["G-Safety"]},
     {"id":"speed-limiter","label":"Speed limiter","section":"left","path":[4,3],"design":[159,64],"at":[3,32],"span":[3,3],"labels":["Speed Limiter"]},
-    {"id":"ship","label":"Ship","section":"mid","paths":[[0],[1]],"design":[688,706],"at":[6,5],"span":[12,22]},
+    {"id":"ship","label":"Ship","section":"mid","paths":[[0],[1]],"design":[688,706],"at":[6,5],"span":[12,20]},
     {"id":"scm-mode","label":"SCM mode","section":"mid","path":[2,0],"design":[106,46],"at":[9,0],"span":[3,3],"labels":["SCM"]},
     {"id":"nav-mode","label":"NAV mode","section":"mid","path":[2,1],"design":[106,46],"at":[12,0],"span":[3,3],"labels":["NAV"]},
     {"id":"speed","label":"Speed","section":"mid","path":[3],"design":[47,73],"at":[6,0],"span":[3,5]},

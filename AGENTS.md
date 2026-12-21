@@ -20,7 +20,6 @@ Imperium Games.
 | `discovery.js` | answers mDNS for `_spoolup._tcp` so the apps find the PC (name, port, version) |
 | `public/` | the deck, the layout editor (`editor.*`) and the showcase |
 | `layouts/` | built-in layouts; `hud.json` is the source, most others are generated |
-| `layouts/mfd-left.json`, `layouts/mfd-right.json` (one tablet per MFD) | `layouts/hud.json`, `tools/make-mfd-layouts.js` | `node tools/make-mfd-layouts.js` |
 | `keybinds/` | the SC-Dashboard Keyboard profile (generated) |
 | `data/` | Star Citizen 4.10's actions, default keys and action-map contexts, for the profile check and the merged profile |
 | `native/` | C# sources: the app window, the key sender, the voice listener, the sound player |
@@ -77,8 +76,7 @@ Never edit these by hand; change the source and rerun the tool:
 | generated | from | rerun |
 |---|---|---|
 | `layouts/hud-phone.json` (a hidden copy of the grid layout) | `layouts/hud.json`, `tools/make-phone-layout.js` | `node tools/make-phone-layout.js` |
-| starter and ship layouts and Dashboards (`combat*.json`, `mining-salvage*.json`, `hauling-exploration*.json`, `prospector*.json`, `vulture*.json`, `dashboards.json`) | `hud.json`, `tools/make-starter-layouts.js` | `node tools/make-starter-layouts.js` (after the phone layout) |
-| `layouts/pilot.json`, `layouts/fight.json`, `layouts/industry.json`, `layouts/on-foot.json`, `layouts/talk.json`, `layouts/systems.json` | `layouts/hud.json`, `tools/make-pilot-layout.js` | `node tools/make-pilot-layout.js` |
+| `layouts/pilot.json`, `fight.json`, `industry.json`, `on-foot.json`, `talk.json`, `systems.json`, `phone.json` | `layouts/hud.json`, `tools/leaves/*.json`, `tools/make-pilot-layout.js` | `node tools/make-pilot-layout.js` |
 | `public/gun-sizes.json` (ship guns' sizes) | the Star Citizen Wiki's API | `node tools/make-gun-sizes.js` (after a patch with new guns) |
 | `public/missiles.json` (missiles' numbers, and each ship's own) | the Star Citizen Wiki's API | `node tools/make-missiles.js` (after a patch; a few minutes) |
 | `public/ship-power.json` (power units per ship) | the Star Citizen Wiki's API | `node tools/make-ship-power.js` (after a patch; a few minutes) |
@@ -86,9 +84,7 @@ Never edit these by hand; change the source and rerun the tool:
 
 A new `scAction` must be added to `ACTIONMAPS` in `tools/make-profile.js`, and
 exist in that map in `data/sc-actions-4.10.json`, or the profile build stops. `layouts/hud.json` is a grid layout (2.1) and the
-source of every button; `layouts/hud-classic.json` and
-`layouts/hud-classic-phone.json` keep the 2.0 HUD as it was and are edited by
-hand (see [Grid layouts](docs/DEVELOPMENT.md#grid-layouts)).
+source of every button; it is hidden: players see the screens and the phone layout made from it (see [Grid layouts](docs/DEVELOPMENT.md#grid-layouts)).
 
 ## Checking your work
 

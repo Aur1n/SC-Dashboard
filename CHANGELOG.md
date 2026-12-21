@@ -7,6 +7,8 @@ before tagging a release.
 
 ## Következő kiadás
 
+- **Csak a saját elrendezéseink maradtak.** A HUD, a HUD 2.0, a Combat, a Mining & Salvage, a Hauling, a Prospector, a Vulture, a Dashboards, a Left/Right MFD és a Star Citizen elrendezés kikerült; a funkcióik felkerültek a hat képernyőre (energia max/min, sebességtartomány, ajtók, 3. torony, MFD, rakéta-visszaállítás, felső/alsó pajzs, szkennelés). Aki a tableten valamelyik régit választotta, az az alapnézetet kapja.
+- **Saját telefonos elrendezés.** A telefon nagyobb gombos oldalakat kap (Repülés, Energia, Célzás, Harc, Ipar, Gyalog, Beszéd, Gesztusok, Rendszer), fekvő tartásra.
 - **A tabletek a Pilóta képernyővel indulnak.** Amíg a PC-n nem választottál más alapelrendezést, a tabletek a saját kinézetű hat képernyőt kapják a régi HUD helyett; alul a fülekkel válthatsz köztük. A telefonok és a Stream Deck változatlan. Aki a tableten már választott elrendezést (Deck beállítások → Elrendezés), annál a saját választása marad.
 
 ## 2.2.1-hu.39 (2026-12-20)
